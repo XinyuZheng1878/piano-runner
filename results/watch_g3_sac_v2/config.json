@@ -1,0 +1,21 @@
+{
+ "out": "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/g3_sac_v2",
+ "cats": "single",
+ "steps": 1000000.0,
+ "envs": 50,
+ "eval_every": 100000.0,
+ "adaptive": false,
+ "seed": 0,
+ "algo": "sac",
+ "utd": 0.25,
+ "buffer_every": 5,
+ "reward": "v2",
+ "finger_ahead": true,
+ "weights": {
+  "press": 3.0,
+  "wrong_penalty": 0.34,
+  "onset": 2.0
+ },
+ "n_train": 487,
+ "n_val": 25
+}
