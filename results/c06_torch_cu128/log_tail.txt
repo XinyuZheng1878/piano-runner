@@ -1,0 +1,11 @@
+torch-2.9.1%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl
+torch-2.10.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl
+torch-2.11.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl
+installing torch==2.11.0+cu128
+Using Python 3.10.22 environment at: env2
+error: No solution found when resolving dependencies
+  cause: Because there is no version of torch==2.11.0+cu128 and you require
+         torch==2.11.0+cu128, we can conclude that your requirements are
+         unsatisfiable.
+
+hint: `torch` was found on http://nexus.sii.shaipower.online/repository/pypi/simple, but not at the requested version (torch==2.11.0+cu128). A compatible version may be available on a subsequent index (e.g., https://download.pytorch.org/whl/cu128). By default, uv will only consider versions that are published on the first index that contains a given package, to avoid dependency confusion attacks. 
