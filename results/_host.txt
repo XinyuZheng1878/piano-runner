@@ -1,7 +1,7 @@
-2026-12-01T09:19:16Z
- 09:19:16 up 34 days, 22:56,  0 user,  load average: 40.13, 43.85, 34.93
+2026-12-01T09:20:20Z
+ 09:20:20 up 34 days, 22:57,  0 user,  load average: 24.10, 38.94, 33.87
                total        used        free      shared  buff/cache   available
-Mem:             503         183          41           0         281         319
+Mem:             503         146          78           0         281         356
 gpfs_hdd         10T  5.1T  5.0T  51% /inspire/hdd/global_user/xuguangjun-253208580299
-    232    05:17:10 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-br
- 785765    01:33:37 ../env/bin/python -W ignore controller-baseline/train_ppo.py
+    232    05:18:13 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-br
+ 785765    01:34:41 ../env/bin/python -W ignore controller-baseline/train_ppo.py
