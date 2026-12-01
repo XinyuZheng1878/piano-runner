@@ -111,6 +111,8 @@ def main():
     ap.add_argument("--reward", default="v1", choices=sorted(REWARDS))
     ap.add_argument("--finger-ahead", action="store_true", help="also show which finger plays which key ahead")
     ap.add_argument("--torch-threads", type=int, default=0, help="threads for the network updates (main process)")
+    ap.add_argument("--clips", default="", help="specialist mode: clips json (make_clips.py) ...")
+    ap.add_argument("--clip", type=int, default=-1, help="... and the index of the one clip to train and score on")
     ap.add_argument("--overfit", type=int, default=0,
                     help="debug: train AND score on only the first N training segments (can it learn at all?)")
     a = ap.parse_args()
@@ -121,6 +123,8 @@ def main():
     cats = a.cats.split(",")
     segs = json.load(open(SEG))["train_segments"]
     tr, va = split(segs, cats)
+    if a.clip >= 0:  # specialist: one clip, trained and scored on itself
+        c = json.load(open(a.clips))["clips"][a.clip]; tr = va = [c]; cats = [c["category"]]
     if a.overfit:
         tr = tr[: a.overfit]; va = tr
     (out / "config.json").write_text(json.dumps(dict(vars(a), weights=WEIGHTS, n_train=len(tr), n_val=len(va)), indent=1))
