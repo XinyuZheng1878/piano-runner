@@ -22,3 +22,7 @@ Installed 10 packages in 1m 13s
  + torch==2.14.1+cpu
  + typing-extensions==4.16.0
 Using Python 3.10.22 environment at: env_cpu
+error: Failed to fetch:
+       http://nexus.sii.shaipower.online/repository/pypi/packages/grpcio/1.86.0/grpcio-1.86.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  cause: HTTP status client error (404 Not Found) for url
+         (http://nexus.sii.shaipower.online/repository/pypi/packages/grpcio/1.86.0/grpcio-1.86.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl)
