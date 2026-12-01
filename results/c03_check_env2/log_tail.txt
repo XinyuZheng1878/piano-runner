@@ -1,0 +1,11 @@
+log.txt
+pid
+    PID     ELAPSED COMMAND
+  38354       53:05 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299
+    362     360       58:57 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab
+  return torch._C._cuda_getDeviceCount() > 0
+torch 2.14.1+cu130 13.0 False
+mujoco 3.17.0 sb3 2.9.2
+[global]
+break-system-packages = true
+INDEX_URL=http://nexus.sii.shaipower.online/repository/pypi/simple
