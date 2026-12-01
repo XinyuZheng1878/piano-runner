@@ -1,0 +1,31 @@
+128
+               total        used        free      shared  buff/cache   available
+Mem:            1007         137         179           0         696         869
+Tue Dec  1 09:20:04 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090        On  |   00000000:B8:00.0 Off |                  Off |
+| 30%   28C    P8             25W /  450W |      28MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA GeForce RTX 4090        On  |   00000000:D8:00.0 Off |                  Off |
+|  0%   28C    P8             31W /  450W |      26MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+name, driver_version, memory.total [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 4090, 570.124.06, 49140 MiB, 0 %
+NVIDIA GeForce RTX 4090, 570.124.06, 49140 MiB, 0 %
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c/jobs_c/c00_gpu_check/run.sh: line 3: /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python: No such file or directory
