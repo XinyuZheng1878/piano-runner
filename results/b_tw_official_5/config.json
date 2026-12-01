@@ -1,0 +1,35 @@
+{
+ "out": "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/b_tw_official_5",
+ "cats": "single",
+ "steps": 200000.0,
+ "envs": 4,
+ "eval_every": 20000.0,
+ "adaptive": false,
+ "seed": 0,
+ "algo": "sac",
+ "utd": 0.25,
+ "buffer_every": 5,
+ "reward": "v0",
+ "finger_ahead": false,
+ "torch_threads": 3,
+ "clips": "",
+ "clip": -1,
+ "piece": "TwinkleTwinkleLittleStar:0:8",
+ "fingering": "ot",
+ "no_place": true,
+ "lead": 0.0,
+ "overfit": 0,
+ "env_kw": {
+  "fingering": "ot",
+  "place_hands": false,
+  "lead": 0.0
+ },
+ "weights": {
+  "wrong_penalty": 0.0,
+  "prepos": 0.0,
+  "smooth": 0.0,
+  "idle_lift": 0.0
+ },
+ "n_train": 1,
+ "n_val": 1
+}
