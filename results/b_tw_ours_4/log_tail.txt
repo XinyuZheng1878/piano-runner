@@ -1,0 +1,9 @@
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'omnipiano'
+using /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python
+Traceback (most recent call last):
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/snap/b_tw_ours_4/controller-baseline/train_ppo.py", line 22, in <module>
+    import seg_env as E
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/snap/b_tw_ours_4/controller-baseline/seg_env.py", line 25, in <module>
+    import omnipiano  # noqa: F401  (import first: fills the registry, avoids a circular import)
+ModuleNotFoundError: No module named 'omnipiano'
