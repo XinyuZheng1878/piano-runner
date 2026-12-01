@@ -1,0 +1,11 @@
+== env2
+lrwxrwxrwx 1 root root 112 Dec  1 09:23 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -> /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uv_python/cpython-3.10-linux-x86_64-gnu/bin/python3.10
+ok 2.14.1+cu130
+== env_cpu
+lrwxrwxrwx 1 root root 112 Dec  1 10:19 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env_cpu/bin/python -> /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uv_python/cpython-3.10-linux-x86_64-gnu/bin/python3.10
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+3.6G	/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.uv_cache_b
+INDEX_URL=http://nexus.sii.shaipower.online/repository/pypi/simple
+mirror: 8158751 B/s
