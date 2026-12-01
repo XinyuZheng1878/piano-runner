@@ -1,0 +1,102 @@
+{
+ "weights": {
+  "press": 3.0,
+  "wrong_penalty": 0.34,
+  "fingering": 1.0,
+  "energy": 1.0,
+  "forearm": 1.0,
+  "prepos": 0.3,
+  "smooth": 0.05,
+  "idle_lift": 0.1,
+  "sustain": 0.0,
+  "onset": 2.0
+ },
+ "episodes": 30,
+ "results": {
+  "zero (keep still)": {
+   "total": 0.505,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "terms": {
+    "key_press_reward": 0.0,
+    "fingering_reward": 0.331,
+    "energy_reward": -0.016,
+    "forearm_reward": 0.031,
+    "sustain_reward": 0.0,
+    "prepos_reward": 0.184,
+    "smooth_reward": 0.0,
+    "idle_lift_reward": -0.025,
+    "onset_reward": 0.0
+   }
+  },
+  "random": {
+   "total": -1.793,
+   "f1": 0.028,
+   "precision": 0.059,
+   "recall": 0.018,
+   "terms": {
+    "key_press_reward": -0.326,
+    "fingering_reward": 0.174,
+    "energy_reward": -1.02,
+    "forearm_reward": 0.314,
+    "sustain_reward": 0.0,
+    "prepos_reward": 0.127,
+    "smooth_reward": -0.026,
+    "idle_lift_reward": -0.074,
+    "onset_reward": -0.962
+   }
+  },
+  "slow random": {
+   "total": 0.438,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "terms": {
+    "key_press_reward": -0.0,
+    "fingering_reward": 0.276,
+    "energy_reward": -0.05,
+    "forearm_reward": 0.085,
+    "sustain_reward": 0.0,
+    "prepos_reward": 0.165,
+    "smooth_reward": -0.0,
+    "idle_lift_reward": -0.036,
+    "onset_reward": -0.001
+   }
+  },
+  "all +1": {
+   "total": -2.585,
+   "f1": 0.003,
+   "precision": 0.003,
+   "recall": 0.004,
+   "terms": {
+    "key_press_reward": -1.012,
+    "fingering_reward": 0.001,
+    "energy_reward": -0.27,
+    "forearm_reward": 0.063,
+    "sustain_reward": 0.0,
+    "prepos_reward": 0.006,
+    "smooth_reward": 0.0,
+    "idle_lift_reward": -0.028,
+    "onset_reward": -1.345
+   }
+  },
+  "all -1": {
+   "total": -0.836,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "terms": {
+    "key_press_reward": 0.0,
+    "fingering_reward": 0.0,
+    "energy_reward": -0.223,
+    "forearm_reward": 0.031,
+    "sustain_reward": 0.0,
+    "prepos_reward": 0.003,
+    "smooth_reward": 0.0,
+    "idle_lift_reward": -0.646,
+    "onset_reward": 0.0
+   }
+  }
+ }
+}
