@@ -23,6 +23,8 @@ import seg_env as E
 
 SEG = "controller-baseline/out/segments.json"
 REWARDS = {
+    # v0: the official RoboPianist/OmniPiano terms only (free "no wrong key" half kept, no extra shaping)
+    "v0": {"wrong_penalty": 0.0, "prepos": 0.0, "smooth": 0.0, "idle_lift": 0.0},
     "v1": {"wrong_penalty": 0.5},  # gate 2: removes the free reward for not pressing
     # v2: a correct press is worth clearly more than hovering on the key (1.5 vs ~1.8 for hovering alone,
     # on top of it), each correct new note +2, each wrong new note -2 and a wrong key -1 per step.
@@ -108,10 +110,13 @@ def main():
     ap.add_argument("--buffer-every", type=int, default=5)
     ap.add_argument("--reward", default="v1", choices=sorted(REWARDS))
     ap.add_argument("--finger-ahead", action="store_true", help="also show which finger plays which key ahead")
+    ap.add_argument("--torch-threads", type=int, default=0, help="threads for the network updates (main process)")
     ap.add_argument("--overfit", type=int, default=0,
                     help="debug: train AND score on only the first N training segments (can it learn at all?)")
     a = ap.parse_args()
     global WEIGHTS; WEIGHTS = REWARDS[a.reward]
+    if a.torch_threads:
+        import torch; torch.set_num_threads(a.torch_threads)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     cats = a.cats.split(",")
     segs = json.load(open(SEG))["train_segments"]
