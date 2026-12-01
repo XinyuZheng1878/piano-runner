@@ -9,11 +9,15 @@
 #   results/<id>/       status (running / done / failed / killed, exit code), log_tail.txt (last 300 lines),
 #                       plus any small files the job writes into $OUT (e.g. progress.csv)
 #   results/_host.txt   heartbeat: time, load, memory, disk, running python processes
+# Several machines: each runs its own clone with TAG (e.g. _b) and JOBDIR (e.g. jobs_b); jobs placed in
+# JOBDIR run on that machine only. The machine started first uses TAG="" and JOBDIR=jobs.
 # Only results/ is committed by the runner. The access token is kept outside the repo.
 set -u
 W=${W:-/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl}
 REPO=$(cd "$(dirname "$0")" && pwd)
-STATE=${STATE:-$W/.runner_state}; mkdir -p "$STATE" "$REPO/results"
+TAG=${TAG:-}; JOBDIR=${JOBDIR:-jobs}
+STATE=${STATE:-$W/.runner_state$TAG}; mkdir -p "$STATE" "$REPO/results"
+SELF=$(git -C "$REPO" hash-object "$0")
 POLL=${POLL:-60}; SYNC_EVERY=${SYNC_EVERY:-3}   # push every SYNC_EVERY polls, and at once on a status change
 G() { git -C "$REPO" -c user.name=piano-runner -c user.email=runner@localhost "$@"; }
 
@@ -34,7 +38,8 @@ tick=0
 while true; do
   G pull -q --rebase || true
   changed=0
-  for jd in "$REPO"/jobs/*/; do
+  if [ "$(git -C "$REPO" hash-object "$0")" != "$SELF" ]; then exec bash "$0"; fi   # runner updated: restart
+  for jd in "$REPO"/$JOBDIR/*/; do
     [ -f "$jd/run.sh" ] || continue
     id=$(basename "$jd"); out=$REPO/results/$id; st=$STATE/$id; mkdir -p "$out" "$st"
     if [ ! -f "$st/pid" ]; then
@@ -53,7 +58,7 @@ while true; do
     tail -n 300 "$st/log.txt" 2>/dev/null | cut -c1-400 > "$out/log_tail.txt"
   done
   { date -u +%FT%TZ; uptime; free -g 2>/dev/null | head -2; df -h "$W" | tail -1
-    ps -eo pid,etime,args | grep -E "python" | grep -v -E "grep|multiprocessing|runner" | cut -c1-200; } > "$REPO/results/_host.txt" 2>&1
+    nproc; ps -eo pid,etime,args | grep -E "python" | grep -v -E "grep|multiprocessing|runner" | cut -c1-200; } > "$REPO/results/_host$TAG.txt" 2>&1
   tick=$((tick + 1))
   if [ $changed = 1 ] || [ $((tick % SYNC_EVERY)) = 0 ]; then push_results; fi
   sleep "$POLL"
