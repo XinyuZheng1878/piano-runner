@@ -1,7 +1,7 @@
 # Shared by training jobs: snapshot the code, train, mirror progress into $OUT every minute.
 # Usage from a job: ARGS="..." source $CODE/../jobs/_train_template.sh
 SNAP=$W/snap/$JOB; rm -rf $SNAP; mkdir -p $W/snap; cp -r $CODE $SNAP; cd $SNAP
-RUN=$W/runs/$JOB; mkdir -p $RUN
+RUN=$W/runs/${RUNNAME:-$JOB}; mkdir -p $RUN   # RUNNAME: continue an earlier run from its checkpoint
 # First env that imports here: env2 (CUDA torch), env_cpu (CPU torch), env (machine A only). Wait up to 1 h
 # for one to be ready (they are built by other jobs on the shared disk).
 PY=""; for i in $(seq 1 60); do
