@@ -47,7 +47,8 @@ _PIECES = {}
 
 def _piece(fname):
     if fname not in _PIECES:
-        _PIECES[fname] = music.load(str(music._PIG_DIR / fname))
+        # a PIG file name, or any piece name RoboPianist knows (e.g. "TwinkleTwinkleLittleStar")
+        _PIECES[fname] = music.load(str(music._PIG_DIR / fname) if fname.endswith(".proto") else fname)
     return _PIECES[fname]
 
 
@@ -92,7 +93,8 @@ class SegmentSampler:
 
 
 class SegmentTask(OmniPianoTask):
-    def __init__(self, weights=None, finger_ahead=False, **kw):
+    def __init__(self, weights=None, finger_ahead=False, place_hands=True, **kw):
+        self._place_hands = place_hands
         self.w = {**DEFAULT_WEIGHTS, **(weights or {})}
         self._finger_ahead = finger_ahead
         self._prev_action = None; self._smooth_pen = 0.0
@@ -105,6 +107,8 @@ class SegmentTask(OmniPianoTask):
         rf.add("key_press_reward", lambda ph: self.w["press"] * self._press(ph))
         if "fingering_reward" in terms:
             rf.add("fingering_reward", lambda ph: self.w["fingering"] * terms["fingering_reward"](ph))
+        if "ot_fingering_reward" in terms:  # official OT term: any finger may take a key
+            rf.add("ot_fingering_reward", lambda ph: self.w["fingering"] * terms["ot_fingering_reward"](ph))
         rf.add("energy_reward", lambda ph: self.w["energy"] * terms["energy_reward"](ph))
         if "forearm_reward" in terms:
             rf.add("forearm_reward", lambda ph: self.w["forearm"] * terms["forearm_reward"](ph))
@@ -153,7 +157,7 @@ class SegmentTask(OmniPianoTask):
                 self._onsets.setdefault(k, []).append(t)
             prev = cur
         first = {}
-        for step in self._notes:
+        for step in (self._notes if self._place_hands else []):
             for n in step:
                 hand = 0 if n.fingering < 5 else 1
                 first.setdefault(hand, n)
@@ -239,8 +243,10 @@ class SegmentTask(OmniPianoTask):
 
 
 def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=None, sequential=False,
-                 finger_ahead=False):
-    cfg = dataclasses.replace(BenchmarkEnvConfig(), disable_fingering_reward=False)
+                 finger_ahead=False, fingering="annot", place_hands=True, lead=LEAD):
+    """fingering: "annot" = PIG finger command in obs + annotation reward; "ot" = official OT reward, no
+    finger command (as the official GeneralRL tasks). place_hands / lead: start pose and silence before notes."""
+    cfg = dataclasses.replace(BenchmarkEnvConfig(), disable_fingering_reward=(fingering == "ot"))
     task_kw = {f: getattr(cfg, f) for f in ("n_steps_lookahead", "gravity_compensation", "reduced_action_space",
                                             "control_timestep", "wrong_press_termination",
                                             "disable_fingering_reward", "disable_forearm_reward",
@@ -250,10 +256,10 @@ def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=
     s0 = segments[0]
 
     def build(_seed):
-        task = SegmentTask(weights=weights, finger_ahead=finger_ahead, task_config=TaskVariantConfig(), robust_config=RobustConfig(),
+        task = SegmentTask(weights=weights, finger_ahead=finger_ahead, place_hands=place_hands, task_config=TaskVariantConfig(), robust_config=RobustConfig(),
                            environment_noise_seed=None, midi=cut(s0["file"], s0["t0"], s0["t1"]),
                            hand_specs=default_two_hand_specs(), trim_silence=False,
-                           initial_buffer_time=LEAD, augmentations=[sampler], **task_kw)
+                           initial_buffer_time=lead, augmentations=[sampler], **task_kw)
         env = composer_utils.Environment(task=task, random_state=_seed, strip_singleton_obs_buffer_dim=True,
                                    legacy_step=True)
         task.disable_rendering_bookkeeping()

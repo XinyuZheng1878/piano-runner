@@ -41,10 +41,13 @@ def split(segs, cats, val_frac=0.1, seed=0):
     return tr, va
 
 
-def make(segs, rank, cw, weights, finger_ahead):
+ENV_KW = {}  # fingering / place_hands / lead, from the command line
+
+
+def make(segs, rank, cw, weights, finger_ahead, env_kw):
     def f():  # settings passed explicitly: worker processes re-import this module and would see the defaults
         return Monitor(E.make_seg_env(segs, seed=1000 + rank, weights=weights, category_weights=cw,
-                                      finger_ahead=finger_ahead))
+                                      finger_ahead=finger_ahead, **env_kw))
     return f
 
 
@@ -52,7 +55,7 @@ def evaluate(model, val, per_cat=12, finger_ahead=False):
     res = {}
     for c in sorted({s["category"] for s in val}):
         pool = [s for s in val if s["category"] == c][:per_cat]
-        env = E.make_seg_env(pool, seed=7, weights=WEIGHTS, sequential=True, finger_ahead=finger_ahead)
+        env = E.make_seg_env(pool, seed=7, weights=WEIGHTS, sequential=True, finger_ahead=finger_ahead, **ENV_KW)
         env.reset(seed=7); env.sampler._i = 0  # the build-time reset consumed nothing we score
         tp = fp = fn = 0
         for s in pool:
@@ -113,6 +116,10 @@ def main():
     ap.add_argument("--torch-threads", type=int, default=0, help="threads for the network updates (main process)")
     ap.add_argument("--clips", default="", help="specialist mode: clips json (make_clips.py) ...")
     ap.add_argument("--clip", type=int, default=-1, help="... and the index of the one clip to train and score on")
+    ap.add_argument("--piece", default="", help="specialist on a named piece, e.g. TwinkleTwinkleLittleStar:0:8")
+    ap.add_argument("--fingering", default="annot", choices=["annot", "ot"])
+    ap.add_argument("--no-place", action="store_true", help="hands start at the default pose")
+    ap.add_argument("--lead", type=float, default=0.5)
     ap.add_argument("--overfit", type=int, default=0,
                     help="debug: train AND score on only the first N training segments (can it learn at all?)")
     a = ap.parse_args()
@@ -123,13 +130,17 @@ def main():
     cats = a.cats.split(",")
     segs = json.load(open(SEG))["train_segments"]
     tr, va = split(segs, cats)
+    ENV_KW.update(fingering=a.fingering, place_hands=not a.no_place, lead=a.lead)
+    if a.piece:
+        name, t0, t1 = a.piece.split(":"); c = dict(file=name, t0=float(t0), t1=float(t1), category="piece")
+        tr = va = [c]; cats = ["piece"]
     if a.clip >= 0:  # specialist: one clip, trained and scored on itself
         c = json.load(open(a.clips))["clips"][a.clip]; tr = va = [c]; cats = [c["category"]]
     if a.overfit:
         tr = tr[: a.overfit]; va = tr
-    (out / "config.json").write_text(json.dumps(dict(vars(a), weights=WEIGHTS, n_train=len(tr), n_val=len(va)), indent=1))
+    (out / "config.json").write_text(json.dumps(dict(vars(a), env_kw=ENV_KW, weights=WEIGHTS, n_train=len(tr), n_val=len(va)), indent=1))
     cw = {c: 1.0 for c in cats}
-    venv = (SubprocVecEnv if a.envs > 1 else DummyVecEnv)([make(tr, i, cw, WEIGHTS, a.finger_ahead) for i in range(a.envs)])
+    venv = (SubprocVecEnv if a.envs > 1 else DummyVecEnv)([make(tr, i, cw, WEIGHTS, a.finger_ahead, ENV_KW) for i in range(a.envs)])
     ck = out / "ckpt.zip"
     Algo = SAC if a.algo == "sac" else PPO
     if ck.exists():
