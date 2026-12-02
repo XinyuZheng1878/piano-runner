@@ -1,0 +1,29 @@
+{
+ "demos": "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/demos/d12",
+ "clips": "controller-baseline/out/clips.json",
+ "out": "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/b11_distill12",
+ "min_f1": 0.3,
+ "epochs": 60,
+ "hidden": "1024,1024,1024",
+ "lr": 0.0003,
+ "batch": 4096,
+ "eval_every": 10,
+ "eval_unseen": 10,
+ "seed": 0,
+ "used": [
+  120,
+  137,
+  186,
+  261,
+  283,
+  29,
+  321,
+  333,
+  460,
+  470,
+  507,
+  64
+ ],
+ "skipped": [],
+ "n_pairs": 82080
+}
