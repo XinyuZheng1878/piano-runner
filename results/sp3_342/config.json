@@ -1,0 +1,35 @@
+{
+ "out": "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/sp3_342",
+ "cats": "single",
+ "steps": 1000000.0,
+ "envs": 6,
+ "eval_every": 50000.0,
+ "adaptive": false,
+ "seed": 0,
+ "algo": "sac",
+ "utd": 0.25,
+ "buffer_every": 5,
+ "reward": "v0",
+ "finger_ahead": true,
+ "torch_threads": 4,
+ "clips": "controller-baseline/out/clips.json",
+ "clip": 342,
+ "piece": "",
+ "fingering": "annot",
+ "no_place": false,
+ "lead": 0.5,
+ "overfit": 0,
+ "env_kw": {
+  "fingering": "annot",
+  "place_hands": true,
+  "lead": 0.5
+ },
+ "weights": {
+  "wrong_penalty": 0.0,
+  "prepos": 0.0,
+  "smooth": 0.0,
+  "idle_lift": 0.0
+ },
+ "n_train": 1,
+ "n_val": 1
+}
