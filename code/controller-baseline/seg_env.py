@@ -52,15 +52,16 @@ def _piece(fname):
     return _PIECES[fname]
 
 
-def cut(fname, t0, t1):
-    """Notes of `fname` starting in [t0, t1), shifted to start at 0 and cut at t1."""
+def cut(fname, t0, t1, stretch=1.0):
+    """Notes of `fname` starting in [t0, t1), shifted to start at 0 and cut at t1.
+    stretch > 1 plays the passage slower (every time is multiplied by it): slow practice."""
     src = _piece(fname).seq
     seq = copy.deepcopy(src); del seq.notes[:]; del seq.control_changes[:]
     for n in src.notes:
         if t0 <= n.start_time < t1:
             m = seq.notes.add(); m.CopyFrom(n)
-            m.start_time -= t0; m.end_time = min(n.end_time, t1) - t0
-    seq.total_time = t1 - t0
+            m.start_time = (n.start_time - t0) * stretch; m.end_time = (min(n.end_time, t1) - t0) * stretch
+    seq.total_time = (t1 - t0) * stretch
     return midi_file.MidiFile(seq=seq)
 
 
@@ -89,7 +90,9 @@ class SegmentSampler:
         c = self.cats[random_state.choice(len(self.cats), p=self.p)]
         s = self.segments[self.by_cat[c][random_state.randint(len(self.by_cat[c]))]]
         self.current = s
-        return cut(s["file"], s["t0"], s["t1"])
+        # practice aids (training only): start somewhere inside the passage; play it slower
+        u = random_state.uniform(0.0, s["rand_start"]) if s.get("rand_start") else 0.0
+        return cut(s["file"], s["t0"] + u, s["t1"], s.get("stretch", 1.0))
 
 
 class SegmentTask(OmniPianoTask):

@@ -116,6 +116,8 @@ def main():
     ap.add_argument("--torch-threads", type=int, default=0, help="threads for the network updates (main process)")
     ap.add_argument("--clips", default="", help="specialist mode: clips json (make_clips.py) ...")
     ap.add_argument("--clip", type=int, default=-1, help="... and the index of the one clip to train and score on")
+    ap.add_argument("--stretch", type=float, default=1.0, help="train at a slower tempo (times x stretch); eval at full speed")
+    ap.add_argument("--rand-start", type=float, default=0.0, help="train episodes start at a random offset in [0, x] s inside the clip")
     ap.add_argument("--piece", default="", help="specialist on a named piece, e.g. TwinkleTwinkleLittleStar:0:8")
     ap.add_argument("--fingering", default="annot", choices=["annot", "ot"])
     ap.add_argument("--no-place", action="store_true", help="hands start at the default pose")
@@ -136,6 +138,8 @@ def main():
         tr = va = [c]; cats = ["piece"]
     if a.clip >= 0:  # specialist: one clip, trained and scored on itself
         c = json.load(open(a.clips))["clips"][a.clip]; tr = va = [c]; cats = [c["category"]]
+    if a.stretch != 1.0 or a.rand_start > 0:  # practice aids apply to training episodes only; eval stays full speed
+        tr = [dict(c, stretch=a.stretch, rand_start=a.rand_start) for c in tr]
     if a.overfit:
         tr = tr[: a.overfit]; va = tr
     (out / "config.json").write_text(json.dumps(dict(vars(a), env_kw=ENV_KW, weights=WEIGHTS, n_train=len(tr), n_val=len(va)), indent=1))
