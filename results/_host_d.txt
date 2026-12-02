@@ -1,7 +1,8 @@
-2026-12-02T07:30:38Z
- 07:30:38 up 41 days,  1:24,  0 user,  load average: 27.27, 24.96, 23.77
+2026-12-02T07:32:43Z
+ 07:32:43 up 41 days,  1:26,  0 user,  load average: 28.36, 26.16, 24.36
                total        used        free      shared  buff/cache   available
-Mem:             503          98          97           0         312         404
+Mem:             503          98          96           0         312         404
 gpfs_hdd         10T  5.4T  4.7T  54% /inspire/hdd/global_user/xuguangjun-253208580299
 64
-    244       19:19 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+    244       21:24 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+  89864       01:55 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -c import robopianist, rm75
