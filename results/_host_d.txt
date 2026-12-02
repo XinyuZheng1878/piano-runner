@@ -1,8 +1,16 @@
-2026-12-02T07:32:43Z
- 07:32:43 up 41 days,  1:26,  0 user,  load average: 28.36, 26.16, 24.36
+2026-12-02T07:35:49Z
+ 07:35:49 up 41 days,  1:30,  0 user,  load average: 34.43, 29.67, 26.03
                total        used        free      shared  buff/cache   available
-Mem:             503          98          96           0         312         404
+Mem:             503         109          86           0         312         394
 gpfs_hdd         10T  5.4T  4.7T  54% /inspire/hdd/global_user/xuguangjun-253208580299
 64
-    244       21:24 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
-  89864       01:55 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -c import robopianist, rm75
+    244       24:30 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+ 105495       02:35 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseli
+ 111998       01:33 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+ 111999       01:33 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+ 112000       01:33 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+ 112001       01:33 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+ 112002       01:33 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+ 112003       01:33 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+ 112004       01:33 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+ 112005       01:33 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
