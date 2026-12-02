@@ -13,6 +13,7 @@ Same robot, piano, action space and wrapper chain as the official OmniPiano TwoH
       idle_lift- penalty on fingertips with nothing to play held higher than IDLE_MAX above the keys
       press    - official key reward; with wrong_penalty > 0 its free "no wrong key" half becomes a penalty
       sustain  - official pedal term, off by default (segments have no pedal)
+      frame    - per step (correct - missed - wrong keys) / keys wanted: the frame-F1 counts directly
       onset    - per key that starts sounding: +onset if the score starts that key within ONSET_TOL and it was
                  not credited yet, otherwise -onset (rewards each correct new press, as in R7)
 Policy inputs are only robot joint state, key state, the score goal and the finger command; rewards may
@@ -40,7 +41,7 @@ PREPOS_SPAN = 0.5   # s ahead in which upcoming notes count for pre-positioning
 ONSET_TOL = 0.1     # s: a new press matches a score onset of the same key within this time
 DEFAULT_WEIGHTS = dict(press=1.0, wrong_penalty=0.0, fingering=1.0, energy=1.0, forearm=1.0,
                        prepos=0.3, smooth=0.05, idle_lift=0.1,
-                       sustain=0.0, onset=0.0)  # PIG segments carry no pedal, so the pedal term would only pay for "pedal up"
+                       sustain=0.0, onset=0.0, frame=0.0)  # PIG segments carry no pedal, so the pedal term would only pay for "pedal up"
 
 _PIECES = {}
 
@@ -122,6 +123,8 @@ class SegmentTask(OmniPianoTask):
         rf.add("idle_lift_reward", lambda ph: -self.w["idle_lift"] * self._idle_lift(ph))
         if self.w["onset"]:
             rf.add("onset_reward", lambda ph: self.w["onset"] * self._onset(ph))
+        if self.w["frame"]:
+            rf.add("frame_reward", lambda ph: self.w["frame"] * self._frame(ph))
 
     def _add_observables(self):
         super()._add_observables()
@@ -199,6 +202,12 @@ class SegmentTask(OmniPianoTask):
         if self.w["wrong_penalty"] > 0:
             return rew - self.w["wrong_penalty"] * wrong
         return rew + 0.5 * (1 - wrong)
+
+    def _frame(self, physics):
+        """The frame-F1 counts of this step: (correct keys - missed keys - wrong keys) / keys wanted (min 1)."""
+        want = np.asarray(self._goal_current[:-1]) > 0.5
+        on = np.asarray(self.piano.activation, bool)
+        return float((on & want).sum() - (~on & want).sum() - (on & ~want).sum()) / max(1, int(want.sum()))
 
     def _onset(self, physics):
         on = np.asarray(self.piano.activation, bool).copy()

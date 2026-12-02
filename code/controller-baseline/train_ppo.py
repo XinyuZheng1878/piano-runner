@@ -32,6 +32,9 @@ REWARDS = {
     # v2: a correct press is worth clearly more than hovering on the key (1.5 vs ~1.8 for hovering alone,
     # on top of it), each correct new note +2, each wrong new note -2 and a wrong key -1 per step.
     "v2": {"press": 3.0, "wrong_penalty": 0.34, "onset": 2.0},
+    # v3: aligned with frame F1: no free "no wrong key" half, a wrong key -0.5, plus +1 per correct key and
+    # -1 per missed / wrong key each step (normalised by keys wanted)
+    "v3": {"wrong_penalty": 0.5, "prepos": 0.0, "smooth": 0.0, "idle_lift": 0.0, "frame": 1.0},
 }
 WEIGHTS = REWARDS["v1"]
 
@@ -115,6 +118,7 @@ def main():
     ap.add_argument("--algo", default="ppo", choices=["ppo", "sac"]); ap.add_argument("--utd", type=float, default=0.25)
     ap.add_argument("--buffer-every", type=int, default=5)
     ap.add_argument("--reward", default="v1", choices=sorted(REWARDS))
+    ap.add_argument("--gamma", type=float, default=0.8, help="SAC discount (OmniPiano protocol: 0.8)")
     ap.add_argument("--finger-ahead", action="store_true", help="also show which finger plays which key ahead")
     ap.add_argument("--torch-threads", type=int, default=0, help="threads for the network updates (main process)")
     ap.add_argument("--clips", default="", help="specialist mode: clips json (make_clips.py) ...")
@@ -155,7 +159,7 @@ def main():
         if a.algo == "sac" and (out / "buffer.pkl").exists():
             model.load_replay_buffer(out / "buffer.pkl"); print("replay buffer", model.replay_buffer.size(), flush=True)
     elif a.algo == "sac":
-        model = SAC("MlpPolicy", venv, gamma=0.8, batch_size=256, buffer_size=1_000_000, learning_starts=min(5000, int(a.steps) // 2),
+        model = SAC("MlpPolicy", venv, gamma=a.gamma, batch_size=256, buffer_size=1_000_000, learning_starts=min(5000, int(a.steps) // 2),
                     tau=0.005, learning_rate=3e-4, train_freq=1, gradient_steps=max(1, round(a.utd * a.envs)),
                     policy_kwargs=dict(net_arch=[256, 256, 256]), seed=a.seed, device="auto", verbose=0)
     else:
