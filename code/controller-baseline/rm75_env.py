@@ -1,0 +1,159 @@
+"""Same segment training as seg_env.py, but on the real robot model: two RM75 arms + two L20 hands
+(ros2_ws third_party/robopianist, task PianoWithRM75L20). Same make_seg_env / inner_task interface, so
+train_ppo.py uses it when ROBOT=rm75 is set.
+
+Needs the ros2_ws robopianist first on PYTHONPATH (it shadows OmniPiano's copy); omnipiano is not imported.
+PIG files: $PIG_DIR, else the first robopianist/music/data/pig_single_finger found on sys.path.
+
+Differences from the Shadow-hand env (seg_env.py):
+  * action is 47 joint/channel targets (arms 2x7, hands 2x16, sustain). The policy outputs a in [-1, 1];
+    a = 0 is the static5 home pose, a = +-1 the joint/command limits (piecewise linear), so an untrained
+    policy starts with the hands over the keys instead of at mid-range of every arm joint;
+  * no forearm slide, so hands are not placed above the first note: the arms must move there;
+  * arm targets move at most ARM_STEP rad per step (real arm speed); a simulator blow-up ends the episode;
+  * official RoboPianist reward terms of the task (key press, PIG fingering, energy, 0.5 for no collision /
+    joint limit violation).
+"""
+import copy, glob, os, sys
+from pathlib import Path
+import numpy as np
+import gymnasium as gym
+from dm_control import composer
+from dm_control.rl.control import PhysicsError
+from dm_control.composer.observation import observable
+from dm_env_wrappers import ConcatObservationWrapper
+from robopianist.music import midi_file
+from robopianist.suite.tasks.piano_with_rm75_l20 import PianoWithRM75L20
+
+LEAD = 0.5
+
+
+def _pig_dir():
+    if os.environ.get("PIG_DIR"):
+        return Path(os.environ["PIG_DIR"])
+    for p in sys.path:
+        for d in glob.glob(os.path.join(p, "**", "robopianist", "music", "data", "pig_single_finger"), recursive=True):
+            if glob.glob(os.path.join(d, "*.proto")):
+                return Path(d)
+    raise FileNotFoundError("PIG data not found: set PIG_DIR")
+
+
+_PIECES = {}
+
+
+def _piece(fname):
+    if fname not in _PIECES:
+        _PIECES[fname] = midi_file.MidiFile.from_file(str(_pig_dir() / fname))
+    return _PIECES[fname]
+
+
+def cut(fname, t0, t1, stretch=1.0):
+    src = _piece(fname).seq
+    seq = copy.deepcopy(src); del seq.notes[:]; del seq.control_changes[:]
+    for n in src.notes:
+        if t0 <= n.start_time < t1:
+            m = seq.notes.add(); m.CopyFrom(n)
+            m.start_time = (n.start_time - t0) * stretch; m.end_time = (min(n.end_time, t1) - t0) * stretch
+    seq.total_time = (t1 - t0) * stretch
+    return midi_file.MidiFile(seq=seq)
+
+
+class SegmentSampler:
+    def __init__(self, segments, sequential=False):
+        self.segments, self.sequential, self._i, self.current = segments, sequential, 0, None
+
+    def set_weights(self, w):  # single-clip specialists: nothing to weight
+        pass
+
+    def __call__(self, initial_value, random_state):
+        if self.sequential:
+            s = self.segments[self._i % len(self.segments)]; self._i += 1
+            self.current = s
+            return cut(s["file"], s["t0"], s["t1"])
+        s = self.segments[random_state.randint(len(self.segments))]; self.current = s
+        u = random_state.uniform(0.0, s["rand_start"]) if s.get("rand_start") else 0.0
+        return cut(s["file"], s["t0"] + u, s["t1"], s.get("stretch", 1.0))
+
+
+class SegmentTask(PianoWithRM75L20):
+    def __init__(self, finger_ahead=False, **kw):
+        self._finger_ahead = finger_ahead
+        super().__init__(**kw)
+
+    def _add_observables(self):
+        super()._add_observables()
+        if not self._finger_ahead:
+            return
+
+        def _ahead(physics):
+            n = self._n_steps_lookahead + 1
+            out = np.zeros((n, 10, 2))
+            for i in range(n):
+                t = self._t_idx + i
+                if t >= len(self._notes):
+                    break
+                for note in self._notes[t]:
+                    if 0 <= note.fingering < 10:
+                        out[i, note.fingering] = (1.0, note.key / 87.0)
+            return out.ravel()
+
+        ob = observable.Generic(_ahead); ob.enabled = True
+        self._task_observables["fingering_ahead"] = ob
+
+
+class GymEnv(gym.Env):
+    """dm_env -> gymnasium, with the home-centred action map. Episodes end when the score ends."""
+
+    def __init__(self, env, task):
+        self._env, self.task = env, task
+        spec = env.action_spec()
+        self.lo, self.hi = spec.minimum.astype(np.float64), spec.maximum.astype(np.float64)
+        self.home = np.clip(task.home_action.astype(np.float64), self.lo, self.hi)
+        ts = env.reset()
+        self.observation_space = gym.spaces.Box(-np.inf, np.inf, ts.observation.shape, np.float32)
+        self.action_space = gym.spaces.Box(-1.0, 1.0, (len(self.lo),), np.float32)
+
+    def to_targets(self, a):
+        a = np.clip(np.asarray(a, np.float64), -1, 1)
+        t = np.where(a >= 0, self.home + a * (self.hi - self.home), self.home + a * (self.home - self.lo))
+        t[-1] = 0.5 * (a[-1] + 1) * (self.hi[-1] - self.lo[-1]) + self.lo[-1]  # sustain: plain map
+        return np.clip(t, self.lo, self.hi)
+
+    ARM = np.r_[0:7, 23:30]   # arm joint targets in the 47-vector
+    ARM_STEP = 0.15           # rad per 50 ms control step (3 rad/s), about the RM75 joint speed limit
+
+    def reset(self, seed=None, options=None):
+        ts = self._env.reset(); self.prev = self.home.copy(); self._obs = ts.observation.astype(np.float32)
+        return self._obs, {}
+
+    def step(self, a):
+        t = self.to_targets(a)
+        t[self.ARM] = self.prev[self.ARM] + np.clip(t[self.ARM] - self.prev[self.ARM], -self.ARM_STEP, self.ARM_STEP)
+        self.prev = t
+        try:
+            ts = self._env.step(t)
+        except PhysicsError:  # simulator blew up (rare, early random policies): end the episode, no reward
+            self.physics_errors = getattr(self, "physics_errors", 0) + 1
+            return self._obs, 0.0, True, False, {"physics_error": True}
+        self._obs = ts.observation.astype(np.float32)
+        return self._obs, float(ts.reward or 0.0), bool(ts.last()), False, {}
+
+
+def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=None, sequential=False,
+                 finger_ahead=False, fingering="annot", place_hands=True, lead=LEAD):
+    """weights / category_weights / place_hands are accepted for interface parity and ignored."""
+    sampler = sampler or SegmentSampler(segments, sequential)
+    s0 = segments[0]
+    task = SegmentTask(finger_ahead=finger_ahead, midi=cut(s0["file"], s0["t0"], s0["t1"]),
+                       trim_silence=False, initial_buffer_time=lead, augmentations=[sampler],
+                       disable_fingering_reward=(fingering == "ot"),
+                       change_color_on_activation=False, gravity_compensation=True)
+    env = composer.Environment(task=task, random_state=seed, strip_singleton_obs_buffer_dim=True)
+    env = ConcatObservationWrapper(env)  # float32 cast in GymEnv (SinglePrecisionWrapper breaks on numpy 2)
+    g = GymEnv(env, task)
+    g.sampler = sampler; g.set_category_weights = sampler.set_weights
+    return g
+
+
+def inner_task(env):
+    return env.task

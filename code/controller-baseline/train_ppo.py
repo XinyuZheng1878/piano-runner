@@ -19,7 +19,10 @@ from stable_baselines3 import PPO, SAC
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import SubprocVecEnv, DummyVecEnv
-import seg_env as E
+if os.environ.get("ROBOT") == "rm75":  # RM75 arms + L20 hands (ros2_ws model); see rm75_env.py
+    import rm75_env as E
+else:
+    import seg_env as E
 
 SEG = "controller-baseline/out/segments.json"
 REWARDS = {
