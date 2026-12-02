@@ -10,7 +10,7 @@ Differences from the Shadow-hand env (seg_env.py):
     a = 0 is the static5 home pose, a = +-1 the joint/command limits (piecewise linear), so an untrained
     policy starts with the hands over the keys instead of at mid-range of every arm joint;
   * no forearm slide, so hands are not placed above the first note: the arms must move there;
-  * arm targets move at most ARM_STEP rad per step (real arm speed); a simulator blow-up ends the episode;
+  * arm and finger targets move at most ARM_STEP / HAND_STEP per step (real RM75 / L20 speeds); a simulator blow-up ends the episode;
   * official RoboPianist reward terms of the task (key press, PIG fingering, energy, 0.5 for no collision /
     joint limit violation).
 """
@@ -120,7 +120,10 @@ class GymEnv(gym.Env):
         return np.clip(t, self.lo, self.hi)
 
     ARM = np.r_[0:7, 23:30]   # arm joint targets in the 47-vector
-    ARM_STEP = 0.15           # rad per 50 ms control step (3 rad/s), about the RM75 joint speed limit
+    ARM_STEP = 0.15           # rad per 50 ms control step (3 rad/s = 172 deg/s; RM75 spec 180-225 deg/s)
+    HAND = np.r_[7:23, 30:46] # L20 command channels (0-255 over each joint's range)
+    HAND_STEP = 30.0          # units per step: ~10 deg / 50 ms = ~200 deg/s (L20 spec 115-250 deg/s, 0.9 s open-close);
+                              # without it the simulated fingers move ~5000 deg/s
 
     def reset(self, seed=None, options=None):
         ts = self._env.reset(); self.prev = self.home.copy(); self._obs = ts.observation.astype(np.float32)
@@ -129,6 +132,7 @@ class GymEnv(gym.Env):
     def step(self, a):
         t = self.to_targets(a)
         t[self.ARM] = self.prev[self.ARM] + np.clip(t[self.ARM] - self.prev[self.ARM], -self.ARM_STEP, self.ARM_STEP)
+        t[self.HAND] = self.prev[self.HAND] + np.clip(t[self.HAND] - self.prev[self.HAND], -self.HAND_STEP, self.HAND_STEP)
         self.prev = t
         try:
             ts = self._env.step(t)
