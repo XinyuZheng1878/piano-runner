@@ -13,3 +13,7 @@ replay buffer 41666
 {'steps': 450000, 'minutes': 29.9, 'mean_episode_reward': 419.964, 'f1_chord+shift': 0.048}
 {'steps': 500004, 'minutes': 40.6, 'mean_episode_reward': 424.247, 'f1_chord+shift': 0.0393}
 {'steps': 550002, 'minutes': 51.1, 'mean_episode_reward': 432.837, 'f1_chord+shift': 0.1142}
+{'steps': 600000, 'minutes': 60.9, 'mean_episode_reward': 434.456, 'f1_chord+shift': 0.073}
+== stretch 1.2 until 900000 steps
+resumed at 600000
+replay buffer 83332
