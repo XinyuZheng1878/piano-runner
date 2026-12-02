@@ -23,7 +23,7 @@ from dm_control.rl.control import PhysicsError
 from dm_control.composer.observation import observable
 from dm_env_wrappers import ConcatObservationWrapper
 from robopianist.music import midi_file
-from robopianist.suite.tasks.piano_with_rm75_l20 import PianoWithRM75L20
+from robopianist.suite.tasks.piano_with_rm75_l20 import PianoWithRM75L20, RM75MidiFile
 
 LEAD = 0.5
 
@@ -43,7 +43,7 @@ _PIECES = {}
 
 def _piece(fname):
     if fname not in _PIECES:
-        _PIECES[fname] = midi_file.MidiFile.from_file(str(_pig_dir() / fname))
+        _PIECES[fname] = midi_file.MidiFile.from_file(str(_pig_dir() / fname))  # PIG: finger in note.part
     return _PIECES[fname]
 
 
@@ -55,7 +55,7 @@ def cut(fname, t0, t1, stretch=1.0):
             m = seq.notes.add(); m.CopyFrom(n)
             m.start_time = (n.start_time - t0) * stretch; m.end_time = (min(n.end_time, t1) - t0) * stretch
     seq.total_time = (t1 - t0) * stretch
-    return midi_file.MidiFile(seq=seq)
+    return RM75MidiFile(seq=seq, annotated=True)  # all-thumb (part 0) clips still count as fingered
 
 
 class SegmentSampler:
@@ -136,7 +136,9 @@ class GymEnv(gym.Env):
             self.physics_errors = getattr(self, "physics_errors", 0) + 1
             return self._obs, 0.0, True, False, {"physics_error": True}
         self._obs = ts.observation.astype(np.float32)
-        return self._obs, float(ts.reward or 0.0), bool(ts.last()), False, {}
+        # as OmniPiano's adapter: discount 0 = the task ended it, otherwise the score ran out (time limit)
+        term = bool(ts.last() and ts.discount == 0.0)
+        return self._obs, float(ts.reward or 0.0), term, bool(ts.last() and not term), {}
 
 
 def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=None, sequential=False,
