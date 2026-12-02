@@ -36,6 +36,8 @@ start_job() {  # $1 job dir, $2 out dir, $3 state dir
 
 tick=0
 while true; do
+  # a pull --rebase interrupted earlier leaves the clone stuck (no more jobs or reports): drop it and retry
+  if [ -d "$REPO/.git/rebase-merge" ] || [ -d "$REPO/.git/rebase-apply" ]; then G rebase --abort 2>/dev/null || G rebase --quit; fi
   G pull -q --rebase || true
   changed=0
   if [ "$(git -C "$REPO" hash-object "$0")" != "$SELF" ]; then exec bash "$0"; fi   # runner updated: restart
