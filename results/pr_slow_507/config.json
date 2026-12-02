@@ -1,7 +1,7 @@
 {
  "out": "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/pr_slow_507",
  "cats": "single",
- "steps": 900000.0,
+ "steps": 1500000.0,
  "envs": 6,
  "eval_every": 50000.0,
  "adaptive": false,
@@ -14,7 +14,7 @@
  "torch_threads": 3,
  "clips": "controller-baseline/out/clips.json",
  "clip": 507,
- "stretch": 1.2,
+ "stretch": 1.0,
  "rand_start": 0.0,
  "piece": "",
  "fingering": "annot",
