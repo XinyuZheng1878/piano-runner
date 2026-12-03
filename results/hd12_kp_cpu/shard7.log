@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_b/code/human-hand/vision/kp_batch.py", line 88, in <module>
+    main()
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_b/code/human-hand/vision/kp_batch.py", line 63, in main
+    model = Wholebody(mode=a.mode, backend="onnxruntime", device=a.device, to_openpose=False)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/lib/python3.10/site-packages/rtmlib/tools/solution/wholebody.py", line 98, in __init__
+    self.det_model = YOLOX(det,
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/lib/python3.10/site-packages/rtmlib/tools/object_detection/yolox.py", line 39, in __init__
+    super().__init__(onnx_model,
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/lib/python3.10/site-packages/rtmlib/tools/base.py", line 85, in __init__
+    self.session = ort.InferenceSession(path_or_bytes=onnx_model,
+TypeError: main.<locals>._capped() missing 1 required positional argument: 'path'
