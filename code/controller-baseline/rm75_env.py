@@ -11,7 +11,8 @@ Differences from the Shadow-hand env (seg_env.py):
     policy starts with the hands over the keys instead of at mid-range of every arm joint;
   * no forearm slide, so hands are not placed above the first note: the arms must move there;
   * arm and finger targets move at most ARM_STEP / HAND_STEP per step (real RM75 / L20 speeds); a simulator blow-up ends the episode;
-  * official RoboPianist reward terms of the task (key press, PIG fingering, energy, 0.5 for no collision /
+  * home is static5 with both arms lowered by HOME_DROP and is reached during reset, before the score starts;
+  * official RoboPianist reward terms of the task (plus the v3 frame term when weights['frame'] > 0) (key press, PIG fingering, energy, 0.5 for no collision /
     joint limit violation).
 """
 import copy, glob, os, sys
@@ -26,6 +27,9 @@ from robopianist.music import midi_file
 from robopianist.suite.tasks.piano_with_rm75_l20 import PianoWithRM75L20, RM75MidiFile
 
 LEAD = 0.5
+SETTLE = int(os.environ.get("RM75_SETTLE", "10"))  # control steps spent moving to home at reset (added to the lead)
+HOME_DROP = float(os.environ.get("RM75_HOME_DROP", "0.08"))  # rad off arm joint 2 at home: static5 leaves fingertips
+# ~4.5 cm above the keys and a finger alone can reach down only ~2.6 cm; 0.08 puts them ~0.5 cm above the key tops
 
 
 def _pig_dir():
@@ -108,7 +112,10 @@ class GymEnv(gym.Env):
         self._env, self.task = env, task
         spec = env.action_spec()
         self.lo, self.hi = spec.minimum.astype(np.float64), spec.maximum.astype(np.float64)
-        self.home = np.clip(task.home_action.astype(np.float64), self.lo, self.hi)
+        home = task.home_action.astype(np.float64).copy()
+        home[[1, 24]] -= HOME_DROP  # lower both arms (joint 2) so single fingers can press keys
+        self.home = np.clip(home, self.lo, self.hi)
+        self.frame_w = 0.0
         ts = env.reset()
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, ts.observation.shape, np.float32)
         self.action_space = gym.spaces.Box(-1.0, 1.0, (len(self.lo),), np.float32)
@@ -126,7 +133,10 @@ class GymEnv(gym.Env):
                               # without it the simulated fingers move ~5000 deg/s
 
     def reset(self, seed=None, options=None):
-        ts = self._env.reset(); self.prev = self.home.copy(); self._obs = ts.observation.astype(np.float32)
+        ts = self._env.reset(); self.prev = self.home.copy()
+        for _ in range(SETTLE):  # move to the lowered home; make_seg_env adds this time to the lead
+            ts = self._env.step(self.home)
+        self._obs = ts.observation.astype(np.float32)
         return self._obs, {}
 
     def step(self, a):
@@ -140,23 +150,28 @@ class GymEnv(gym.Env):
             self.physics_errors = getattr(self, "physics_errors", 0) + 1
             return self._obs, 0.0, True, False, {"physics_error": True}
         self._obs = ts.observation.astype(np.float32)
+        r = float(ts.reward or 0.0)
+        if self.frame_w:  # same frame term as seg_env v3: (tp - fn - fp) / wanted
+            want = np.asarray(self.task._goal_current[:-1]) > 0.5; on = np.asarray(self.task.piano.activation, bool)
+            r += self.frame_w * float((on & want).sum() - (~on & want).sum() - (on & ~want).sum()) / max(1, int(want.sum()))
         # as OmniPiano's adapter: discount 0 = the task ended it, otherwise the score ran out (time limit)
         term = bool(ts.last() and ts.discount == 0.0)
-        return self._obs, float(ts.reward or 0.0), term, bool(ts.last() and not term), {}
+        return self._obs, r, term, bool(ts.last() and not term), {}
 
 
 def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=None, sequential=False,
                  finger_ahead=False, fingering="annot", place_hands=True, lead=LEAD):
-    """weights / category_weights / place_hands are accepted for interface parity and ignored."""
+    """category_weights / place_hands are accepted for interface parity and ignored; of weights only 'frame' is used."""
     sampler = sampler or SegmentSampler(segments, sequential)
     s0 = segments[0]
     task = SegmentTask(finger_ahead=finger_ahead, midi=cut(s0["file"], s0["t0"], s0["t1"]),
-                       trim_silence=False, initial_buffer_time=lead, augmentations=[sampler],
+                       trim_silence=False, initial_buffer_time=lead + SETTLE * 0.05, augmentations=[sampler],
                        disable_fingering_reward=(fingering == "ot"),
                        change_color_on_activation=False, gravity_compensation=True)
     env = composer.Environment(task=task, random_state=seed, strip_singleton_obs_buffer_dim=True)
     env = ConcatObservationWrapper(env)  # float32 cast in GymEnv (SinglePrecisionWrapper breaks on numpy 2)
     g = GymEnv(env, task)
+    g.frame_w = float((weights or {}).get("frame", 0.0))
     g.sampler = sampler; g.set_category_weights = sampler.set_weights
     return g
 
