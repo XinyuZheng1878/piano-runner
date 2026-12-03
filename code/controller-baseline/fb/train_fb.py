@@ -44,7 +44,8 @@ def build_args(argv=None):
     A("--utd", type=float, default=0.1, help="gradient updates per env step")
     A("--z-dim", type=int, default=256); A("--hidden", type=int, default=1024); A("--layers", type=int, default=2)
     A("--batch", type=int, default=1024); A("--discount", type=float, default=0.9)
-    A("--seq", type=int, default=8, help="L: score / expert frames averaged into one z"); A("--lam", type=float, default=1.0)
+    A("--seq", type=int, default=8, help="L: score / expert frames averaged into one z"); A("--lam", type=float, default=0.8)
+    A("--obs-score", type=int, default=2, help="K: the next K score frames are also given to pi/F/Q/D (immediate target)")
     A("--lr-f", type=float, default=1e-4); A("--lr-b", type=float, default=1e-5); A("--lr-actor", type=float, default=1e-4)
     A("--lr-critic", type=float, default=1e-4); A("--lr-disc", type=float, default=1e-5)
     A("--ortho", type=float, default=100.0); A("--q-loss", type=float, default=0.1)
@@ -71,15 +72,20 @@ class Agent:
         fcfg = cfg_ns(hidden_dim=a.hidden, model="simple", hidden_layers=a.layers, embedding_layers=2,
                       num_parallel=2, ensemble_mode="batch")
         acfg = cfg_ns(hidden_dim=a.hidden, model="simple", hidden_layers=a.layers, embedding_layers=2)
+        self.K = a.obs_score; IN = OBS_DIM + self.K * N_KEYS
         self.B = nets.build_backward(N_KEYS, d, cfg_ns(hidden_dim=256, hidden_layers=1, norm=True)).to(dev)
-        self.F = nets.build_forward(OBS_DIM, d, ACT_DIM, fcfg).to(dev)
-        self.pi = nets.build_actor(OBS_DIM, d, ACT_DIM, acfg).to(dev)
-        self.Q = nets.build_forward(OBS_DIM, d, ACT_DIM, fcfg, output_dim=1).to(dev)
-        self.D = nets.build_discriminator(OBS_DIM, d, cfg_ns(hidden_dim=1024, hidden_layers=3)).to(dev)
-        self.QA = nets.build_forward(OBS_DIM, d, ACT_DIM, fcfg, output_dim=1).to(dev)
+        self.F = nets.build_forward(IN, d, ACT_DIM, fcfg).to(dev)
+        self.pi = nets.build_actor(IN, d, ACT_DIM, acfg).to(dev)
+        self.Q = nets.build_forward(IN, d, ACT_DIM, fcfg, output_dim=1).to(dev)
+        self.D = nets.build_discriminator(IN, d, cfg_ns(hidden_dim=1024, hidden_layers=3)).to(dev)
+        self.QA = nets.build_forward(IN, d, ACT_DIM, fcfg, output_dim=1).to(dev)
         for m in (self.B, self.F, self.pi, self.Q, self.D, self.QA):
             m.apply(nets.weight_init)
-        self.norm = torch.nn.BatchNorm1d(OBS_DIM, affine=False, momentum=0.01).to(dev)
+        # running normalisation of the continuous inputs only: key state / sustain (cols 104..192) are 0..1 and
+        # rarely active, so dividing by their tiny std would make huge spikes; score frames are binary as well
+        cont = torch.ones(OBS_DIM, dtype=torch.bool); cont[104:193] = False
+        self.cont = cont.to(dev)
+        self.norm = torch.nn.BatchNorm1d(int(cont.sum()), affine=False, momentum=0.01).to(dev)
         self.Bt, self.Ft, self.Qt, self.QAt = (copy.deepcopy(x) for x in (self.B, self.F, self.Q, self.QA))
         self.opt = dict(F=torch.optim.Adam(self.F.parameters(), lr=a.lr_f), B=torch.optim.Adam(self.B.parameters(), lr=a.lr_b),
                         pi=torch.optim.Adam(self.pi.parameters(), lr=a.lr_actor), Q=torch.optim.Adam(self.Q.parameters(), lr=a.lr_critic),
@@ -104,15 +110,26 @@ class Agent:
         return self.project((b * self.win_w[None, :, None]).sum(1))
 
     def normalize(self, x, update=False):
+        """x: (n, OBS_DIM) raw obs -> normalised continuous part, raw key part."""
+        xc = x[:, self.cont]
         if update:
-            self.norm.train(); self.norm(x)
+            self.norm.train(); self.norm(xc)
         self.norm.eval()
         with torch.no_grad():
-            return self.norm(x)
+            out = x.clone(); out[:, self.cont] = self.norm(xc).clamp(-10, 10)
+            return out
+
+    def inp(self, obs, score, update=False):
+        """network input: normalised obs + the first K score frames (what must sound now / next)."""
+        o = self.normalize(torch.as_tensor(obs, dtype=torch.float32, device=self.a.device), update)
+        if self.K == 0:
+            return o
+        sc = torch.as_tensor(score, dtype=torch.float32, device=self.a.device)[:, :self.K].reshape(o.shape[0], -1)
+        return torch.cat([o, sc], 1)
 
     @torch.no_grad()
-    def act(self, obs, z, mean=True):
-        o = self.normalize(torch.as_tensor(obs, device=self.a.device))
+    def act(self, obs, score, z, mean=True):
+        o = self.inp(obs, score)
         dist = self.pi(o, z, self.a.actor_std)
         return (dist.mean if mean else dist.sample()).cpu().numpy()
 
@@ -125,22 +142,30 @@ class Agent:
         return m - pen * d
 
     # --- one gradient update
-    def update(self, tb, eb):
+    def update(self, tb, eb, n_online):
+        """tb: transitions (first n_online from the replay, the rest expert transitions); eb: expert states with
+        the window of keys the expert reached from there on (future window, same timing as the tracking z)."""
         a = self.a
-        obs = self.normalize(tb["obs"], update=True); nobs = self.normalize(tb["next_obs"], update=True)
-        act, nach, z_roll, score = tb["action"], tb["ach"], tb["z"], tb["score"]
+        score, nscore = tb["score"], tb["next_score"]
+        obs = self.inp(tb["obs"], score, update=True); nobs = self.inp(tb["next_obs"], nscore, update=True)
+        act, nach = tb["action"], tb["ach"]
         disc = a.discount * (1 - tb["term"])
-        eobs = self.normalize(eb["obs"]); L = a.seq
+        eobs = self.inp(eb["obs"], eb["score"]); L = a.seq
         with torch.no_grad():
-            be = self.B(eb["ach"]).reshape(-1, L, a.z_dim)
-            ez = self.project((be * self.win_w[None, :, None]).sum(1)).repeat_interleave(L, 0)
+            be = self.B(eb["ach"].reshape(-1, N_KEYS)).reshape(-1, L, a.z_dim)
+            ez = self.project((be * self.win_w[None, :, None]).sum(1))
+            # z stored at collection time came from an older B: tracking intents are recomputed with the current B
+            z_roll = torch.where(tb["trk"] > 0.5, self.track_z(score), tb["z"])
         m = {}
-        # discriminator: expert (obs, z_expert) vs online (obs, z used in the rollout)
+        # discriminator: expert (obs, z_expert) vs online replay only (expert transitions mixed into tb are not negatives)
         if a.reg > 0:
-            el = self.D.compute_logits(eobs, ez); ul = self.D.compute_logits(obs, z_roll)
+            on_o, on_z = obs[:n_online], z_roll[:n_online]
+            j = torch.randint(0, eobs.shape[0], (n_online,), device=obs.device)
+            eo, ezz = eobs[j], ez[j]
+            el = self.D.compute_logits(eo, ezz); ul = self.D.compute_logits(on_o, on_z)
             dl = (-Fn.logsigmoid(el) + Fn.softplus(ul)).mean()
-            al = torch.rand(obs.shape[0], 1, device=obs.device)
-            xi = (al * eobs + (1 - al) * obs).requires_grad_(True); zi = (al * ez + (1 - al) * z_roll).requires_grad_(True)
+            al = torch.rand(n_online, 1, device=obs.device)
+            xi = (al * eo + (1 - al) * on_o).requires_grad_(True); zi = (al * ezz + (1 - al) * on_z).requires_grad_(True)
             g = autograd.grad(self.D.compute_logits(xi, zi).sum(), [xi, zi], create_graph=True)
             gp = ((torch.cat(g, 1).norm(2, dim=1) - 1) ** 2).mean()
             self.opt["D"].zero_grad(set_to_none=True); (dl + 10.0 * gp).backward(); self.opt["D"].step()
@@ -154,7 +179,7 @@ class Agent:
                                                  device=obs.device), n, replacement=True)[:, None]
             zg = self.project(self.B(nach[torch.randperm(n, device=obs.device)]))
             zs = self.track_z(score)
-            z = torch.where(src == 0, zg, z); z = torch.where(src == 1, ez[torch.randperm(n, device=obs.device)], z)
+            z = torch.where(src == 0, zg, z); z = torch.where(src == 1, ez[torch.randint(0, ez.shape[0], (n,), device=obs.device)], z)
             z = torch.where(src == 2, zs, z)
             rel = torch.rand(n, 1, device=obs.device) < a.relabel
             z = torch.where(rel, z, z_roll)
@@ -174,8 +199,9 @@ class Agent:
         if a.q_loss > 0:
             with torch.no_grad():
                 nq = self.unc((tF * z).sum(-1), a.pess_fb)
-                cov = Bm.T @ Bm / Bm.shape[0]
-                ir = ((Bm @ torch.linalg.inv(cov + 1e-6 * torch.eye(cov.shape[0], device=cov.device))) * z).sum(-1)
+                # binary key goals repeat a lot (e.g. silence): cov can be near singular -> ridge + solve
+                cov = Bm.T @ Bm / Bm.shape[0] + 1e-2 * torch.eye(Bm.shape[1], device=Bm.device)
+                ir = (torch.linalg.solve(cov, Bm.T).T * z).sum(-1)
                 tq = ir + disc.squeeze(-1) * nq
             q = 0.5 * Fs.shape[0] * Fn.mse_loss((Fs * z).sum(-1), tq.expand(Fs.shape[0], -1))
             loss = loss + a.q_loss * q
@@ -198,7 +224,9 @@ class Agent:
             with torch.no_grad():
                 want = score[:, 0]; on = nach
                 rk = ((on * want).sum(-1) - (on * (1 - want)).sum(-1) - ((1 - on) * want).sum(-1)) / want.sum(-1).clamp(min=1)
-                nva = self.unc(self.QAt(nobs, z, na), a.pess_critic)
+                zn = self.track_z(nscore)  # the tracking intent moves on with the score
+                nax = self.pi(nobs, zn, a.actor_std).sample(clip=a.stddev_clip)
+                nva = self.unc(self.QAt(nobs, zn, nax), a.pess_critic)
                 tqa = rk[:, None] + disc * nva
             QAs = self.QA(obs, z, act)
             w = on_score[None].expand(QAs.shape[0], -1, -1)
@@ -235,7 +263,7 @@ class Agent:
 # ----------------------------------------------------------------------------------------------- buffers
 class Replay:
     SPEC = dict(obs=(OBS_DIM, torch.float32), next_obs=(OBS_DIM, torch.float32), action=(ACT_DIM, torch.float32),
-                ach=(N_KEYS, torch.uint8), score=(LOOK * N_KEYS, torch.uint8), z=(None, torch.float32), term=(1, torch.float32), trk=(1, torch.float32))
+                ach=(N_KEYS, torch.uint8), score=(LOOK * N_KEYS, torch.uint8), next_score=(LOOK * N_KEYS, torch.uint8), z=(None, torch.float32), term=(1, torch.float32), trk=(1, torch.float32))
 
     def __init__(self, cap, z_dim, device):
         self.cap, self.n, self.i, self.dev = cap, 0, 0, device
@@ -250,46 +278,55 @@ class Replay:
     def sample(self, b, dev):
         idx = torch.randint(0, self.n, (b,), device=self.dev)
         out = {k: v[idx].to(dev, non_blocking=True) for k, v in self.d.items()}
-        out["ach"] = out["ach"].float(); out["score"] = out["score"].float().reshape(b, LOOK, N_KEYS)
+        out["ach"] = out["ach"].float()
+        for k in ("score", "next_score"):
+            out[k] = out[k].float().reshape(b, LOOK, N_KEYS)
         return out
 
 
 class Experts:
-    """Windows of L consecutive expert steps (within one episode)."""
+    """Specialist recordings (fb/record_expert.py). Per step: obs, score (before the step), next_obs, next_score,
+    act, ach (keys sounding after the step)."""
+    KEYS = ("obs", "ach", "score", "next_obs", "next_score", "act")
 
     def __init__(self, files, L, device):
-        O, A, starts = [], [], []; off = 0; T = {k: [] for k in ("next_obs", "act", "score")}
+        D = {k: [] for k in self.KEYS}; starts = []; off = 0
         for f in files:
             d = np.load(f); ep = d["ep"]
-            O.append(d["obs"]); A.append(d["ach"])
-            if all(k in d.files for k in T):
-                for k in T:
-                    T[k].append(d[k])
+            missing = [k for k in self.KEYS if k not in d.files and k != "next_score"]
+            assert not missing, f"{f}: recorded with an old record_expert.py, missing {missing}"
+            for k in self.KEYS:
+                if k == "next_score" and k not in d.files:  # older recordings: next step's score, same episode
+                    sc = d["score"].reshape(len(ep), LOOK, N_KEYS); ns = np.zeros_like(sc)
+                    ns[:-1] = sc[1:]; last = np.r_[ep[1:] != ep[:-1], True]
+                    ns[last, :-1] = sc[last, 1:]; ns[last, -1] = 0  # episode end: the window just moves on
+                    D[k].append(ns.reshape(d["score"].shape))
+                else:
+                    D[k].append(d[k])
             for e in np.unique(ep):
                 ix = np.where(ep == e)[0]
-                starts += list(off + ix[: max(0, len(ix) - L + 1)])
+                starts += list(off + ix[: max(0, len(ix) - L + 1)])  # windows that stay inside the episode
             off += len(ep)
-        self.obs = torch.as_tensor(np.concatenate(O)).to(device); self.ach = torch.as_tensor(np.concatenate(A)).float().to(device)
+        cat = lambda k, t: torch.as_tensor(np.concatenate(D[k])).to(t).to(device)
+        self.obs, self.next_obs, self.act = cat("obs", torch.float32), cat("next_obs", torch.float32), cat("act", torch.float32)
+        self.ach = cat("ach", torch.float32)
+        self.score = cat("score", torch.uint8).reshape(-1, LOOK, N_KEYS); self.next_score = cat("next_score", torch.uint8).reshape(-1, LOOK, N_KEYS)
         self.starts = torch.as_tensor(np.array(starts)).to(device); self.L = L
-        self.has_tr = all(len(v) == len(files) for v in T.values()) and len(files) > 0
-        if self.has_tr:
-            self.next_obs = torch.as_tensor(np.concatenate(T["next_obs"])).to(device)
-            self.act = torch.as_tensor(np.concatenate(T["act"])).to(device)
-            self.score = torch.as_tensor(np.concatenate(T["score"])).to(device)
 
     def transitions(self, b, dev, agent):
         """Expert transitions in the replay format; z = the score's tracking intent (they were playing the score)."""
         i = torch.randint(0, len(self.obs), (b,), device=self.obs.device)
-        sc = self.score[i].to(dev).float().reshape(b, LOOK, N_KEYS)
+        sc = self.score[i].to(dev).float()
         return dict(obs=self.obs[i].to(dev), next_obs=self.next_obs[i].to(dev), action=self.act[i].to(dev),
-                    ach=self.ach[i].to(dev), score=sc, z=agent.track_z(sc), term=torch.zeros(b, 1, device=dev),
-                    trk=torch.ones(b, 1, device=dev))
+                    ach=self.ach[i].to(dev), score=sc, next_score=self.next_score[i].to(dev).float(), z=agent.track_z(sc),
+                    term=torch.zeros(b, 1, device=dev), trk=torch.ones(b, 1, device=dev))
 
     def sample(self, b, dev):
-        n = b // self.L
-        s = self.starts[torch.randint(0, len(self.starts), (n,), device=self.starts.device)]
-        idx = (s[:, None] + torch.arange(self.L, device=s.device)[None]).reshape(-1)
-        return dict(obs=self.obs[idx].to(dev), ach=self.ach[idx].to(dev))
+        """b expert states, each with the keys the expert reached over the next L steps (future window, like
+        the tracking intent built from the score at that state)."""
+        s = self.starts[torch.randint(0, len(self.starts), (b,), device=self.starts.device)]
+        idx = s[:, None] + torch.arange(self.L, device=s.device)[None]
+        return dict(obs=self.obs[s].to(dev), score=self.score[s].to(dev).float(), ach=self.ach[idx].to(dev))
 
 
 # ----------------------------------------------------------------------------------------------- eval
@@ -298,7 +335,7 @@ def evaluate(agent, venv, n_clips):
     st = venv.reset(); done = np.zeros(venv.n, bool); cnt = np.zeros((venv.n, 3))
     while not done.all():
         z = agent.track_z(st["score"])
-        acts = agent.act(st["obs"], z, mean=True)
+        acts = agent.act(st["obs"], st["score"], z, mean=True)
         outs = venv.step(acts)
         for i, o in enumerate(outs):
             if not done[i]:
@@ -368,10 +405,11 @@ def main(argv=None):
         if t - t0 < a.seed_steps:  # (also after a resume: the replay starts empty)
             acts = rng.uniform(-1, 1, (n, ACT_DIM)).astype(np.float32)
         else:
-            acts = agent.act(st["obs"], z, mean=False)
+            acts = agent.act(st["obs"], st["score"], z, mean=False)
         outs = venv.step(acts)
         rb.add(obs=st["obs"], next_obs=np.stack([o["obs"] for o in outs]), action=acts,
                ach=np.stack([o["ach"] for o in outs]), score=st["score"].reshape(n, -1),
+               next_score=np.stack([o["score"] for o in outs]).reshape(n, -1),
                z=z.cpu().numpy() if rb.dev == "cpu" else z, term=np.array([[o["terminated"]] for o in outs], np.float32), trk=track.astype(np.float32)[:, None].copy())
         for i, o in enumerate(outs):
             if track[i]:
@@ -384,12 +422,12 @@ def main(argv=None):
         t += n
         if t - t0 >= a.seed_steps and (t // n) % a.update_every == 0:
             for _ in range(n_upd):
-                k = int(a.batch * a.mix_expert) if experts.has_tr else 0
+                k = int(a.batch * a.mix_expert)
                 tb = rb.sample(a.batch - k, a.device)
                 if k:
                     ex = experts.transitions(k, a.device, agent)
                     tb = {key: torch.cat([tb[key], ex[key]]) for key in tb}
-                mets.append(agent.update(tb, experts.sample(a.batch, a.device)))
+                mets.append(agent.update(tb, experts.sample(a.batch, a.device), a.batch - k))
         if t >= next_eval:
             f = evaluate(agent, ev, len(seen) + len(unseen))
             fs, fu = float(np.mean(f[:len(seen)])), float(np.mean(f[len(seen):]))
