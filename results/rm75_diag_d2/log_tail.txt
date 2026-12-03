@@ -1,1 +1,155 @@
 Thu Dec  3 10:35:04 UTC 2026
+ 10:35:04 up 42 days,  4:29,  0 user,  load average: 27.79, 38.63, 41.87
+64
+--- top
+top - 10:35:05 up 42 days,  4:29,  0 user,  load average: 27.79, 38.63, 41.87
+Tasks:  76 total,  12 running,  64 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 39.2 us,  2.4 sy,  0.0 ni, 57.7 id,  0.0 wa,  0.0 hi,  0.7 si,  0.0 st 
+MiB Mem : 515382.1 total,   6604.2 free, 153621.1 used, 358693.9 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used. 361760.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  40469 root      20   0 6667036 989.5m  29620 R 540.0   0.2      6,36 python
+  48578 root      20   0 6661240 985.1m  29852 R 540.0   0.2      6,37 python
+  31924 root      20   0 6669288 939508  31556 R 500.0   0.2      6,18 python
+  56954 root      20   0 6663544 998.7m  29612 R 490.0   0.2      6,17 python
+3812062 root      20   0   17.1g   3.4g 212400 R  50.0   0.7  99:01.42 python
+4018976 root      20   0   17.2g  13.3g 212480 R  50.0   2.7     12,45 python
+3811765 root      20   0   17.1g   3.3g 212320 R  30.0   0.7  98:42.56 python
+      1 root      20   0    2800   1128   1036 S   0.0   0.0   0:00.01 sh
+      7 root      20   0    4588   3964   3364 S   0.0   0.0   0:48.33 launch_jupyterl
+    242 root      20   0    4456   2168   1712 S   0.0   0.0   0:00.00 launch_jupyterl
+    244 root      20   0  587552 121536  10272 S   0.0   0.0   0:58.50 jupyter-lab
+    245 root      20   0    4456   2168   1712 S   0.0   0.0   0:00.00 launch_jupyterl
+    247 root      20   0 1115676  34056  14872 S   0.0   0.0   0:00.40 node
+    447 root      20   0 1050852  37720  16224 S   0.0   0.0   0:02.48 node
+  31905 root      20   0    4712   3484   3208 S   0.0   0.0   0:00.00 bash
+  31917 root      20   0    4712   3628   3332 S   0.0   0.0   0:00.04 bash
+  63935 root      20   0    5072   2224   1916 S   0.0   0.0   0:00.04 bash
+  83376 root      20   0    4972   4340   3688 S   0.0   0.0   0:00.18 bash
+  88519 root      20   0    4972   2280   1624 S   0.0   0.0   0:00.00 bash
+  88520 root      20   0    5644   4544   3588 S   0.0   0.0   0:09.10 bash
+ 352580 root      20   0    3084   1084    992 S   0.0   0.0   0:00.00 sleep
+ 355279 root      20   0    3084   1100   1008 S   0.0   0.0   0:00.00 sleep
+ 356167 root      20   0    4588   2312   1712 S   0.0   0.0   0:00.00 launch_jupyterl
+ 356172 root      20   0    4588   2568   1968 S   0.0   0.0   0:00.11 launch_jupyterl
+ 356173 root      20   0   24480   2320   1844 S   0.0   0.0   0:00.00 sort
+ 356218 root      20   0    3084   1108   1012 S   0.0   0.0   0:00.00 sleep
+ 356456 root      20   0    3084   1104   1008 S   0.0   0.0   0:00.00 sleep
+ 356464 root      20   0    4328   3552   3212 S   0.0   0.0   0:00.06 bash
+ 356504 root      20   0    3084   1052    956 S   0.0   0.0   0:00.00 sleep
+ 357980 root      20   0    4712   3536   3268 S   0.0   0.0   0:00.01 bash
+ 357985 root      20   0    4712   3608   3320 S   0.0   0.0   0:00.00 bash
+ 358001 root      20   0    9256   4960   3072 R   0.0   0.0   0:00.00 top
+ 358002 root      20   0    3096   1080    984 S   0.0   0.0   0:00.00 head
+--- train procs
+3811765 Rl   93.4    01:45:40 - /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py --o
+3812062 Rl   93.7    01:45:40 - /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py --o
+3816792 S     0.0    01:45:22 pipe_read /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.resource_trac
+3816793 S     0.0    01:45:22 ep_poll /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816797 S     5.7    01:45:22 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816798 S     5.8    01:45:22 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816799 S     5.8    01:45:22 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816800 S     5.7    01:45:22 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816801 S     5.7    01:45:23 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816802 S     5.7    01:45:23 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816806 S     0.0    01:45:23 pipe_read /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.resource_trac
+3816807 S     0.0    01:45:23 ep_poll /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816808 S     5.6    01:45:23 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816809 S     5.5    01:45:23 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816810 S     5.5    01:45:24 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816811 S     5.5    01:45:24 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816812 S     5.5    01:45:24 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+3816813 S     5.5    01:45:24 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+4018976 Rl    230    05:31:53 - /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py --o
+4020193 S     0.0    05:31:50 pipe_read /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.resource_trac
+4020194 S     0.0    05:31:51 ep_poll /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+4020195 S    19.5    05:31:51 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+4020196 S    19.4    05:31:51 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+4020197 S    19.5    05:31:51 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+4020198 S    19.5    05:31:51 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+4020199 S    19.7    05:31:52 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+4020200 S    19.5    05:31:52 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+--- run dirs
+== rm75s_ode
+drwxr-xr-x   2 root root     4096 08:59 .
+drwxr-xr-x 104 root root     4096 09:15 ..
+-rw-r--r--   1 root root 22827289 09:10 ckpt.zip
+-rw-r--r--   1 root root      706 08:49 config.json
+-rw-r--r--   1 root root       99 09:10 progress.csv
+-rw-r--r--   1 root root       17 09:10 state.json
+== rm75s_twinkle
+drwxr-xr-x   2 root root     4096 08:59 .
+drwxr-xr-x 104 root root     4096 09:15 ..
+-rw-r--r--   1 root root 22827289 09:09 ckpt.zip
+-rw-r--r--   1 root root      710 08:49 config.json
+-rw-r--r--   1 root root       98 09:09 progress.csv
+-rw-r--r--   1 root root       17 09:09 state.json
+== rm75t_470_v3
+drwxr-xr-x 104 root root        4096 09:15 ..
+-rw-r--r--   1 root root 11767969398 08:20 buffer.pkl
+-rw-r--r--   1 root root    22940743 09:02 ckpt.zip
+-rw-r--r--   1 root root         725 05:03 config.json
+-rw-r--r--   1 root root         730 09:02 progress.csv
+-rw-r--r--   1 root root          18 09:02 state.json
+== rm75s_ode300
+total 2
+drwxr-xr-x   2 root root 4096 09:15 .
+drwxr-xr-x 104 root root 4096 09:15 ..
+-rw-r--r--   1 root root  709 09:15 config.json
+== rm75s_twinkle300
+total 2
+drwxr-xr-x   2 root root 4096 09:15 .
+drwxr-xr-x 104 root root 4096 09:15 ..
+-rw-r--r--   1 root root  713 09:15 config.json
+== rm75s_470_v0b
+drwxr-xr-x   2 root root     4096 09:08 .
+drwxr-xr-x 104 root root     4096 09:15 ..
+-rw-r--r--   1 root root 22940700 09:08 ckpt.zip
+-rw-r--r--   1 root root      710 08:59 config.json
+-rw-r--r--   1 root root       71 09:08 progress.csv
+-rw-r--r--   1 root root       16 09:08 state.json
+== rm75s_261_v3b
+== v3_261
+drwxr-xr-x 104 root root        4096 09:15 ..
+-rw-r--r--   1 root root 11359970511 08:33 buffer.pkl
+-rw-r--r--   1 root root    22344928 09:09 ckpt.zip
+-rw-r--r--   1 root root         719 02:15 config.json
+-rw-r--r--   1 root root        1470 09:09 progress.csv
+-rw-r--r--   1 root root          18 09:09 state.json
+--- runner logs
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75_261
+env ok /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/ros2_ws/third_party/robopianist/robopianist/__init__.py
+{'steps': 50004, 'minutes': 8.6, 'mean_episode_reward': 61.11, 'f1_shift': 0.0}
+{'steps': 100002, 'minutes': 17.8, 'mean_episode_reward': 102.725, 'f1_shift': 0.0}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75_diag_d2
+{'steps': 50004, 'minutes': 8.6, 'mean_episode_reward': 61.11, 'f1_shift': 0.0}
+{'steps': 100002, 'minutes': 17.8, 'mean_episode_reward': 102.725, 'f1_shift': 0.0}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75_diag_d2
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75h_261_v3
+{'steps': 550002, 'minutes': 104.7, 'mean_episode_reward': 67.293, 'f1_shift': 0.0}
+{'steps': 600000, 'minutes': 113.5, 'mean_episode_reward': 73.647, 'f1_shift': 0.0}
+{'steps': 650004, 'minutes': 122.4, 'mean_episode_reward': 79.18, 'f1_shift': 0.0}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75r_261_v3
+env ok /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/ros2_ws/third_party/robopianist/robopianist/__init__.py
+{'steps': 50004, 'minutes': 8.6, 'mean_episode_reward': 147.355, 'f1_shift': 0.0493}
+{'steps': 100002, 'minutes': 17.2, 'mean_episode_reward': 199.623, 'f1_shift': 0.0202}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75s_261_v3
+{'steps': 1400004, 'minutes': 268.1, 'mean_episode_reward': 268.697, 'f1_shift': 0.3948}
+{'steps': 1450002, 'minutes': 277.8, 'mean_episode_reward': 267.064, 'f1_shift': 0.3993}
+{'steps': 1500000, 'minutes': 287.6, 'mean_episode_reward': 270.981, 'f1_shift': 0.3748}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75s_ode
+env ok /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/ros2_ws/third_party/robopianist/robopianist/__init__.py
+{'steps': 50004, 'minutes': 9.5, 'mean_episode_reward': 385.617, 'f1_single': 0.6625}
+{'steps': 100002, 'minutes': 20.5, 'mean_episode_reward': 512.484, 'f1_single': 0.8125}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75s_twinkle
+env ok /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/ros2_ws/third_party/robopianist/robopianist/__init__.py
+{'steps': 50004, 'minutes': 9.1, 'mean_episode_reward': 390.37, 'f1_single': 0.6931}
+{'steps': 100002, 'minutes': 19.2, 'mean_episode_reward': 517.981, 'f1_single': 0.8105}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/rm75t_470_v3
+{'steps': 1100004, 'minutes': 217.4, 'mean_episode_reward': 457.819, 'f1_single': 0.7613}
+{'steps': 1150002, 'minutes': 228.1, 'mean_episode_reward': 461.457, 'f1_single': 0.7711}
+{'steps': 1200000, 'minutes': 239.1, 'mean_episode_reward': 461.757, 'f1_single': 0.7779}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/v3_261
+tail: cannot open '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state_d/v3_261/log.txt' for reading: No such file or directory
+--- dmesg
