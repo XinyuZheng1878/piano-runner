@@ -1,9 +1,12 @@
-2026-12-03T08:05:16Z
- 08:05:16 up 104 days,  5:40,  0 user,  load average: 11.48, 12.37, 12.97
+2026-12-03T08:08:17Z
+ 08:08:17 up 104 days,  5:43,  0 user,  load average: 11.45, 12.06, 12.75
                total        used        free      shared  buff/cache   available
-Mem:            1007         159         123           9         740         848
+Mem:            1007         160         122           9         740         846
 128
 0 %, 14 MiB
 0 %, 14 MiB
-    404       44:28 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
- 103661       23:01 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uvbin/uv pip install --python /inspire/hdd/
+    404       47:28 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+ 103661       26:02 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uvbin/uv pip install --python /inspire/hdd/
+ 285066       01:44 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
+ 285082       01:43 /etc/inspire/bin/python -m pylsp
+ 290123       01:23 /etc/inspire/bin/python /etc/inspire/lib/python3.9/site-packages/jedi/inference/compiled/subprocess/_
