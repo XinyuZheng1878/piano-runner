@@ -166,9 +166,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("img"); ap.add_argument("out"); ap.add_argument("pts", nargs=4)
     ap.add_argument("--vis"); ap.add_argument("--f", type=float); ap.add_argument("--fix_f", action="store_true")
+    ap.add_argument("--try_flip", action="store_true", help="also try the clicks with the A0 and C8 ends swapped; keep the better fit")
     a = ap.parse_args()
     img = cv2.imread(a.img); seeds = np.array([list(map(float, s.split(","))) for s in a.pts])
     cal = fit(img, seeds, a.f, a.fix_f); cal["seeds"] = seeds.tolist(); cal["image"] = a.img
+    if a.try_flip:
+        sw = seeds[[1, 0, 3, 2]]; c2 = fit(img, sw, a.f, a.fix_f)
+        if c2["cost"] < cal["cost"]:
+            cal = c2; cal["seeds"] = sw.tolist(); cal["image"] = a.img; cal["flipped"] = True
     json.dump(cal, open(a.out, "w"), indent=1)
     print(json.dumps({k: round(v, 3) if isinstance(v, float) else v for k, v in cal.items() if not isinstance(v, list)}))
     if a.vis:

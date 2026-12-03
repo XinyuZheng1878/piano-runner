@@ -1,0 +1,72 @@
+"""2D keypoints for many videos with one loaded model (GPU or CPU). Skips videos whose output already exists.
+
+usage: python kp_batch.py <data_root> <out_root> --shard i --nshard k [--device cuda] [--mode performance]
+Finds the calibrated cameras of every take: 20261202 -> CAM_1/3/5 (.mp4), 20261024 -> CAM_3/4/5 (.avi).
+Output: <out_root>/<take path relative to data_root>/CAM_x.npz (same content as kp2d.py).
+"""
+import argparse, glob, os, sys, time
+import numpy as np
+import cv2
+
+CAMS = {"20261202": ["CAM_1", "CAM_3", "CAM_5"], "20261024": ["CAM_3", "CAM_4", "CAM_5"]}
+
+
+def jobs(root):
+    out = []
+    for sess, cams in CAMS.items():
+        for f in sorted(glob.glob(os.path.join(root, sess, "**", "CAM_*.*"), recursive=True)):
+            name = os.path.splitext(os.path.basename(f))[0]
+            if name in cams and f.lower().endswith((".mp4", ".avi")):
+                out.append(f)
+    return out
+
+
+def run_video(model, path, out):
+    v = cv2.VideoCapture(path); n = int(v.get(7)) or 100000
+    K = np.zeros((n, 133, 2), np.float32); S = np.zeros((n, 133), np.float32); i = 0
+    while i < n:
+        ok, fr = v.read()
+        if not ok:
+            break
+        kp, sc = model(fr)
+        if len(kp):
+            j = int(np.argmax(sc[:, 91:].mean(1)))
+            K[i], S[i] = kp[j], sc[j]
+        i += 1
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    np.savez_compressed(out + ".tmp.npz", kp=K[:i], score=S[:i]); os.replace(out + ".tmp.npz", out)
+    return i, float(S[:i, 91:].mean()) if i else 0.0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root"); ap.add_argument("out_root")
+    ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshard", type=int, default=1)
+    ap.add_argument("--device", default="cuda"); ap.add_argument("--mode", default="performance")
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    if a.device == "cuda":
+        import onnxruntime as ort
+        if hasattr(ort, "preload_dlls"):
+            ort.preload_dlls()          # CUDA / cuDNN from the nvidia-* wheels
+        assert "CUDAExecutionProvider" in ort.get_available_providers(), ort.get_available_providers()
+    from rtmlib import Wholebody
+    model = Wholebody(mode=a.mode, backend="onnxruntime", device=a.device, to_openpose=False)
+    todo = jobs(a.root)[a.shard::a.nshard]
+    if a.limit:
+        todo = todo[:a.limit]
+    print(f"shard {a.shard}/{a.nshard}: {len(todo)} videos", flush=True)
+    for f in todo:
+        rel = os.path.relpath(f, a.root); out = os.path.join(a.out_root, os.path.splitext(rel)[0] + ".npz")
+        if os.path.exists(out):
+            continue
+        t = time.time()
+        try:
+            n, s = run_video(model, f, out)
+            print(f"{rel}\t{n} frames\t{n / (time.time() - t):.1f} fps\thand score {s:.2f}", flush=True)
+        except Exception as e:      # one bad file must not stop the shard
+            print(f"{rel}\tERROR {e}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
