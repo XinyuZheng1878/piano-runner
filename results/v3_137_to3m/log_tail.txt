@@ -1,0 +1,5 @@
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+env ok 2.14.1+cu130
+using /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python
+resumed at 900000
+replay buffer 124999
