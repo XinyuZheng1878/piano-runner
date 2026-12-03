@@ -31,6 +31,10 @@ LEAD = 0.5
 RES_ARM = float(os.environ.get("RM75_RES_ARM", "0.05"))   # residual range, in normalised action units
 RES_HAND = float(os.environ.get("RM75_RES_HAND", "0.5"))
 SETTLE = int(os.environ.get("RM75_SETTLE", "10"))  # control steps spent moving to home at reset (added to the lead)
+# robustness training (training envs only, not evaluation / export): every episode a random constant arm joint
+# offset (calibration error, rad, std) plus per-step arm noise is added to what the simulated robot receives
+DR_ARM = float(os.environ.get("RM75_DR_ARM", "0")); DR_NOISE = float(os.environ.get("RM75_DR_NOISE", "0"))
+FREEZE_UNUSED = os.environ.get("RM75_FREEZE_UNUSED", "") == "1"  # no residual on a side the plan never moves
 HOME_DROP = float(os.environ.get("RM75_HOME_DROP", "0.08"))  # rad off arm joint 2 at home: static5 leaves fingertips
 # ~4.5 cm above the keys and a finger alone can reach down only ~2.6 cm; 0.08 puts them ~0.5 cm above the key tops
 
@@ -140,11 +144,13 @@ class GymEnv(gym.Env):
 
     def reset(self, seed=None, options=None):
         ts = self._env.reset(); self.prev = self.home.copy()
+        self.dr_off = self.np_random.normal(0, self.dr_arm, len(self.ARM)) if self.dr_arm else 0.0
         for _ in range(SETTLE):  # move to the lowered home; make_seg_env adds this time to the lead
             ts = self._env.step(self.home)
         self._obs = ts.observation.astype(np.float32)
         return self._obs, {}
 
+    dr_arm = dr_noise = 0.0
     plan = None  # residual mode: (T, 47) planned actions indexed like task._notes; the policy adds a small correction
 
     def step(self, a):
@@ -155,6 +161,9 @@ class GymEnv(gym.Env):
         t[self.ARM] = self.prev[self.ARM] + np.clip(t[self.ARM] - self.prev[self.ARM], -self.ARM_STEP, self.ARM_STEP)
         t[self.HAND] = self.prev[self.HAND] + np.clip(t[self.HAND] - self.prev[self.HAND], -self.HAND_STEP, self.HAND_STEP)
         self.prev = t
+        if self.dr_arm or self.dr_noise:
+            t = t.copy(); t[self.ARM] += self.dr_off + (self.np_random.normal(0, self.dr_noise, len(self.ARM)) if self.dr_noise else 0.0)
+            t = np.clip(t, self.lo, self.hi)
         try:
             ts = self._env.step(t)
         except PhysicsError:  # simulator blew up (rare, early random policies): end the episode, no reward
@@ -186,6 +195,12 @@ def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=
     if os.environ.get("RM75_PLAN"):  # residual RL on top of a score-driven plan (rm75-plan/plan.py --out)
         g.plan = np.load(os.environ["RM75_PLAN"])["actions"]
         g.res_scale = np.r_[np.full(7, RES_ARM), np.full(16, RES_HAND), np.full(7, RES_ARM), np.full(16, RES_HAND), 0.0]
+        if FREEZE_UNUSED:
+            for sl in (slice(0, 23), slice(23, 46)):
+                if np.ptp(g.plan[:, sl], 0).max() < 1e-9:
+                    g.res_scale[sl] = 0.0
+    if not sequential:  # training envs only
+        g.dr_arm, g.dr_noise = DR_ARM, DR_NOISE
     g.sampler = sampler; g.set_category_weights = sampler.set_weights
     return g
 
