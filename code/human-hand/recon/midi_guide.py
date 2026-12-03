@@ -128,3 +128,63 @@ def refine(X, roll, clearance=0.003, smooth=2):
         for j, w in CHAIN[tip]:
             Xc[:, :, j] += w * D[:, :, f]
     return Xc, D
+
+
+def assign_fingers(X, notes_frames):
+    """One finger per note for its whole duration (as a pianist plays): the fingertip with the smallest median
+    distance (across the keyboard and in height) to the key over the note, never two overlapping notes on one finger.
+    notes_frames: list of (start_frame, end_frame, key). Returns list of (hand, finger) or None per note."""
+    Y = key_y(); tips = X[:, :, TIP]                      # (n, 2, 5, 3)
+    order = sorted(range(len(notes_frames)), key=lambda i: notes_frames[i][0])
+    busy = {}                                            # (h, f) -> end frame of its current note
+    out = [None] * len(notes_frames)
+    for i in order:
+        s, e, k = notes_frames[i]; e = max(e, s + 1)
+        seg = tips[s:e]
+        cost = np.nanmedian(np.abs(seg[..., 1] - Y[k]), axis=0) + 0.3 * np.nanmedian(np.abs(seg[..., 2] - TOP[bool(BLACK[k])] - PAD), axis=0)
+        cost = np.where(np.isnan(cost), np.inf, cost)
+        for (h, f), end in busy.items():
+            if end > s:
+                cost[h, f] = np.inf
+        if not np.isfinite(cost).any():
+            continue
+        h, f = np.unravel_index(np.argmin(cost), cost.shape)
+        out[i] = (int(h), int(f)); busy[(int(h), int(f))] = e
+    return out
+
+
+def refine_notes(X, notes_frames, clearance=0.0, smooth=2):
+    """Like refine(), but each note keeps the same finger from onset to release (assign_fingers). Fingers that are
+    not playing are kept at or above the key surface (resting on keys is allowed, pressing them is not)."""
+    Y = key_y(); n = len(X); D = np.zeros((n, 2, 5, 3)); used = np.zeros((n, 2, 5), bool)
+    fingers = assign_fingers(X, notes_frames)
+    for (s, e, k), hf in zip(notes_frames, fingers):
+        if hf is None:
+            continue
+        h, f = hf; b = bool(BLACK[k]); half = (BLACK_HALF if b else WHITE_HALF) - 0.002
+        for t in range(s, min(max(e, s + 1), n)):
+            p = X[t, h, TIP[f]]
+            if np.isnan(p[0]):
+                continue
+            ty = np.clip(p[1], Y[k] - half, Y[k] + half); tx = min(p[0], BLACK_FRONT - 0.006) if b else p[0]
+            D[t, h, f] = (tx - p[0], ty - p[1], TOP[b] - TRAVEL[b] + PAD - p[2]); used[t, h, f] = True
+    for t in range(n):
+        for h in (0, 1):
+            for f in range(5):
+                p = X[t, h, TIP[f]]
+                if used[t, h, f] or np.isnan(p[0]):
+                    continue
+                k = int(np.argmin(np.abs(Y - p[1])))
+                top = TOP[True] if (BLACK[k] and abs(p[1] - Y[k]) < BLACK_HALF + 0.002 and p[0] < BLACK_FRONT) else TOP[False]
+                need = top + clearance + PAD - p[2]
+                if need > 0:
+                    D[t, h, f, 2] = need
+    if smooth:
+        from scipy.ndimage import uniform_filter1d
+        Dz = uniform_filter1d(D, size=2 * smooth + 1, axis=0, mode="nearest")
+        D = np.where(used[..., None], D, Dz)
+    Xc = X.copy()
+    for f, tip in enumerate(TIP):
+        for j, w in CHAIN[tip]:
+            Xc[:, :, j] += w * D[:, :, f]
+    return Xc, D, fingers

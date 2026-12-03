@@ -49,10 +49,15 @@ def main():
     import onnxruntime as _ort       # cap CPU threads of every session (OMP_NUM_THREADS does not limit onnxruntime)
     _IS = _ort.InferenceSession
 
-    def _capped(path, sess_options=None, *args, **kw):
-        so = sess_options or _ort.SessionOptions()
+    def _capped(*args, **kw):
+        args = list(args)
+        so = kw.get("sess_options") or (args[1] if len(args) > 1 else None) or _ort.SessionOptions()
         so.intra_op_num_threads = a.threads; so.inter_op_num_threads = 1
-        return _IS(path, so, *args, **kw)
+        if len(args) > 1:
+            args[1] = so
+        else:
+            kw["sess_options"] = so
+        return _IS(*args, **kw)
     _ort.InferenceSession = _capped
     if a.device == "cuda":
         import onnxruntime as ort
