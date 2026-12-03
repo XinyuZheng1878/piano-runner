@@ -49,9 +49,11 @@ def build_args(argv=None):
     A("--lr-critic", type=float, default=1e-4); A("--lr-disc", type=float, default=1e-5)
     A("--ortho", type=float, default=100.0); A("--q-loss", type=float, default=0.1)
     A("--reg", type=float, default=0.01, help="weight of the discriminator critic in the actor loss (0 = pure FB)")
-    A("--ratio-goal", type=float, default=0.2); A("--ratio-expert", type=float, default=0.3)
-    A("--ratio-score", type=float, default=0.3); A("--relabel", type=float, default=0.8)
-    A("--track-prob", type=float, default=0.5, help="fraction of rollout episodes driven by the score's tracking z")
+    A("--aux", type=float, default=0.0, help="weight of a direct key-reward critic, used on samples whose z is the score's tracking z")
+    A("--ratio-goal", type=float, default=0.1); A("--ratio-expert", type=float, default=0.2)
+    A("--ratio-score", type=float, default=0.5); A("--relabel", type=float, default=0.8)
+    A("--mix-expert", type=float, default=0.1, help="fraction of each FB batch taken from the expert transitions")
+    A("--track-prob", type=float, default=0.7, help="fraction of rollout episodes driven by the score's tracking z")
     A("--z-every", type=int, default=40, help="free episodes: steps between new z")
     A("--actor-std", type=float, default=0.2); A("--stddev-clip", type=float, default=0.3)
     A("--tau-fb", type=float, default=0.01); A("--tau-critic", type=float, default=0.005)
@@ -74,13 +76,14 @@ class Agent:
         self.pi = nets.build_actor(OBS_DIM, d, ACT_DIM, acfg).to(dev)
         self.Q = nets.build_forward(OBS_DIM, d, ACT_DIM, fcfg, output_dim=1).to(dev)
         self.D = nets.build_discriminator(OBS_DIM, d, cfg_ns(hidden_dim=1024, hidden_layers=3)).to(dev)
-        for m in (self.B, self.F, self.pi, self.Q, self.D):
+        self.QA = nets.build_forward(OBS_DIM, d, ACT_DIM, fcfg, output_dim=1).to(dev)
+        for m in (self.B, self.F, self.pi, self.Q, self.D, self.QA):
             m.apply(nets.weight_init)
         self.norm = torch.nn.BatchNorm1d(OBS_DIM, affine=False, momentum=0.01).to(dev)
-        self.Bt, self.Ft, self.Qt = copy.deepcopy(self.B), copy.deepcopy(self.F), copy.deepcopy(self.Q)
+        self.Bt, self.Ft, self.Qt, self.QAt = (copy.deepcopy(x) for x in (self.B, self.F, self.Q, self.QA))
         self.opt = dict(F=torch.optim.Adam(self.F.parameters(), lr=a.lr_f), B=torch.optim.Adam(self.B.parameters(), lr=a.lr_b),
                         pi=torch.optim.Adam(self.pi.parameters(), lr=a.lr_actor), Q=torch.optim.Adam(self.Q.parameters(), lr=a.lr_critic),
-                        D=torch.optim.Adam(self.D.parameters(), lr=a.lr_disc))
+                        D=torch.optim.Adam(self.D.parameters(), lr=a.lr_disc), QA=torch.optim.Adam(self.QA.parameters(), lr=a.lr_critic))
         n = a.batch
         self.off = 1 - torch.eye(n, device=dev); self.off_sum = self.off.sum()
         w = torch.tensor([a.lam ** k for k in range(a.seq)], device=dev)
@@ -153,7 +156,9 @@ class Agent:
             zs = self.track_z(score)
             z = torch.where(src == 0, zg, z); z = torch.where(src == 1, ez[torch.randperm(n, device=obs.device)], z)
             z = torch.where(src == 2, zs, z)
-            z = torch.where(torch.rand(n, 1, device=obs.device) < a.relabel, z, z_roll)
+            rel = torch.rand(n, 1, device=obs.device) < a.relabel
+            z = torch.where(rel, z, z_roll)
+            on_score = torch.where(rel, src == 2, tb["trk"] > 0.5).float()  # z = tracking z of this score
         # FB
         with torch.no_grad():
             na = self.pi(nobs, z, a.actor_std).sample(clip=a.stddev_clip)
@@ -188,6 +193,18 @@ class Agent:
             ql = 0.5 * Qs.shape[0] * Fn.mse_loss(Qs, tq.expand(Qs.shape[0], -1, -1))
             self.opt["Q"].zero_grad(set_to_none=True); ql.backward(); self.opt["Q"].step()
             m["disc_r"] = r.mean()
+        # direct key reward critic (only meaningful where z is this transition's score intent)
+        if a.aux > 0:
+            with torch.no_grad():
+                want = score[:, 0]; on = nach
+                rk = ((on * want).sum(-1) - (on * (1 - want)).sum(-1) - ((1 - on) * want).sum(-1)) / want.sum(-1).clamp(min=1)
+                nva = self.unc(self.QAt(nobs, z, na), a.pess_critic)
+                tqa = rk[:, None] + disc * nva
+            QAs = self.QA(obs, z, act)
+            w = on_score[None].expand(QAs.shape[0], -1, -1)
+            qal = 0.5 * QAs.shape[0] * ((QAs - tqa.expand(QAs.shape[0], -1, -1)).pow(2) * w).sum() / w.sum().clamp(min=1)
+            self.opt["QA"].zero_grad(set_to_none=True); qal.backward(); self.opt["QA"].step()
+            m["key_r"] = (rk[:, None] * on_score).sum() / on_score.sum().clamp(min=1)
         # actor
         pa = self.pi(obs, z, a.actor_std).sample(clip=a.stddev_clip)
         qfb = self.unc((self.F(obs, z, pa) * z).sum(-1), a.pess_actor)
@@ -195,25 +212,30 @@ class Agent:
         if a.reg > 0:
             qd = self.unc(self.Q(obs, z, pa), a.pess_actor)
             al = al - qd.mean() * a.reg * qfb.abs().mean().detach()
+        if a.aux > 0:
+            qa = self.unc(self.QA(obs, z, pa), a.pess_actor)
+            al = al - a.aux * qfb.abs().mean().detach() * (qa * on_score).sum() / on_score.sum().clamp(min=1)
         self.opt["pi"].zero_grad(set_to_none=True); al.backward(); self.opt["pi"].step()
         m["q_fb"] = qfb.mean().detach()
         with torch.no_grad():
-            for net, tgt, tau in ((self.F, self.Ft, a.tau_fb), (self.B, self.Bt, a.tau_fb), (self.Q, self.Qt, a.tau_critic)):
+            for net, tgt, tau in ((self.F, self.Ft, a.tau_fb), (self.B, self.Bt, a.tau_fb), (self.Q, self.Qt, a.tau_critic), (self.QA, self.QAt, a.tau_critic)):
                 nets.soft_update_params(net, tgt, tau)
         return m
 
     def state_dict(self):
-        return {k: getattr(self, k).state_dict() for k in ("B", "F", "pi", "Q", "D", "norm")}
+        return {k: getattr(self, k).state_dict() for k in ("B", "F", "pi", "Q", "D", "QA", "norm", "Bt", "Ft", "Qt", "QAt")}
 
     def load_state_dict(self, sd):
         for k, v in sd.items():
             getattr(self, k).load_state_dict(v)
+        if "Bt" not in sd:  # old checkpoints: targets start from the loaded nets
+            self.Bt, self.Ft, self.Qt, self.QAt = (copy.deepcopy(x) for x in (self.B, self.F, self.Q, self.QA))
 
 
 # ----------------------------------------------------------------------------------------------- buffers
 class Replay:
     SPEC = dict(obs=(OBS_DIM, torch.float32), next_obs=(OBS_DIM, torch.float32), action=(ACT_DIM, torch.float32),
-                ach=(N_KEYS, torch.uint8), score=(LOOK * N_KEYS, torch.uint8), z=(None, torch.float32), term=(1, torch.float32))
+                ach=(N_KEYS, torch.uint8), score=(LOOK * N_KEYS, torch.uint8), z=(None, torch.float32), term=(1, torch.float32), trk=(1, torch.float32))
 
     def __init__(self, cap, z_dim, device):
         self.cap, self.n, self.i, self.dev = cap, 0, 0, device
@@ -236,16 +258,32 @@ class Experts:
     """Windows of L consecutive expert steps (within one episode)."""
 
     def __init__(self, files, L, device):
-        O, A, starts = [], [], []; off = 0
+        O, A, starts = [], [], []; off = 0; T = {k: [] for k in ("next_obs", "act", "score")}
         for f in files:
             d = np.load(f); ep = d["ep"]
             O.append(d["obs"]); A.append(d["ach"])
+            if all(k in d.files for k in T):
+                for k in T:
+                    T[k].append(d[k])
             for e in np.unique(ep):
                 ix = np.where(ep == e)[0]
                 starts += list(off + ix[: max(0, len(ix) - L + 1)])
             off += len(ep)
         self.obs = torch.as_tensor(np.concatenate(O)).to(device); self.ach = torch.as_tensor(np.concatenate(A)).float().to(device)
         self.starts = torch.as_tensor(np.array(starts)).to(device); self.L = L
+        self.has_tr = all(len(v) == len(files) for v in T.values()) and len(files) > 0
+        if self.has_tr:
+            self.next_obs = torch.as_tensor(np.concatenate(T["next_obs"])).to(device)
+            self.act = torch.as_tensor(np.concatenate(T["act"])).to(device)
+            self.score = torch.as_tensor(np.concatenate(T["score"])).to(device)
+
+    def transitions(self, b, dev, agent):
+        """Expert transitions in the replay format; z = the score's tracking intent (they were playing the score)."""
+        i = torch.randint(0, len(self.obs), (b,), device=self.obs.device)
+        sc = self.score[i].to(dev).float().reshape(b, LOOK, N_KEYS)
+        return dict(obs=self.obs[i].to(dev), next_obs=self.next_obs[i].to(dev), action=self.act[i].to(dev),
+                    ach=self.ach[i].to(dev), score=sc, z=agent.track_z(sc), term=torch.zeros(b, 1, device=dev),
+                    trk=torch.ones(b, 1, device=dev))
 
     def sample(self, b, dev):
         n = b // self.L
@@ -310,7 +348,7 @@ def main(argv=None):
     upd_every = a.update_every * n; n_upd = max(1, int(round(a.utd * upd_every)))
     logf = open(out / "progress.csv", "a", newline=""); log = csv.writer(logf)
     if t0 == 0:
-        log.writerow(["steps", "minutes", "f1_seen", "f1_unseen", "train_f1_track", "fb", "orth", "q_fb", "disc_loss", "disc_r"])
+        log.writerow(["steps", "minutes", "f1_seen", "f1_unseen", "train_f1_track", "fb", "orth", "q_fb", "disc_loss", "disc_r", "key_r"])
     start = time.time(); t = t0; mets = []; tr_cnt = np.zeros(3)
     next_eval = (t0 // a.eval_every + 1) * a.eval_every if t0 else 0; next_save = t0 + a.save_every
     while t < a.steps:
@@ -319,20 +357,22 @@ def main(argv=None):
             refresh = zage >= a.z_every
             if refresh.any():
                 k = int(refresh.sum()); zn = agent.sample_z(k)
-                if rb.n > 0:  # half of the new free intents: a goal reached earlier
-                    g = rb.d["ach"][torch.randint(0, rb.n, (k,), device=rb.dev)].float().to(a.device)
-                    zg = agent.project(agent.B(g)); msk = torch.rand(k, 1, device=a.device) < 0.5
-                    zn = torch.where(msk, zg, zn)
+                if rb.n > 0:  # free intents: 1/3 random, 1/3 a goal reached earlier, 1/3 a real score window
+                    ix = torch.randint(0, rb.n, (k,), device=rb.dev)
+                    zg = agent.project(agent.B(rb.d["ach"][ix].float().to(a.device)))
+                    zs = agent.track_z(rb.d["score"][ix].float().reshape(k, LOOK, N_KEYS).cpu().numpy())
+                    u = torch.rand(k, 1, device=a.device)
+                    zn = torch.where(u < 1 / 3, zg, torch.where(u < 2 / 3, zs, zn))
                 zfree[torch.as_tensor(np.where(refresh)[0], device=a.device)] = zn; zage[refresh] = 0
             z = torch.where(torch.as_tensor(track, device=a.device)[:, None], agent.track_z(st["score"]), zfree)
-        if t < a.seed_steps:
+        if t - t0 < a.seed_steps:  # (also after a resume: the replay starts empty)
             acts = rng.uniform(-1, 1, (n, ACT_DIM)).astype(np.float32)
         else:
             acts = agent.act(st["obs"], z, mean=False)
         outs = venv.step(acts)
         rb.add(obs=st["obs"], next_obs=np.stack([o["obs"] for o in outs]), action=acts,
                ach=np.stack([o["ach"] for o in outs]), score=st["score"].reshape(n, -1),
-               z=z.cpu().numpy() if rb.dev == "cpu" else z, term=np.array([[o["terminated"]] for o in outs], np.float32))
+               z=z.cpu().numpy() if rb.dev == "cpu" else z, term=np.array([[o["terminated"]] for o in outs], np.float32), trk=track.astype(np.float32)[:, None].copy())
         for i, o in enumerate(outs):
             if track[i]:
                 tr_cnt += o["stats"]
@@ -342,15 +382,20 @@ def main(argv=None):
         st = dict(obs=np.stack([o.get("reset_obs", o["obs"]) for o in outs]),
                   score=np.stack([o.get("reset_score", o["score"]) for o in outs]))
         t += n
-        if t >= a.seed_steps and (t // n) % a.update_every == 0:
+        if t - t0 >= a.seed_steps and (t // n) % a.update_every == 0:
             for _ in range(n_upd):
-                mets.append(agent.update(rb.sample(a.batch, a.device), experts.sample(a.batch, a.device)))
+                k = int(a.batch * a.mix_expert) if experts.has_tr else 0
+                tb = rb.sample(a.batch - k, a.device)
+                if k:
+                    ex = experts.transitions(k, a.device, agent)
+                    tb = {key: torch.cat([tb[key], ex[key]]) for key in tb}
+                mets.append(agent.update(tb, experts.sample(a.batch, a.device)))
         if t >= next_eval:
             f = evaluate(agent, ev, len(seen) + len(unseen))
             fs, fu = float(np.mean(f[:len(seen)])), float(np.mean(f[len(seen):]))
             tp, fp, fn = tr_cnt; p, r = tp / max(tp + fp, 1), tp / max(tp + fn, 1); ftr = 2 * p * r / max(p + r, 1e-9)
             mm = {k: float(torch.stack([x[k] for x in mets if k in x]).mean()) if any(k in x for x in mets) else float("nan")
-                  for k in ("fb", "orth", "q_fb", "disc_loss", "disc_r")}
+                  for k in ("fb", "orth", "q_fb", "disc_loss", "disc_r", "key_r")}
             row = [t, round((time.time() - start) / 60, 1), round(fs, 4), round(fu, 4), round(float(ftr), 4)] + [round(mm[k], 4) for k in mm]
             log.writerow(row); logf.flush()
             print(dict(zip(["steps", "min", "f1_seen", "f1_unseen", "f1_train_track"], row[:5])), mm,
