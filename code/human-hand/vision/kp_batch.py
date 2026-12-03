@@ -56,14 +56,21 @@ def load_model(mode, device):
 
 
 def claim(out, stale_h=3.0):
-    """Several processes / machines share one video list: a video is taken by creating <out>.lock first.
-    A lock older than stale_h hours (crashed run) can be taken again."""
-    lock = out + ".lock"; os.makedirs(os.path.dirname(out), exist_ok=True)
+    """Several processes / machines share one video list: a video is taken by creating <out>.lock first (it holds
+    "host pid").  A lock is taken over when its process is gone (same host), when it is an old-format empty lock
+    older than 30 min, or when it is older than stale_h hours."""
+    import socket
+    lock = out + ".lock"; os.makedirs(os.path.dirname(out), exist_ok=True); me = f"{socket.gethostname()} {os.getpid()}"
     try:
-        os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)); return True
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, me.encode()); os.close(fd); return True
     except FileExistsError:
-        if time.time() - os.path.getmtime(lock) > stale_h * 3600:
-            os.utime(lock); return True
+        try:
+            owner = open(lock).read().split(); age = time.time() - os.path.getmtime(lock)
+        except OSError:
+            return False
+        dead = len(owner) == 2 and owner[0] == socket.gethostname() and not os.path.exists(f"/proc/{owner[1]}")
+        if dead or (not owner and age > 1800) or age > stale_h * 3600:
+            open(lock, "w").write(me); return True
         return False
 
 
