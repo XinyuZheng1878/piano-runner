@@ -59,6 +59,7 @@ def test_batch_discovers_skips_and_only_missing(tmp_path, monkeypatch):
         return {"ep": np.array([0, 0]), "q": np.zeros((2, 1)), "ach": np.zeros((2, 88), np.uint8), "obs": np.zeros((2, 223))}, object()
 
     monkeypatch.setattr(batch.run_take, "run", fake_run)
+    monkeypatch.setattr(batch, "export_sim_data", lambda out_dir, take_dir, cam: open(os.path.join(out_dir, "sim_data.npz"), "w").close())
     monkeypatch.setattr(batch, "to_shadow", SimpleNamespace(convert=convert, check=lambda out, ctx: {"fingertip_on_key_frac": .75}))
     got = batch.run_batch(str(data), str(kp), str(out), "20261202", workers=1)
     assert [(r["take id"], r["status"]) for r in got] == [("20261202/missing_kp", "skipped"), ("20261202/nested/complete", "ok")]

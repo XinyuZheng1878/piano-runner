@@ -24,6 +24,6 @@ class Colour:            # wraps the renderer: colour the pressed keys before ea
         return rend.render()
 
 
-_, frames, _ = sim.physical(F["qpos"], a.fps, Colour(), camera="real")
+_, frames = sim.physical(F["qpos"], a.fps, Colour(), camera="real")
 import video_out
 video_out.write_mp4(a.out, frames, a.fps); print(a.out, len(frames))

@@ -63,6 +63,11 @@ def _skip(take_id, out_dir, reason, seconds=0.0):
     return r
 
 
+def export_sim_data(out_dir, take_dir, cam):
+    import export
+    export.export(out_dir, take_dir, cam)
+
+
 def _shadow_module():
     global to_shadow
     if to_shadow is None:
@@ -86,6 +91,7 @@ def _one(job):
         human = run_take.run(calib_path, take_dir, kp_dir, out_dir, cams=cams, render=False)
         result = dict(human)
         result.update({"take id": take_id, "status": "ok", "reason": ""})
+        export_sim_data(out_dir, take_dir, cams[0])        # sim_data.npz: the take as simulation data
         try:
             shadow = _shadow_module()
             out, ctx = shadow.convert(os.path.join(out_dir, "tri.npz"), take_dir, cam=cams[0])
@@ -146,7 +152,7 @@ def run_batch(data_root, kp_root, out_root, session, workers=8, shard=0, nshard=
         if number % nshard != shard:
             continue
         out_dir = os.path.join(out_root, take_id)
-        if only_missing and os.path.exists(os.path.join(out_dir, "summary.json")) and os.path.exists(os.path.join(out_dir, "shadow.npz")):
+        if only_missing and os.path.exists(os.path.join(out_dir, "summary.json")) and os.path.exists(os.path.join(out_dir, "shadow.npz")) and os.path.exists(os.path.join(out_dir, "sim_data.npz")):
             results.append({"take id": take_id, "status": "skipped", "reason": "already complete"})
             continue
         mids = sorted(glob.glob(os.path.join(take_dir, "*.mid")))
