@@ -3,7 +3,7 @@
 Two numbers, kept apart (they mean different things):
   kinematic F1 - hands placed exactly at the fitted pose each frame, no physics; a key counts as pressed when a
                  fingertip's pad is below the key's top surface (is the reconstruction in the right place?)
-  physical F1  - hands driven by their position actuators toward the fitted pose, keys move by contact; a key counts
+  physical F1  - hands follow the fitted pose in the physics simulation, keys move only by contact; a key counts
                  as pressed with RoboPianist's rule (within 0.5 deg of the bottom) (does it play in physics?)
 F1 is over (frame, key) pairs, like RoboPianist.
 
@@ -95,12 +95,13 @@ class Sim:
                     P[k] = True
         return P
 
-    def physical(self, Q, fps, render=None, camera="front", mode="actuator", diagnostics=False, gravity_comp=False):
+    def physical(self, Q, fps, render=None, camera="front", mode="prescribed", diagnostics=False, gravity_comp=False):
         """Replay fitted poses against dynamic piano keys.
 
-        mode="actuator" (default): finite-force position actuators track the fitted pose (per-note F1 0.89 on the pilot).
-        mode="prescribed": the variant below, kept for comparison (per-note F1 0.52 on the pilot: keys chatter).
-        The prescribed variant is a prescribed-trajectory (infinite-stiffness) servo: at
+        mode="prescribed" (default): the hands follow the fitted pose exactly; keys and contacts are simulated, the
+        finger pads are slightly compliant (hand geom solref in human_hand.py).  Pilot per-note F1 0.987.
+        mode="actuator": finite-force position actuators track the pose (hands sag ~5 mm; pilot per-note F1 0.90).
+        The prescribed mode is a prescribed-trajectory (infinite-stiffness) servo: at
         every 2 ms physics tick the articulated hand is put at the interpolated
         fitted pose and only the piano is integrated.  It is the physically
         appropriate limit of a well-tuned position servo for an *observed*
@@ -129,6 +130,7 @@ class Sim:
                     # recoil accumulated in the previous integration tick.
                     d.qpos[self.hand_q] = ref[self.hand_q]
                     d.qvel[self.hand_d] = 0.0
+                    d.ctrl[:] = ref[self.act_q]
                     mujoco.mj_forward(m, d)
                 if gravity_comp:
                     # mj_rne with zero acceleration and velocity is the
@@ -176,7 +178,7 @@ def main():
     ap.add_argument("--t0", type=float, default=0.0); ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--search", type=float, default=0.5, help="also search a global time offset of +-this (s)")
     ap.add_argument("--render"); ap.add_argument("--meta"); ap.add_argument("--cam", default="CAM_1")
-    ap.add_argument("--physical-mode", default="actuator", choices=["actuator", "prescribed"])
+    ap.add_argument("--physical-mode", default="prescribed", choices=["actuator", "prescribed"])
     a = ap.parse_args()
     F = np.load(a.fit); Q = F["qpos"]; n = len(Q)
     if a.meta:
@@ -199,7 +201,7 @@ def main():
     # press is boolean but still has meaningful rising crossings.
     res["per_note_f1"] = dict(kinematic=note_eval.evaluate(K.astype(float), a.midi, times + dt),
                               physical=note_eval.evaluate(physical_diag["key_depression"], a.midi, times + dt))
-    res["physical"].update({k: v for k, v in physical_diag.items() if k != "key_depression"})
+    res["physical"].update({k: v for k, v in physical_diag.items() if isinstance(v, float)})
     res["midi_notes_frames"] = int(R.sum())
     json.dump(res, open(a.out, "w"), indent=1); print(json.dumps(res))
     if frames:

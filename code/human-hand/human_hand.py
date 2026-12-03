@@ -118,7 +118,7 @@ def hand_xml(side="rh", rest=None, kp_finger=3.0, kp_wrist_rot=40.0, kp_wrist_po
     return f"""<mujoco model="{side}_human_hand">
   <compiler angle="radian"/>
   <default>
-    <default class="{p}hand"><geom contype="1" conaffinity="2" density="{density}" rgba="0.87 0.72 0.6 1" friction="1 0.005 0.0001" condim="3"/></default>
+    <default class="{p}hand"><geom contype="1" conaffinity="2" density="{density}" rgba="0.87 0.72 0.6 1" friction="1 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.5 0.95 0.004"/></default>
     {defaults}
   </default>
   <worldbody>

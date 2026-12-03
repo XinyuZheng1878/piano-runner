@@ -78,7 +78,7 @@ WHITE_HALF, BLACK_HALF = 0.01125, 0.005
 BLACK_FRONT = -0.075 + 0.09          # x of the black keys' front end
 
 
-def refine(X, roll, clearance=0.003, smooth=2):
+def refine(X, roll, clearance=0.003, smooth=2, slack=None, press=0.003):
     """Per frame: the fingertip nearest each sounding key (one key per finger, greedy by distance) is moved onto it,
     pad at the pressed surface; every other fingertip over a key is lifted to `clearance` above it.  The finger's
     DIP / PIP follow part of the move.  roll (n, 88) bool, sounding keys per frame.
@@ -102,10 +102,10 @@ def refine(X, roll, clearance=0.003, smooth=2):
                     continue
                 h, f = np.unravel_index(np.argmin(d), d.shape)
             used[h, f] = True
-            p = T[h, f]; b = bool(BLACK[k]); half = (BLACK_HALF if b else WHITE_HALF) - 0.002
+            p = T[h, f]; b = bool(BLACK[k]); half = ((BLACK_HALF if b else WHITE_HALF) - 0.002) if slack is None else slack[b]
             ty = np.clip(p[1], Y[k] - half, Y[k] + half)
             tx = min(p[0], BLACK_FRONT - 0.006) if b else p[0]
-            tz = TOP[b] - TRAVEL[b] + PAD
+            tz = TOP[b] - TRAVEL[b] + PAD - press          # press > 0: aim below the key bed (finger force)
             D[t, h, f] = (tx - p[0], ty - p[1], tz - p[2])
         for h in (0, 1):
             for f in range(5):

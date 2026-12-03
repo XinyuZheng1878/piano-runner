@@ -28,3 +28,13 @@ def test_hd07_physics_replay_matches_midi():
     score = note_eval.evaluate(diag["key_depression"], str(midi), times)
     assert score["f1"] >= .95, score
     assert diag["tip_error_median_mm"] <= 3., diag
+
+
+@pytest.mark.skipif(not (PILOT.exists() and (TAKE / "meta.json").exists()), reason="HD07 pilot inputs are not mounted")
+def test_hd07_no_hand_inside_silent_keys():
+    import depenetrate as DP
+    from replay import midi_roll
+    fit = np.load(PILOT); meta = json.load(open(TAKE / "meta.json")); t0, fps = frame_clock(meta, "CAM_1")
+    roll = midi_roll(str(TAKE / "midi_C2MIDI_Pro.mid"), t0 + np.arange(len(fit["qpos"])) / fps)
+    _, depth = DP.depenetrate(Sim(fit["rest_rh"], fit["rest_lh"]), fit["qpos"], roll, iters=1)
+    assert (depth > 0.001).mean() < 0.03, (depth > 0.001).mean()
