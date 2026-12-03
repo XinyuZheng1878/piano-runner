@@ -1,0 +1,14 @@
+{"clip": 2, "name": "twinkle_500ms.proto", "steps": 181, "seconds": 9.05, "f1": 0.9276, "tp": 141, "fp": 17, "fn": 5, "max_arm_step_rad": 0.15, "max_hand_step": 30.0}
+{"replay_f1": 0.9276, "export_f1": 0.9276, "tp": 141, "fp": 17, "fn": 5}
+offset 1:0.004 {"replay_f1": 0.7697, "export_f1": 0.9276, "tp": 127, "fp": 57, "fn": 19}
+offset 1:-0.004 {"replay_f1": 0.8101, "export_f1": 0.9276, "tp": 128, "fp": 42, "fn": 18}
+offset 2:0.004 {"replay_f1": 0.8525, "export_f1": 0.9276, "tp": 130, "fp": 29, "fn": 16}
+offset 2:-0.004 {"replay_f1": 0.8012, "export_f1": 0.9276, "tp": 133, "fp": 53, "fn": 13}
+13:45:45 rm75s_twinkle_dr eval 0.9373 saved
+{"clip": 1, "name": "ode_to_joy_300ms.proto", "steps": 117, "seconds": 5.85, "f1": 0.7778, "tp": 77, "fp": 36, "fn": 8, "max_arm_step_rad": 0.1273, "max_hand_step": 30.0}
+{"replay_f1": 0.74, "export_f1": 0.7778, "tp": 74, "fp": 41, "fn": 11}
+offset 1:0.004 {"replay_f1": 0.7807, "export_f1": 0.7778, "tp": 73, "fp": 29, "fn": 12}
+offset 1:-0.004 {"replay_f1": 0.7312, "export_f1": 0.7778, "tp": 68, "fp": 33, "fn": 17}
+offset 2:0.004 {"replay_f1": 0.7293, "export_f1": 0.7778, "tp": 66, "fp": 30, "fn": 19}
+offset 2:-0.004 {"replay_f1": 0.7, "export_f1": 0.7778, "tp": 70, "fp": 45, "fn": 15}
+13:46:25 rm75s_ode300_dr eval 0.7959 saved
