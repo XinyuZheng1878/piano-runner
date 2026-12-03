@@ -4,6 +4,6 @@ REPO=$(cd $CODE/.. && pwd)
 while true; do
   for jd in $REPO/jobs_h/*/; do id=$(basename $jd); mkdir -p $R/jobs/$id; cp -f $jd/* $R/jobs/$id/ 2>/dev/null; done
   for rd in $R/results/*/; do id=$(basename $rd); mkdir -p $REPO/results/$id; cp -f $rd/* $REPO/results/$id/ 2>/dev/null; done
-  cp -f $R/results/_host_g.txt $REPO/results/_host_g.txt 2>/dev/null
+  cp -f $R/results/_host_h.txt $REPO/results/_host_h.txt 2>/dev/null
   sleep 60
 done
