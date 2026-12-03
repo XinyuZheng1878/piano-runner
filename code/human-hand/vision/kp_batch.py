@@ -43,8 +43,16 @@ def main():
     ap.add_argument("root"); ap.add_argument("out_root")
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshard", type=int, default=1)
     ap.add_argument("--device", default="cuda"); ap.add_argument("--mode", default="performance")
-    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--limit", type=int, default=0); ap.add_argument("--threads", type=int, default=2)
     a = ap.parse_args()
+    import onnxruntime as _ort       # cap CPU threads of every session (OMP_NUM_THREADS does not limit onnxruntime)
+    _IS = _ort.InferenceSession
+
+    def _capped(path, sess_options=None, *args, **kw):
+        so = sess_options or _ort.SessionOptions()
+        so.intra_op_num_threads = a.threads; so.inter_op_num_threads = 1
+        return _IS(path, so, *args, **kw)
+    _ort.InferenceSession = _capped
     if a.device == "cuda":
         import onnxruntime as ort
         if hasattr(ort, "preload_dlls"):

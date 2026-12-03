@@ -15,7 +15,7 @@ cd $CODE/human-hand/vision
 nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv
 NS=8
 for s in $(seq 0 $((NS-1))); do
-  CUDA_VISIBLE_DEVICES=$s OMP_NUM_THREADS=2 $G/bin/python -W ignore kp_batch.py $D $O --shard $s --nshard $NS --device cuda > $OUT/shard$s.log 2>&1 &
+  CUDA_VISIBLE_DEVICES=$s taskset -c $((112+2*s)),$((113+2*s)) env OMP_NUM_THREADS=2 $G/bin/python -W ignore kp_batch.py $D $O --threads 2 --shard $s --nshard $NS --device cuda > $OUT/shard$s.log 2>&1 &
 done
 ( while true; do sleep 120; tail -n 2 $OUT/shard*.log > $OUT/progress.txt; ls $O/*/*/*.npz $O/*/*/*/*.npz 2>/dev/null | wc -l >> $OUT/progress.txt; done ) & P=$!
 wait $(jobs -p | grep -v $P) 2>/dev/null || true
