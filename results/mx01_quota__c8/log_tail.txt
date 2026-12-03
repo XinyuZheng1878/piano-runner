@@ -1,0 +1,55 @@
+cpu.max: 11000000 100000 | cfs: / | nproc 128
+sched_getaffinity 128
+index, name, utilization.gpu [%], memory.used [MiB], memory.total [MiB]
+0, NVIDIA GeForce RTX 4090, 72 %, 31587 MiB, 49140 MiB
+1, NVIDIA GeForce RTX 4090, 51 %, 31803 MiB, 49140 MiB
+2, NVIDIA GeForce RTX 4090, 26 %, 31277 MiB, 49140 MiB
+3, NVIDIA GeForce RTX 4090, 67 %, 31567 MiB, 49140 MiB
+4, NVIDIA GeForce RTX 4090, 80 %, 32772 MiB, 49140 MiB
+5, NVIDIA GeForce RTX 4090, 96 %, 33076 MiB, 49140 MiB
+6, NVIDIA GeForce RTX 4090, 96 %, 32824 MiB, 49140 MiB
+7, NVIDIA GeForce RTX 4090, 90 %, 35366 MiB, 49140 MiB
+ 10:41:34 up 61 days, 23:46,  0 users,  load average: 53.53, 50.49, 49.80
+%Cpu(s): 44.1 us,  3.5 sy,  0.0 ni, 52.4 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem : 1031694.+total,  67620.2 free, 653379.2 used, 310695.4 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used. 371878.8 avail Mem 
+%CPU COMMAND
+ 183 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 174 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 174 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 166 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 150 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 139 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 137 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 137 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 137 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 135 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 133 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+ 116 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/fb/train_fb.
+47.4 /inspire/hdd/global_user/xuguangjun-253208580299/CapWAM/PianoCoI/.venv/bin/python -c  import torch import time impor
+16.3 /bin/bash /etc/inspire/launch_jupyterlab.sh
+15.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.3 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.3 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.3 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.3 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.3 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.3 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
+15.3 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn imp
