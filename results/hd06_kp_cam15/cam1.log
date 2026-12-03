@@ -1,3 +1,6 @@
 [0;93m2026-12-03 04:03:38.784558753 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1701'. It is not used by any node and should be removed from the model.[m
 [0;93m2026-12-03 04:03:38.784774138 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1706'. It is not used by any node and should be removed from the model.[m
 [0;93m2026-12-03 04:03:38.784819669 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1709'. It is not used by any node and should be removed from the model.[m
+load /root/.cache/rtmlib/hub/checkpoints/yolox_m_8xb8-300e_humanart-c2c7a14a.onnx with onnxruntime backend
+load /root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+/inspire/hdd/global_user/xuguangjun-253208580299/data/ShangYin/20261202/哈农_No.1_TIME_36S_BPM_100_TAKE_01//CAM_1.mp4 frames 1119 mean hand score 5.197699069976807
