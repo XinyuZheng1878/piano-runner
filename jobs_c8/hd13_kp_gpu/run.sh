@@ -15,11 +15,11 @@ cd $CODE/human-hand/vision
 nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv
 # smoke test: one video on GPU 0 must work before the batch starts
 CUDA_VISIBLE_DEVICES=0 taskset -c 112,113 $G/bin/python -W ignore kp_batch.py $D $W/human/kp_test --threads 2 --limit 1 --device cuda 2>&1 | tail -5
-ls $W/human/kp_test/*/*/*.npz $W/human/kp_test/*/*/*/*.npz 2>/dev/null | head -2 | grep -q npz || { echo "smoke test failed"; exit 1; }
+find $W/human/kp_test -name "CAM_*.npz" | grep -q npz || { echo "smoke test failed"; exit 1; }
 NS=8
 for s in $(seq 0 $((NS-1))); do
   CUDA_VISIBLE_DEVICES=$s taskset -c $((112+2*s)),$((113+2*s)) env OMP_NUM_THREADS=2 $G/bin/python -W ignore kp_batch.py $D $O --threads 2 --shard $s --nshard $NS --device cuda > $OUT/shard$s.log 2>&1 &
 done
-( while true; do sleep 120; tail -n 2 $OUT/shard*.log > $OUT/progress.txt; ls $O/*/*/*.npz $O/*/*/*/*.npz 2>/dev/null | wc -l >> $OUT/progress.txt; done ) & P=$!
+( while true; do sleep 120; tail -n 2 $OUT/shard*.log > $OUT/progress.txt; find $O -name "CAM_*.npz" | wc -l >> $OUT/progress.txt; done ) & P=$!
 for s in $(seq 0 $((NS-1))); do :; done; while pgrep -f "kp_batch.py.*--nshard $NS" >/dev/null; do sleep 60; done
 kill $P; tail -n 3 $OUT/shard*.log

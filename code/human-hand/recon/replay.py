@@ -18,6 +18,7 @@ import mujoco
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import scene
 import human_hand as H
+import note_eval
 
 KEY_MAX = {False: np.arctan(0.01 / 0.15), True: np.arctan(0.008 / 0.09)}
 BLACK = np.array([((k + 9) % 12) in (1, 3, 6, 8, 10) for k in range(88)])
@@ -67,12 +68,17 @@ class Sim:
         self.key_q = np.array([m.jnt_qposadr[j] for j in self.key_j])
         self.key_g = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f"piano/{'black' if BLACK[k] else 'white'}_key_geom_{k}") for k in range(88)]
         self.tips = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, f"{s}_human_hand/{s}_{f}_tip") for s in ("lh", "rh") for f in H.FINGER_ORDER]
-        self.hand_q = np.array([m.jnt_qposadr[j] for j in range(m.njnt) if "_human_hand/" in nm(mujoco.mjtObj.mjOBJ_JOINT, j)])
+        hand_joints = [j for j in range(m.njnt) if "_human_hand/" in nm(mujoco.mjtObj.mjOBJ_JOINT, j)]
+        self.hand_q = np.array([m.jnt_qposadr[j] for j in hand_joints])
+        self.hand_d = np.array([m.jnt_dofadr[j] for j in hand_joints])
         # actuator -> qpos address of its joint
         self.act_q = np.array([m.jnt_qposadr[m.actuator_trnid[a, 0]] for a in range(m.nu)])
         mujoco.mj_forward(m, self.d)
         self.key_top = np.array([self.d.geom_xpos[g][2] + m.geom_size[g][2] for g in self.key_g])
         self.key_xy = np.array([self.d.geom_xpos[g][:2] for g in self.key_g]); self.key_half = np.array([m.geom_size[g][:2] for g in self.key_g])
+
+    def _tip_positions(self):
+        return np.array([self.d.site_xpos[s] for s in self.tips])
 
     def kinematic_press(self, q):
         self.d.qpos[self.hand_q] = q[self.hand_q]; self.d.qpos[self.key_q] = 0
@@ -88,23 +94,57 @@ class Sim:
                     P[k] = True
         return P
 
-    def physical(self, Q, fps, render=None, camera="front"):
+    def physical(self, Q, fps, render=None, camera="front", legacy=False, diagnostics=False):
+        """Replay fitted poses against dynamic piano keys.
+
+        The default is a prescribed-trajectory (infinite-stiffness) servo: at
+        every 2 ms physics tick the articulated hand is put at the interpolated
+        fitted pose and only the piano is integrated.  It is the physically
+        appropriate limit of a well-tuned position servo for an *observed*
+        motion, and prevents a light distal phalanx from storing collision
+        energy and re-striking a key.  Keys, contacts, and their timing remain
+        fully dynamic.  ``legacy=True`` retains the former finite-force
+        position-actuator replay for comparisons.
+        """
         m, d = self.m, self.d
         mujoco.mj_resetData(m, d); d.qpos[self.hand_q] = Q[0][self.hand_q]; mujoco.mj_forward(m, d)
-        n_sub = int(round(1.0 / fps / m.opt.timestep)); out = np.zeros((len(Q), 88), bool)
+        n_sub = max(1, int(round(1.0 / fps / m.opt.timestep))); out = np.zeros((len(Q), 88), bool)
         rmax = np.array([KEY_MAX[bool(b)] for b in BLACK])
-        frames = []
+        frames = []; key_fraction = np.zeros((len(Q), 88)); actual_tips = []; reference_tips = []
         for t in range(len(Q)):
             q1 = Q[min(t + 1, len(Q) - 1)]
             for i in range(n_sub):
                 a = (i + 1) / n_sub
-                d.ctrl[:] = (1 - a) * Q[t][self.act_q] + a * q1[self.act_q]
+                ref = (1 - a) * Q[t] + a * q1
+                if legacy:
+                    d.ctrl[:] = ref[self.act_q]
+                else:
+                    # Make the measured hand trajectory a position-controlled
+                    # boundary condition while preserving the current piano
+                    # state.  Clearing its velocity removes artificial impact
+                    # recoil accumulated in the previous integration tick.
+                    d.qpos[self.hand_q] = ref[self.hand_q]
+                    d.qvel[self.hand_d] = 0.0
+                    mujoco.mj_forward(m, d)
                 mujoco.mj_step(m, d)
             kq = np.clip(d.qpos[self.key_q], 0, rmax)
-            out[t] = np.abs(kq - rmax) <= 0.00872665
+            key_fraction[t] = kq / rmax
+            out[t] = key_fraction[t] >= 0.8
+            if diagnostics:
+                # Reference sites at the camera-frame pose, then restore the
+                # dynamic state before continuing the replay.
+                qsave, vsave = d.qpos.copy(), d.qvel.copy()
+                d.qpos[self.hand_q] = Q[t][self.hand_q]; mujoco.mj_kinematics(m, d)
+                reference_tips.append(self._tip_positions().copy())
+                d.qpos[:] = qsave; d.qvel[:] = vsave; mujoco.mj_kinematics(m, d)
+                actual_tips.append(self._tip_positions().copy())
             if render is not None:
                 render.update_scene(d, camera=camera); frames.append(render.render())
-        return out, frames
+        diag = dict(key_depression=key_fraction)
+        if diagnostics:
+            err = np.linalg.norm(np.asarray(actual_tips) - np.asarray(reference_tips), axis=-1)
+            diag.update(tip_error_median_mm=float(np.median(err) * 1000), tip_error_p95_mm=float(np.percentile(err, 95) * 1000))
+        return (out, frames, diag) if diagnostics else (out, frames)
 
 
 def main():
@@ -113,6 +153,7 @@ def main():
     ap.add_argument("--t0", type=float, default=0.0); ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--search", type=float, default=0.5, help="also search a global time offset of +-this (s)")
     ap.add_argument("--render"); ap.add_argument("--meta"); ap.add_argument("--cam", default="CAM_1")
+    ap.add_argument("--legacy-physical", action="store_true", help="use the old finite-force actuator replay")
     a = ap.parse_args()
     F = np.load(a.fit); Q = F["qpos"]; n = len(Q)
     if a.meta:
@@ -129,8 +170,13 @@ def main():
     rend = None
     if a.render:
         rend = mujoco.Renderer(sim.m, 480, 640)
-    Pp, frames = sim.physical(Q, a.fps, rend)
+    Pp, frames, physical_diag = sim.physical(Q, a.fps, rend, legacy=a.legacy_physical, diagnostics=True)
     res["physical"] = f1(Pp, R)
+    # Use the same physical threshold definition for both paths.  Kinematic
+    # press is boolean but still has meaningful rising crossings.
+    res["per_note_f1"] = dict(kinematic=note_eval.evaluate(K.astype(float), a.midi, times + dt),
+                              physical=note_eval.evaluate(physical_diag["key_depression"], a.midi, times + dt))
+    res["physical"].update({k: v for k, v in physical_diag.items() if k != "key_depression"})
     res["midi_notes_frames"] = int(R.sum())
     json.dump(res, open(a.out, "w"), indent=1); print(json.dumps(res))
     if frames:

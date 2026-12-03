@@ -38,6 +38,18 @@ def run_video(model, path, out):
     return i, float(S[:i, 91:].mean()) if i else 0.0
 
 
+def claim(out, stale_h=3.0):
+    """Several processes / machines share one video list: a video is taken by creating <out>.lock first.
+    A lock older than stale_h hours (crashed run) can be taken again."""
+    lock = out + ".lock"; os.makedirs(os.path.dirname(out), exist_ok=True)
+    try:
+        os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)); return True
+    except FileExistsError:
+        if time.time() - os.path.getmtime(lock) > stale_h * 3600:
+            os.utime(lock); return True
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root"); ap.add_argument("out_root")
@@ -79,7 +91,7 @@ def main():
     print(f"shard {a.shard}/{a.nshard}: {len(todo)} videos", flush=True)
     for f in todo:
         rel = os.path.relpath(f, a.root); out = os.path.join(a.out_root, os.path.splitext(rel)[0] + ".npz")
-        if os.path.exists(out):
+        if os.path.exists(out) or not claim(out):
             continue
         t = time.time()
         try:
@@ -87,6 +99,9 @@ def main():
             print(f"{rel}\t{n} frames\t{n / (time.time() - t):.1f} fps\thand score {s:.2f}", flush=True)
         except Exception as e:      # one bad file must not stop the shard
             print(f"{rel}\tERROR {e}", flush=True)
+        finally:
+            if os.path.exists(out + ".lock"):
+                os.remove(out + ".lock")
 
 
 if __name__ == "__main__":

@@ -47,7 +47,7 @@ def run(calib_path, take_dir, kp_dir, out_dir, cams=None, render=False):
     rep = json.load(open(os.path.join(out_dir, "replay.json")))
     summary = dict(frames=int(len(tri["X"])), offsets=offsets, ok_left=float(tri["ok"][:, 0].mean()), ok_right=float(tri["ok"][:, 1].mean()),
                    reproj_px_median=float(np.nanmedian(tri["err"])), ik_err_mm_median=float(np.nanmedian(fit["err"]) * 1000),
-                   move_mm_median=mg["per_frame_move_mm_median"], move_mm_p90=mg["per_frame_move_mm_p90"], heldout_abs_dz_mm=mg["heldout_abs_dz_mm_after"], heldout_abs_dy_mm=mg["heldout_abs_dy_mm_after"], kinematic_f1=rep["kinematic"]["f1"], physical_f1=rep["physical"]["f1"], best_offset_s=rep["best_offset_s"])
+                   move_mm_median=mg["per_frame_move_mm_median"], move_mm_p90=mg["per_frame_move_mm_p90"], heldout_abs_dz_mm=mg["heldout_abs_dz_mm_after"], heldout_abs_dy_mm=mg["heldout_abs_dy_mm_after"], kinematic_f1=rep["kinematic"]["f1"], physical_f1=rep["physical"]["f1"], per_note_f1_kinematic=rep["per_note_f1"]["kinematic"]["f1"], per_note_f1_physical=rep["per_note_f1"]["physical"]["f1"], best_offset_s=rep["best_offset_s"])
     json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w"), indent=1); print(json.dumps(summary))
     return summary
 
