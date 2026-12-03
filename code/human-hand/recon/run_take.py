@@ -11,6 +11,45 @@ sys.path.insert(0, os.path.dirname(__file__))
 import triangulate as T
 import fit_hand as F
 import replay as R
+import midi_guide as MG
+
+
+def run(calib_path, take_dir, kp_dir, out_dir, cams=None, render=False):
+    """Run one take and return the written reconstruction/replay summary."""
+    os.makedirs(out_dir, exist_ok=True)
+    meta = json.load(open(os.path.join(take_dir, "meta.json")))
+    calib = json.load(open(calib_path)); cams = cams or sorted(calib["cams"])
+    clocks = {c: R.frame_clock(meta, c) for c in cams}
+    t_ref, fps = clocks[cams[0]]
+    offsets = {c: int(round((t_ref - clocks[c][0]) * fps)) for c in cams}      # frame of cam c matching ref frame 0
+    kps = {c: dict(np.load(os.path.join(kp_dir, f"{c}.npz"))) for c in cams}
+    tri = T.run(calib, kps, offsets)
+    midi = glob.glob(os.path.join(take_dir, "*.mid"))[0]
+    import pretty_midi
+    notes = [n for i in pretty_midi.PrettyMIDI(midi).instruments for n in i.notes]
+    ts = t_ref + np.arange(len(tri["X"])) / fps
+    off, mg = MG.fit_offsets(tri["X"], ts, notes)
+    tri["X_uncorrected"] = tri["X"]; tri["X_offset"] = MG.apply(tri["X"], off); tri["midi_offsets"] = off
+    roll = R.midi_roll(midi, ts)
+    tri["X"], moves = MG.refine(tri["X_offset"], roll); tri["midi_moves"] = moves
+    mv = np.linalg.norm(moves, axis=-1); mv = mv[mv > 0]
+    mg["per_frame_move_mm_median"] = float(np.median(mv) * 1000) if len(mv) else 0.0
+    mg["per_frame_move_mm_p90"] = float(np.percentile(mv, 90) * 1000) if len(mv) else 0.0
+    np.savez_compressed(os.path.join(out_dir, "tri.npz"), **tri)
+    json.dump(mg, open(os.path.join(out_dir, "midi_guide.json"), "w"), indent=1); print(json.dumps(mg))
+    fit = F.fit(tri["X"])
+    np.savez_compressed(os.path.join(out_dir, "fit.npz"), **fit)
+    cmd = [sys.executable, os.path.join(os.path.dirname(__file__), "replay.py"), os.path.join(out_dir, "fit.npz"), midi,
+           os.path.join(out_dir, "replay.json"), "--meta", os.path.join(take_dir, "meta.json"), "--cam", cams[0]]
+    if render:
+        cmd += ["--render", os.path.join(out_dir, "sim.mp4")]
+    subprocess.run(cmd, check=True)
+    rep = json.load(open(os.path.join(out_dir, "replay.json")))
+    summary = dict(frames=int(len(tri["X"])), offsets=offsets, ok_left=float(tri["ok"][:, 0].mean()), ok_right=float(tri["ok"][:, 1].mean()),
+                   reproj_px_median=float(np.nanmedian(tri["err"])), ik_err_mm_median=float(np.nanmedian(fit["err"]) * 1000),
+                   move_mm_median=mg["per_frame_move_mm_median"], move_mm_p90=mg["per_frame_move_mm_p90"], heldout_abs_dz_mm=mg["heldout_abs_dz_mm_after"], heldout_abs_dy_mm=mg["heldout_abs_dy_mm_after"], kinematic_f1=rep["kinematic"]["f1"], physical_f1=rep["physical"]["f1"], best_offset_s=rep["best_offset_s"])
+    json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w"), indent=1); print(json.dumps(summary))
+    return summary
 
 
 def main():
@@ -18,28 +57,7 @@ def main():
     ap.add_argument("calib"); ap.add_argument("take"); ap.add_argument("kp"); ap.add_argument("out")
     ap.add_argument("--cams", nargs="+", default=None, help="default: the cameras in the calibration file"); ap.add_argument("--render", action="store_true")
     a = ap.parse_args()
-    os.makedirs(a.out, exist_ok=True)
-    meta = json.load(open(os.path.join(a.take, "meta.json")))
-    calib = json.load(open(a.calib)); a.cams = a.cams or sorted(calib["cams"])
-    clocks = {c: R.frame_clock(meta, c) for c in a.cams}
-    t_ref, fps = clocks[a.cams[0]]
-    offsets = {c: int(round((t_ref - clocks[c][0]) * fps)) for c in a.cams}      # frame of cam c matching ref frame 0
-    kps = {c: dict(np.load(os.path.join(a.kp, f"{c}.npz"))) for c in a.cams}
-    tri = T.run(calib, kps, offsets)
-    np.savez_compressed(os.path.join(a.out, "tri.npz"), **tri)
-    fit = F.fit(tri["X"])
-    np.savez_compressed(os.path.join(a.out, "fit.npz"), **fit)
-    midi = glob.glob(os.path.join(a.take, "*.mid"))[0]
-    cmd = [sys.executable, os.path.join(os.path.dirname(__file__), "replay.py"), os.path.join(a.out, "fit.npz"), midi,
-           os.path.join(a.out, "replay.json"), "--meta", os.path.join(a.take, "meta.json"), "--cam", a.cams[0]]
-    if a.render:
-        cmd += ["--render", os.path.join(a.out, "sim.mp4")]
-    subprocess.run(cmd, check=True)
-    rep = json.load(open(os.path.join(a.out, "replay.json")))
-    summary = dict(offsets=offsets, ok_left=float(tri["ok"][:, 0].mean()), ok_right=float(tri["ok"][:, 1].mean()),
-                   reproj_px_median=float(np.nanmedian(tri["err"])), ik_err_mm_median=float(np.nanmedian(fit["err"]) * 1000),
-                   kinematic_f1=rep["kinematic"]["f1"], physical_f1=rep["physical"]["f1"], best_offset_s=rep["best_offset_s"])
-    json.dump(summary, open(os.path.join(a.out, "summary.json"), "w"), indent=1); print(json.dumps(summary))
+    run(a.calib, a.take, a.kp, a.out, a.cams, a.render)
 
 
 if __name__ == "__main__":

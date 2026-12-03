@@ -50,8 +50,15 @@ def f1(P, R):
 
 
 class Sim:
-    def __init__(self, rest_rh, rest_lh):
-        self.ph, _, _ = scene.physics(rest_rh=rest_rh, rest_lh=rest_lh)
+    def __init__(self, rest_rh, rest_lh, cam=None):
+        """cam: optional calibrated camera (dict from calib json) added as camera "real" for rendering."""
+        if cam is None:
+            self.ph, _, _ = scene.physics(rest_rh=rest_rh, rest_lh=rest_lh)
+        else:
+            from dm_control import mjcf
+            import overlay
+            root, _ = scene.build(rest_rh=rest_rh, rest_lh=rest_lh); overlay.add_camera(root, cam)
+            self.ph = mjcf.Physics.from_mjcf_model(root)
         m = self.ph.model.ptr; self.m, self.d = m, self.ph.data.ptr
         nm = lambda t, i: mujoco.mj_id2name(m, t, i) or ""
         self.key_j = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, f"piano/{'black' if BLACK[k] else 'white'}_joint_{k}") for k in range(88)]
@@ -81,7 +88,7 @@ class Sim:
                     P[k] = True
         return P
 
-    def physical(self, Q, fps, render=None):
+    def physical(self, Q, fps, render=None, camera="front"):
         m, d = self.m, self.d
         mujoco.mj_resetData(m, d); d.qpos[self.hand_q] = Q[0][self.hand_q]; mujoco.mj_forward(m, d)
         n_sub = int(round(1.0 / fps / m.opt.timestep)); out = np.zeros((len(Q), 88), bool)
@@ -96,7 +103,7 @@ class Sim:
             kq = np.clip(d.qpos[self.key_q], 0, rmax)
             out[t] = np.abs(kq - rmax) <= 0.00872665
             if render is not None:
-                render.update_scene(d, camera="front"); frames.append(render.render())
+                render.update_scene(d, camera=camera); frames.append(render.render())
         return out, frames
 
 
