@@ -1,19 +1,24 @@
-2026-12-03T09:05:38Z
- 09:05:38 up 104 days,  6:40,  0 user,  load average: 50.17, 32.84, 22.00
+2026-12-03T09:08:45Z
+ 09:08:45 up 104 days,  6:43,  0 user,  load average: 21.40, 28.66, 22.34
                total        used        free      shared  buff/cache   available
-Mem:            1007         178          21          13         827         829
+Mem:            1007         180          13          13         833         826
 128
 0 %, 14 MiB
 0 %, 14 MiB
-    404    01:44:50 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
- 285066       59:06 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
- 321992       56:02 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
- 864132       16:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
- 864133       16:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
- 864136       16:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
- 864138       16:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
- 864139       16:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
- 864140       16:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
- 864141       16:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
- 864142       16:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
-1043351       00:00 /etc/inspire/bin/python -
+    404    01:47:57 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+ 285066    01:02:13 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
+ 321992       59:08 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
+ 864132       19:17 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+ 864133       19:17 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+ 864136       19:17 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+ 864138       19:17 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+ 864139       19:17 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+ 864140       19:17 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+ 864141       19:17 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+ 864142       19:17 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+1053493       01:04 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+1053883       00:59 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys, ru
+1053884       00:59 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys, ru
+1054552       00:44 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+1055063       00:24 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
+1055377       00:04 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /ins
