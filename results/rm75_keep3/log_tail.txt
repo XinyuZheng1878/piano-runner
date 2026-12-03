@@ -5,3 +5,5 @@ offset 1:-0.004 {"replay_f1": 0.8068, "export_f1": 0.9133, "tp": 71, "fp": 20, "
 offset 2:0.004 {"replay_f1": 0.8144, "export_f1": 0.9133, "tp": 68, "fp": 14, "fn": 17}
 offset 2:-0.004 {"replay_f1": 0.7444, "export_f1": 0.9133, "tp": 67, "fp": 28, "fn": 18}
 13:30:21 rm75s_twinkle300 eval 0.9133 saved
+{"clip": 2, "name": "twinkle_500ms.proto", "steps": 181, "seconds": 9.05, "f1": 0.9315, "tp": 136, "fp": 10, "fn": 10, "max_arm_step_rad": 0.15, "max_hand_step": 30.0}
+{"replay_f1": 0.7879, "export_f1": 0.9315, "tp": 130, "fp": 54, "fn": 16}
