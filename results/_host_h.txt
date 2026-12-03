@@ -1,11 +1,11 @@
-2026-12-03T08:18:18Z
- 08:18:18 up 104 days,  5:53,  0 user,  load average: 11.93, 12.02, 12.31
+2026-12-03T08:21:19Z
+ 08:21:19 up 104 days,  5:56,  0 user,  load average: 12.83, 13.12, 12.73
                total        used        free      shared  buff/cache   available
-Mem:            1007         163         121          12         740         844
+Mem:            1007         151         125           0         736         855
 128
 0 %, 14 MiB
 0 %, 14 MiB
-    404       57:30 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
- 103661       36:03 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uvbin/uv pip install --python /inspire/hdd/
- 285066       11:46 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
- 321992       08:41 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
+    404    01:00:30 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+ 103661       39:04 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uvbin/uv pip install --python /inspire/hdd/
+ 285066       14:46 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
+ 321992       11:42 /usr/bin/python -Xfrozen_modules=off -m ipykernel_launcher -f /root/.local/share/jupyter/runtime/kern
