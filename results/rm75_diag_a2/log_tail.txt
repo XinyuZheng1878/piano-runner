@@ -1,0 +1,164 @@
+Thu Dec  3 10:36:04 UTC 2026
+ 10:36:04 up 37 days, 13 min,  0 user,  load average: 73.45, 73.86, 73.07
+64
+--- top
+top - 10:36:05 up 37 days, 13 min,  0 user,  load average: 73.45, 73.86, 73.07
+Tasks: 101 total,  12 running,  89 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 88.7 us,  1.2 sy,  0.0 ni, 10.1 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 515382.0 total,  63792.1 free, 165877.4 used, 289068.9 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used. 349504.7 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+1616671 root      20   0 9536140   1.0g  29932 R  1155   0.2     16,38 python
+1602688 root      20   0 9532816   1.0g  30164 R  1127   0.2     16,42 python
+1623757 root      20   0 9535796   1.0g  29960 R  1064   0.2     16,07 python
+1590872 root      20   0 9530508   1.0g  29956 R  1000   0.2     16,19 python
+1201482 root      20   0   17.1g  12.9g 212520 R 172.7   2.6 145:20.80 python
+1592516 root      20   0   14.8g 925196 208832 R 154.5   0.2  95:21.47 python
+1201478 root      20   0   17.1g   3.0g 212564 R 118.2   0.6 139:26.52 python
+1592504 root      20   0   14.8g 924672 209132 R  90.9   0.2  93:32.69 python
+2886273 root      20   0   16.5g  12.0g 208120 R  90.9   2.4     24,47 python
+2886303 root      20   0 5580700   1.4g 171848 S   9.1   0.3  39:02.56 python
+2886304 root      20   0 5578788   1.3g 171916 S   9.1   0.3  38:57.85 python
+2886307 root      20   0 5564392   1.3g 171940 S   9.1   0.3  39:02.83 python
+      1 root      20   0    2800   1196   1100 S   0.0   0.0   0:00.06 sh
+      7 root      20   0    4588   3992   3396 S   0.0   0.0   1:32.49 launch_+
+    230 root      20   0    4456   2188   1732 S   0.0   0.0   0:00.00 launch_+
+    232 root      20   0  605200 149084  13020 S   0.0   0.0   5:14.29 jupyter+
+    233 root      20   0    4456   2188   1732 S   0.0   0.0   0:00.00 launch_+
+    235 root      20   0 1115168  44892  24320 S   0.0   0.0   0:00.28 node
+    253 root      20   0 1050844  46212  24564 S   0.0   0.0   0:03.98 node
+ 302868 root      20   0    5888   4816   3572 S   0.0   0.0   0:00.22 bash
+ 785762 root      20   0   12588   6988   3008 S   0.0   0.0   0:00.63 tmux: s+
+ 833657 root      20   0    4972   4208   3552 S   0.0   0.0   0:00.17 bash
+1183351 root      20   0    4712   3264   2980 S   0.0   0.0   0:00.01 bash
+1183358 root      20   0    4712   3468   3188 S   0.0   0.0   0:00.00 bash
+1183359 root      20   0    4712   3472   3168 S   0.0   0.0   0:00.00 bash
+1183360 root      20   0    4712   3388   3080 S   0.0   0.0   0:00.00 bash
+1201477 root      20   0    4712   2048   1740 S   0.0   0.0   0:00.04 bash
+1201480 root      20   0    4048   2032   1912 S   0.0   0.0   0:00.00 grep
+1201481 root      20   0    4712   2120   1816 S   0.0   0.0   0:00.04 bash
+1201484 root      20   0    4048   2012   1888 S   0.0   0.0   0:00.00 grep
+1206318 root      20   0   42892  12048   6212 S   0.0   0.0   0:00.02 python
+1206319 root      20   0   42912  13280   6828 S   0.0   0.0   0:00.03 python
+1206320 root      20   0   42892  12228   6280 S   0.0   0.0   0:00.02 python
+--- train procs
+785762 Ss    0.0  2-02:50:26 do_poll.constprop.0 tmux new -d -s b cd /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/piano_upload && OMP_NUM_THREADS=2 PYTHONPA
+1201478 Rl    143    01:37:17 - /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py --o
+1201482 Rl    149    01:37:17 - /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py --o
+1206318 S     0.0    01:36:57 pipe_read /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.resource_trac
+1206319 S     0.0    01:36:57 ep_poll /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206320 S     0.0    01:36:57 pipe_read /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.resource_trac
+1206321 S     0.0    01:36:57 ep_poll /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206322 S     5.1    01:36:57 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206323 S     5.0    01:36:57 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206324 S     5.1    01:36:57 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206325 S     5.0    01:36:57 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206326 S     5.1    01:36:57 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206327 S     5.1    01:36:57 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206328 S     4.8    01:36:58 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206329 S     4.8    01:36:58 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206330 S     4.7    01:36:58 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206331 S     4.8    01:36:58 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206332 S     4.8    01:36:58 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1206333 S     4.8    01:36:58 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1592504 Rl    115    01:21:03 - /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py --o
+1592516 Sl    117    01:21:03 futex_wait_queue_me /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py --o
+1594335 S     0.0    01:21:00 pipe_read /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.resource_trac
+1594337 S     0.0    01:21:01 ep_poll /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594381 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594383 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594385 S     0.9    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594386 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594389 S     0.9    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594390 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594634 S     0.0    01:21:01 pipe_read /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.resource_trac
+1594636 S     0.0    01:21:01 ep_poll /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594684 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594685 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594688 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594689 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594691 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+1594693 S     1.0    01:21:01 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserver im
+2886273 Rl    297    08:20:26 - /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -W ignore controller-baseline/train_ppo.py --ou
+2886300 S     0.0    08:20:22 pipe_read /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -Wignore -c from multiprocessing.resource_track
+2886301 S     0.0    08:20:22 ep_poll /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -Wignore -c from multiprocessing.forkserver imp
+2886302 S     7.8    08:20:22 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -Wignore -c from multiprocessing.forkserver imp
+2886303 S     7.8    08:20:22 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -Wignore -c from multiprocessing.forkserver imp
+2886304 S     7.7    08:20:22 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -Wignore -c from multiprocessing.forkserver imp
+2886305 S     7.7    08:20:23 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -Wignore -c from multiprocessing.forkserver imp
+2886306 S     7.7    08:20:23 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -Wignore -c from multiprocessing.forkserver imp
+2886307 S     7.8    08:20:23 unix_stream_data_wait /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -Wignore -c from multiprocessing.forkserver imp
+--- run dirs
+== rm75s_ode
+drwxr-xr-x   2 root root     4096 08:59 .
+drwxr-xr-x 104 root root     4096 09:15 ..
+-rw-r--r--   1 root root 22827289 09:10 ckpt.zip
+-rw-r--r--   1 root root      706 08:49 config.json
+-rw-r--r--   1 root root       99 09:10 progress.csv
+-rw-r--r--   1 root root       17 09:10 state.json
+== rm75s_twinkle
+drwxr-xr-x   2 root root     4096 08:59 .
+drwxr-xr-x 104 root root     4096 09:15 ..
+-rw-r--r--   1 root root 22827289 09:09 ckpt.zip
+-rw-r--r--   1 root root      710 08:49 config.json
+-rw-r--r--   1 root root       98 09:09 progress.csv
+-rw-r--r--   1 root root       17 09:09 state.json
+== rm75t_470_v3
+drwxr-xr-x 104 root root        4096 09:15 ..
+-rw-r--r--   1 root root 11767969398 08:20 buffer.pkl
+-rw-r--r--   1 root root    22940743 09:02 ckpt.zip
+-rw-r--r--   1 root root         725 05:03 config.json
+-rw-r--r--   1 root root         730 09:02 progress.csv
+-rw-r--r--   1 root root          18 09:02 state.json
+== rm75s_ode300
+total 2
+drwxr-xr-x   2 root root 4096 09:15 .
+drwxr-xr-x 104 root root 4096 09:15 ..
+-rw-r--r--   1 root root  709 09:15 config.json
+== rm75s_twinkle300
+total 2
+drwxr-xr-x   2 root root 4096 09:15 .
+drwxr-xr-x 104 root root 4096 09:15 ..
+-rw-r--r--   1 root root  713 09:15 config.json
+== rm75s_470_v0b
+drwxr-xr-x   2 root root     4096 09:08 .
+drwxr-xr-x 104 root root     4096 09:15 ..
+-rw-r--r--   1 root root 22940700 09:08 ckpt.zip
+-rw-r--r--   1 root root      710 08:59 config.json
+-rw-r--r--   1 root root       71 09:08 progress.csv
+-rw-r--r--   1 root root       16 09:08 state.json
+== rm75s_261_v3b
+== v3_261
+drwxr-xr-x 104 root root        4096 09:15 ..
+-rw-r--r--   1 root root 11359970511 08:33 buffer.pkl
+-rw-r--r--   1 root root    22344928 09:09 ckpt.zip
+-rw-r--r--   1 root root         719 02:15 config.json
+-rw-r--r--   1 root root        1470 09:09 progress.csv
+-rw-r--r--   1 root root          18 09:09 state.json
+--- runner logs
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state/rm75_diag_a2
+-rw-r--r--   1 root root          18 09:09 state.json
+--- runner logs
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state/rm75_diag_a2
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state/rm75s_261_v3b
+resumed at 1500000
+replay buffer 166666
+{'steps': 1550004, 'minutes': 9.1, 'mean_episode_reward': 271.921, 'f1_shift': 0.3693}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state/rm75s_470_v0b
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+env ok /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/ros2_ws/third_party/robopianist/robopianist/__init__.py
+{'steps': 50004, 'minutes': 9.1, 'mean_episode_reward': 359.696, 'f1_single': 0.4328}
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state/rm75s_ode300
+ros2_ws at 847a79a37c676ee28d082e08989a4cc8bf67f636
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+env ok /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/ros2_ws/third_party/robopianist/robopianist/__init__.py
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state/rm75s_twinkle300
+ros2_ws at 847a79a37c676ee28d082e08989a4cc8bf67f636
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+env ok /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/ros2_ws/third_party/robopianist/robopianist/__init__.py
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.runner_state/v3_261
+{'steps': 2350002, 'minutes': 394.8, 'mean_episode_reward': 236.913, 'f1_shift': 0.67}
+{'steps': 2400000, 'minutes': 403.8, 'mean_episode_reward': 231.523, 'f1_shift': 0.6359}
+{'steps': 2450004, 'minutes': 413.4, 'mean_episode_reward': 238.965, 'f1_shift': 0.6845}
+--- dmesg
