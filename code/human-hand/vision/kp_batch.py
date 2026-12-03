@@ -52,6 +52,11 @@ def main():
         assert "CUDAExecutionProvider" in ort.get_available_providers(), ort.get_available_providers()
     from rtmlib import Wholebody
     model = Wholebody(mode=a.mode, backend="onnxruntime", device=a.device, to_openpose=False)
+    if a.device == "cuda":     # onnxruntime silently falls back to CPU when CUDA libraries are missing
+        sess = getattr(model.pose_model, "session", None)
+        used = sess.get_providers() if sess is not None else ["unknown"]
+        print("providers", used, flush=True)
+        assert used[0] in ("CUDAExecutionProvider", "unknown"), used
     todo = jobs(a.root)[a.shard::a.nshard]
     if a.limit:
         todo = todo[:a.limit]
