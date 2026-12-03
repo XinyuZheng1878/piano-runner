@@ -1,0 +1,15 @@
+Using CPython 3.10.22 interpreter at: uv_python/cpython-3.10-linux-x86_64-gnu/bin/python3
+Creating virtual environment at: envhdg2
+Activate with: source envhdg2/bin/activate
+== https://pypi.tuna.tsinghua.edu.cn/simple/
+Using Python 3.10.22 environment at: envhdg2
+error: No solution found when resolving dependencies
+  cause: Because onnxruntime-gpu was not found in the package registry and you require onnxruntime-gpu==1.23.2, we can
+         conclude that your requirements are unsatisfiable.
+
+hint: An index (https://pypi.tuna.tsinghua.edu.cn/simple/) returned a 403 Forbidden error. Check that the index URL is correct and the credentials are valid.
+== https://mirrors.cloud.tencent.com/pypi/simple/
+Using Python 3.10.22 environment at: envhdg2
+Resolved 15 packages in 46.64s
+Downloading opencv-python (75.6MiB)
+Downloading sympy (6.0MiB)
