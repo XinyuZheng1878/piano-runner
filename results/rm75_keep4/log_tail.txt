@@ -47,3 +47,10 @@ offset 1:-0.004 {"replay_f1": 0.9059, "export_f1": 0.9302, "tp": 77, "fp": 8, "f
 offset 2:0.004 {"replay_f1": 0.8092, "export_f1": 0.9302, "tp": 70, "fp": 18, "fn": 15}
 offset 2:-0.004 {"replay_f1": 0.8182, "export_f1": 0.9302, "tp": 72, "fp": 19, "fn": 13}
 14:23:31 rm75s_twinkle300 eval 0.9302 saved
+{"clip": 0, "name": "ode_to_joy_500ms.proto", "steps": 181, "seconds": 9.05, "f1": 0.899, "tp": 129, "fp": 13, "fn": 16, "max_arm_step_rad": 0.1399, "max_hand_step": 30.0}
+{"replay_f1": 0.8454, "export_f1": 0.899, "tp": 123, "fp": 23, "fn": 22}
+offset 1:0.004 {"replay_f1": 0.8105, "export_f1": 0.899, "tp": 124, "fp": 37, "fn": 21}
+offset 1:-0.004 {"replay_f1": 0.8367, "export_f1": 0.899, "tp": 123, "fp": 26, "fn": 22}
+offset 2:0.004 {"replay_f1": 0.8551, "export_f1": 0.899, "tp": 121, "fp": 17, "fn": 24}
+offset 2:-0.004 {"replay_f1": 0.8421, "export_f1": 0.899, "tp": 128, "fp": 31, "fn": 17}
+14:29:01 rm75s_ode_b eval 0.899 saved
