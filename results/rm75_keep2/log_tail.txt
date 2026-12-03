@@ -28,3 +28,6 @@
 {"clip": 3, "name": "twinkle_300ms.proto", "steps": 117, "seconds": 5.85, "f1": 0.8889, "tp": 76, "fp": 10, "fn": 9, "max_arm_step_rad": 0.15, "max_hand_step": 30.0}
 {"replay_f1": 0.8671, "export_f1": 0.8889, "tp": 75, "fp": 13, "fn": 10}
 13:11:09 rm75s_twinkle300 eval 0.8889 saved
+{"clip": 1, "name": "ode_to_joy_300ms.proto", "steps": 117, "seconds": 5.85, "f1": 0.9357, "tp": 80, "fp": 6, "fn": 5, "max_arm_step_rad": 0.1247, "max_hand_step": 30.0}
+{"replay_f1": 0.8864, "export_f1": 0.9357, "tp": 78, "fp": 13, "fn": 7}
+13:18:10 rm75s_ode300 eval 0.9357 saved
