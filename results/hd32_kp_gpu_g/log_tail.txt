@@ -1,0 +1,8 @@
+Using CPython 3.10.22 interpreter at: uv_python/cpython-3.10-linux-x86_64-gnu/bin/python3
+Creating virtual environment at: envhdg2
+Activate with: source envhdg2/bin/activate
+Using Python 3.10.22 environment at: envhdg2
+error: Failed to fetch:
+       https://mirrors.aliyun.com/pypi/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl
+  cause: HTTP status client error (403 Forbidden) for url
+         (https://mirrors.aliyun.com/pypi/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl)

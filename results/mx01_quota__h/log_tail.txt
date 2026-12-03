@@ -1,0 +1,49 @@
+cpu.max: 2000000 100000 | cfs: / | nproc 128
+sched_getaffinity 128
+index, name, utilization.gpu [%], memory.used [MiB], memory.total [MiB]
+0, NVIDIA GeForce RTX 4090, 45 %, 1233 MiB, 49140 MiB
+1, NVIDIA GeForce RTX 4090, 53 %, 1233 MiB, 49140 MiB
+ 10:41:49 up 105 days,  3:37,  0 user,  load average: 15.76, 18.02, 15.26
+%Cpu(s):  7.8 us,  4.1 sy,  0.0 ni, 88.1 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 1031694.+total, 225348.7 free, 203781.9 used, 610130.4 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used. 827912.9 avail Mem 
+%CPU COMMAND
+ 140 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys, runpy, torch; t
+ 135 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys, runpy, torch; t
+23.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+23.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+23.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+23.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+23.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+23.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+23.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+23.3 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+21.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+20.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+20.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+20.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+20.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+20.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+20.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+20.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+14.8 /bin/bash /etc/inspire/launch_jupyterlab.sh
+ 3.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
+ 3.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.spawn i
