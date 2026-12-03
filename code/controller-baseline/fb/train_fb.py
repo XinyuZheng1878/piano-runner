@@ -38,7 +38,7 @@ def build_args(argv=None):
     A = ap.add_argument
     A("--clips", required=True); A("--out", required=True)
     A("--experts", required=True, help="comma-separated dirs of expert .npz (SAC recordings and/or kinematic human data)")
-    A("--disc-kin", action="store_true", help="discriminator sees only what kinematic (human) data has: no previous action")
+    A("--disc-kin", action="store_true", help="discriminator sees only what kinematic (human) data has: no previous action, no sustain, keys as pressed / not pressed")
     A("--envs", type=int, default=64); A("--steps", type=int, default=30_000_000)
     A("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     A("--buffer", type=int, default=2_000_000); A("--buffer-device", default="cpu")
@@ -79,12 +79,17 @@ class Agent:
         self.F = nets.build_forward(IN, d, ACT_DIM, fcfg).to(dev)
         self.pi = nets.build_actor(IN, d, ACT_DIM, acfg).to(dev)
         self.Q = nets.build_forward(IN, d, ACT_DIM, fcfg, output_dim=1).to(dev)
-        # D sees the full input, or (--disc-kin) everything but the previous action (cols 223..267), which
-        # kinematic recordings do not have; joint deltas are recomputed from consecutive frames there.
+        # D sees the full input, or (--disc-kin) only what kinematic recordings also have: no previous action
+        # (cols 223..267), no sustain (col 192, always 0 there), and key state (cols 104..191) turned into the binary
+        # activation (recordings only know pressed / not pressed). Joint deltas are recomputed from consecutive frames.
         dsel = torch.ones(IN, dtype=torch.bool)
         if a.disc_kin:
-            dsel[OBS_DIM - ACT_DIM:OBS_DIM] = False
+            dsel[OBS_DIM - ACT_DIM:OBS_DIM] = False; dsel[192] = False
         self.dsel = dsel.to(dev)
+        # piano activation rule: key within 0.5 deg of full travel -> normalised state >= 1 - 0.5deg / max angle
+        blk = [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1]
+        mx = torch.tensor([math.atan(0.008 / 0.09) if blk[k % 12] else math.atan(0.01 / 0.15) for k in range(N_KEYS)])
+        self.key_thr = (1 - 0.00872665 / mx - 1e-5).to(dev)
         self.D = nets.build_discriminator(int(dsel.sum()), d, cfg_ns(hidden_dim=1024, hidden_layers=3)).to(dev)
         self.QA = nets.build_forward(IN, d, ACT_DIM, fcfg, output_dim=1).to(dev)
         for m in (self.B, self.F, self.pi, self.Q, self.D, self.QA):
@@ -102,6 +107,12 @@ class Agent:
         self.off = 1 - torch.eye(n, device=dev); self.off_sum = self.off.sum()
         w = torch.tensor([a.lam ** k for k in range(a.seq)], device=dev)
         self.win_w = w / w.sum()
+
+    def d_in(self, x):
+        """discriminator input from a network input row (see dsel)."""
+        if self.a.disc_kin:
+            x = x.clone(); x[:, 104:192] = (x[:, 104:192] >= self.key_thr).float()
+        return x[:, self.dsel]
 
     # --- z helpers
     def project(self, z):
@@ -170,7 +181,7 @@ class Agent:
             on_o, on_z = obs[:n_online], z_roll[:n_online]
             j = torch.randint(0, eobs.shape[0], (n_online,), device=obs.device)
             eo, ezz = eobs[j], ez[j]
-            eo, on_o = eo[:, self.dsel], on_o[:, self.dsel]
+            eo, on_o = self.d_in(eo), self.d_in(on_o)
             el = self.D.compute_logits(eo, ezz); ul = self.D.compute_logits(on_o, on_z)
             dl = (-Fn.logsigmoid(el) + Fn.softplus(ul)).mean()
             al = torch.rand(n_online, 1, device=obs.device)
@@ -220,7 +231,7 @@ class Agent:
         # discriminator critic
         if a.reg > 0:
             with torch.no_grad():
-                s = torch.sigmoid(self.D.compute_logits(obs[:, self.dsel], z)).clamp(1e-7, 1 - 1e-7)
+                s = torch.sigmoid(self.D.compute_logits(self.d_in(obs), z)).clamp(1e-7, 1 - 1e-7)
                 r = s.log() - (1 - s).log()
                 nv = self.unc(self.Qt(nobs, z, na), a.pess_critic)
                 tq = r + disc * nv
