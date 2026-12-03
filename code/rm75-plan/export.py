@@ -53,6 +53,12 @@ def main():
     T = np.array(rows); on = np.array(keys_on); wt = np.array(keys_want)
     tp, fp, fn = int((on & wt).sum()), int((on & ~wt).sum()), int((~on & wt).sum())
     p, rc = tp / max(tp + fp, 1), tp / max(tp + fn, 1); f1 = 2 * p * rc / max(p + rc, 1e-9)
+    # a side the plan never moves (one-hand piece) is held at home: the residual's small motions there do nothing
+    # for the score but would move a real arm/hand for no reason
+    if g.plan is not None:
+        for sl in (np.r_[0:23], np.r_[23:46]):
+            if np.ptp(g.plan[:, sl], 0).max() < 1e-9:
+                T[:, sl] = T[0, sl]
     # SETTLE steps at home happen inside reset, before row 1: prepend them so the file starts at home and holds
     T = np.r_[np.repeat(T[:1], E.SETTLE, 0), T]
     names = [f"right_joint{i}" for i in range(1, 8)] + [f"right_l20_{i}" for i in range(20)] + \

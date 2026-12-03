@@ -11,9 +11,11 @@ import rm75_env as E
 CH = list(range(11)) + list(range(15, 20))
 
 ap = argparse.ArgumentParser(); ap.add_argument("--npz", required=True)
-ap.add_argument("--clips", required=True); ap.add_argument("--clip", type=int, required=True)
+ap.add_argument("--clips", required=True); ap.add_argument("--offset", default="", help="calibration-error test: right-arm joint offsets, e.g. 1:0.005,2:-0.005 (joint numbers 1-7, rad)"); ap.add_argument("--clip", type=int, required=True)
 a = ap.parse_args()
-z = np.load(a.npz); C = z["commands"]; sus = z["sustain"]
+z = np.load(a.npz); C = z["commands"].copy(); sus = z["sustain"]
+for kv in filter(None, a.offset.split(",")):
+    j, v = kv.split(":"); C[:, int(j) - 1] += float(v)
 c = json.load(open(a.clips))["clips"][a.clip]
 os.environ.pop("RM75_PLAN", None)
 g = E.make_seg_env([c], seed=7, sequential=True, fingering="ot", lead=0.5)
