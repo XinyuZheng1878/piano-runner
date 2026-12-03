@@ -23,7 +23,8 @@ REST = float(os.environ.get('PLAN_REST', 198))  # knuckle command of a resting f
 PRESS_LEAD = int(os.environ.get('PLAN_PRESS_LEAD', 1))  # steps before the onset the press starts
 CHORD_TOL = float(os.environ.get('PLAN_CHORD_TOL', 0.02))  # max misfit when one hand position covers a chord
 SEG_TOL = float(os.environ.get('PLAN_SEG_TOL', 0.008))  # anchors this close share one hand position
-HOVER = float(os.environ.get('PLAN_HOVER', 0.004))                          # fingertip height above the key top at rest
+HOVER = float(os.environ.get('PLAN_HOVER', 0.004))
+REP_GAP = int(os.environ.get('PLAN_REP_GAP', 1))                              # release steps before a repeat by the same finger                          # fingertip height above the key top at rest
 
 
 class Planner:
@@ -200,9 +201,13 @@ def build(pl, lead_steps=int(os.environ.get('PLAN_LEAD', 3)), smooth=0.5):
         info[side + "_segments"] = len(segs)
         tgt[:, ao:ao + 7] = arm
         # fingers: press from one step before the onset (finger travel) to one step before the end (release)
+        nxt_on = {}
+        for n in notes: nxt_on.setdefault(n["finger"], []).append(n["t0"])
         for n in notes:
             ch = ho + KNUCKLE[n["finger"]]
-            a, b = max(0, n["t0"] - PRESS_LEAD), max(n["t0"], n["t1"] - 1)
+            # the same finger playing again right after: lift earlier so the key comes back up
+            gap = REP_GAP if any(n["t1"] <= t0 <= n["t1"] + PRESS_LEAD for t0 in nxt_on[n["finger"]]) else 1
+            a, b = max(0, n["t0"] - PRESS_LEAD), max(n["t0"] + 1, n["t1"] - gap)
             tgt[a:b, ch] = PRESS
     return tgt, info
 
