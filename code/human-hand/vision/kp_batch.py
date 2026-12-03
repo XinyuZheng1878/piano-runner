@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshard", type=int, default=1)
     ap.add_argument("--device", default="cuda"); ap.add_argument("--mode", default="performance")
     ap.add_argument("--limit", type=int, default=0); ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--reverse", action="store_true", help="work from the end of the list (a second machine can start from the other end)")
     a = ap.parse_args()
     import onnxruntime as _ort       # cap CPU threads of every session (OMP_NUM_THREADS does not limit onnxruntime)
     _IS = _ort.InferenceSession
@@ -66,6 +67,8 @@ def main():
         print("providers", used, flush=True)
         assert used[0] in ("CUDAExecutionProvider", "unknown"), used
     todo = jobs(a.root)[a.shard::a.nshard]
+    if a.reverse:
+        todo = todo[::-1]
     if a.limit:
         todo = todo[:a.limit]
     print(f"shard {a.shard}/{a.nshard}: {len(todo)} videos", flush=True)
