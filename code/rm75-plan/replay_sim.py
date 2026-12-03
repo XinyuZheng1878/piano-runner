@@ -23,7 +23,7 @@ g.reset(seed=7); g.sampler._i = 0; g.reset(); task = g.task  # reset holds home 
 tp = fp = fn = 0
 for i in range(int(z["settle_rows"]), len(C)):
     r = C[i]
-    t47 = np.r_[r[0:7], r[7:27][CH], r[27:34], r[34:54][CH], sus[i - E.SETTLE]]
+    t47 = np.r_[r[0:7], r[7:27][CH], r[27:34], r[34:54][CH], sus[i]]
     want = task._goal_state[0][:-1] > 0.5
     ts = g._env.step(t47)
     on = np.asarray(task.piano.activation, bool)
