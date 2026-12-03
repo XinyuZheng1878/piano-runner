@@ -67,6 +67,7 @@ class Sim:
             self.key_j = [j for j in range(m.njnt) if nm(mujoco.mjtObj.mjOBJ_JOINT, j).startswith("piano/")][:88]
         self.key_q = np.array([m.jnt_qposadr[j] for j in self.key_j])
         self.key_g = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f"piano/{'black' if BLACK[k] else 'white'}_key_geom_{k}") for k in range(88)]
+        self.key_from_geom = {g: k for k, g in enumerate(self.key_g)}
         self.tips = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, f"{s}_human_hand/{s}_{f}_tip") for s in ("lh", "rh") for f in H.FINGER_ORDER]
         hand_joints = [j for j in range(m.njnt) if "_human_hand/" in nm(mujoco.mjtObj.mjOBJ_JOINT, j)]
         self.hand_q = np.array([m.jnt_qposadr[j] for j in hand_joints])
@@ -94,29 +95,32 @@ class Sim:
                     P[k] = True
         return P
 
-    def physical(self, Q, fps, render=None, camera="front", legacy=False, diagnostics=False):
+    def physical(self, Q, fps, render=None, camera="front", mode="actuator", diagnostics=False, gravity_comp=False):
         """Replay fitted poses against dynamic piano keys.
 
-        The default is a prescribed-trajectory (infinite-stiffness) servo: at
+        mode="actuator" (default): finite-force position actuators track the fitted pose (per-note F1 0.89 on the pilot).
+        mode="prescribed": the variant below, kept for comparison (per-note F1 0.52 on the pilot: keys chatter).
+        The prescribed variant is a prescribed-trajectory (infinite-stiffness) servo: at
         every 2 ms physics tick the articulated hand is put at the interpolated
         fitted pose and only the piano is integrated.  It is the physically
         appropriate limit of a well-tuned position servo for an *observed*
         motion, and prevents a light distal phalanx from storing collision
         energy and re-striking a key.  Keys, contacts, and their timing remain
-        fully dynamic.  ``legacy=True`` retains the former finite-force
-        position-actuator replay for comparisons.
+        fully dynamic.  
         """
         m, d = self.m, self.d
         mujoco.mj_resetData(m, d); d.qpos[self.hand_q] = Q[0][self.hand_q]; mujoco.mj_forward(m, d)
         n_sub = max(1, int(round(1.0 / fps / m.opt.timestep))); out = np.zeros((len(Q), 88), bool)
         rmax = np.array([KEY_MAX[bool(b)] for b in BLACK])
         frames = []; key_fraction = np.zeros((len(Q), 88)); actual_tips = []; reference_tips = []
+        contact_segments = [[set() for _ in range(88)] for _ in range(len(Q))] if diagnostics else None
+        frame_peak = np.zeros((len(Q), 88)) if diagnostics else None
         for t in range(len(Q)):
             q1 = Q[min(t + 1, len(Q) - 1)]
             for i in range(n_sub):
                 a = (i + 1) / n_sub
                 ref = (1 - a) * Q[t] + a * q1
-                if legacy:
+                if mode == "actuator":
                     d.ctrl[:] = ref[self.act_q]
                 else:
                     # Make the measured hand trajectory a position-controlled
@@ -126,7 +130,25 @@ class Sim:
                     d.qpos[self.hand_q] = ref[self.hand_q]
                     d.qvel[self.hand_d] = 0.0
                     mujoco.mj_forward(m, d)
+                if gravity_comp:
+                    # mj_rne with zero acceleration and velocity is the
+                    # generalized gravity load only; compensate hand DOFs,
+                    # not the piano, and do not inject velocity feed-forward.
+                    v = d.qvel.copy(); d.qvel[:] = 0
+                    g = np.zeros(m.nv); mujoco.mj_rne(m, d, 0, g)
+                    d.qvel[:] = v; d.qfrc_applied[:] = 0
+                    d.qfrc_applied[self.hand_d] = -g[self.hand_d]
                 mujoco.mj_step(m, d)
+                if diagnostics:
+                    kq_now = np.clip(d.qpos[self.key_q], 0, rmax) / rmax
+                    frame_peak[t] = np.maximum(frame_peak[t], kq_now)
+                    for c in d.contact[:d.ncon]:
+                        g1, g2 = c.geom1, c.geom2
+                        if g1 in self.key_from_geom or g2 in self.key_from_geom:
+                            kg, hg = (g1, g2) if g1 in self.key_from_geom else (g2, g1)
+                            body = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, m.geom_bodyid[hg]) or ""
+                            if "_human_hand/" in body:
+                                contact_segments[t][self.key_from_geom[kg]].add(body.rsplit("/", 1)[-1])
             kq = np.clip(d.qpos[self.key_q], 0, rmax)
             key_fraction[t] = kq / rmax
             out[t] = key_fraction[t] >= 0.8
@@ -142,6 +164,7 @@ class Sim:
                 render.update_scene(d, camera=camera); frames.append(render.render())
         diag = dict(key_depression=key_fraction)
         if diagnostics:
+            diag.update(key_peak_depression=frame_peak, contact_segments=contact_segments)
             err = np.linalg.norm(np.asarray(actual_tips) - np.asarray(reference_tips), axis=-1)
             diag.update(tip_error_median_mm=float(np.median(err) * 1000), tip_error_p95_mm=float(np.percentile(err, 95) * 1000))
         return (out, frames, diag) if diagnostics else (out, frames)
@@ -153,7 +176,7 @@ def main():
     ap.add_argument("--t0", type=float, default=0.0); ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--search", type=float, default=0.5, help="also search a global time offset of +-this (s)")
     ap.add_argument("--render"); ap.add_argument("--meta"); ap.add_argument("--cam", default="CAM_1")
-    ap.add_argument("--legacy-physical", action="store_true", help="use the old finite-force actuator replay")
+    ap.add_argument("--physical-mode", default="actuator", choices=["actuator", "prescribed"])
     a = ap.parse_args()
     F = np.load(a.fit); Q = F["qpos"]; n = len(Q)
     if a.meta:
@@ -170,7 +193,7 @@ def main():
     rend = None
     if a.render:
         rend = mujoco.Renderer(sim.m, 480, 640)
-    Pp, frames, physical_diag = sim.physical(Q, a.fps, rend, legacy=a.legacy_physical, diagnostics=True)
+    Pp, frames, physical_diag = sim.physical(Q, a.fps, rend, mode=a.physical_mode, diagnostics=True)
     res["physical"] = f1(Pp, R)
     # Use the same physical threshold definition for both paths.  Kinematic
     # press is boolean but still has meaningful rising crossings.
@@ -180,11 +203,8 @@ def main():
     res["midi_notes_frames"] = int(R.sum())
     json.dump(res, open(a.out, "w"), indent=1); print(json.dumps(res))
     if frames:
-        import cv2
-        vw = cv2.VideoWriter(a.render, cv2.VideoWriter_fourcc(*"mp4v"), a.fps, (640, 480))
-        for fr in frames:
-            vw.write(cv2.cvtColor(fr, cv2.COLOR_RGB2BGR))
-        vw.release()
+        import video_out
+        video_out.write_mp4(a.render, frames, a.fps)
 
 
 if __name__ == "__main__":

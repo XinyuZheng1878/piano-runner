@@ -24,8 +24,6 @@ class Colour:            # wraps the renderer: colour the pressed keys before ea
         return rend.render()
 
 
-_, frames = sim.physical(F["qpos"], a.fps, Colour(), camera="real")
-vw = cv2.VideoWriter(a.out, cv2.VideoWriter_fourcc(*"mp4v"), a.fps, (cal["width"], cal["height"]))
-for fr in frames:
-    vw.write(cv2.cvtColor(fr, cv2.COLOR_RGB2BGR))
-vw.release(); print(a.out, len(frames))
+_, frames, _ = sim.physical(F["qpos"], a.fps, Colour(), camera="real")
+import video_out
+video_out.write_mp4(a.out, frames, a.fps); print(a.out, len(frames))
