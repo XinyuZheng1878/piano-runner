@@ -8,7 +8,7 @@ sim_data.npz (frames at the camera rate, ~29.8 Hz, times on the MIDI clock):
   keys_midi (n, 88) bool keys sounding in the recording | keys_sim (n, 88) key depression in the physics replay (0..1)
   rest_lh, rest_rh (21, 3) the player's hand shape (bone lengths) used to build the hand model
 The Shadow-hand version of the same take (for the robot / FB) is shadow.npz in the same folder.
-Open it:  python recon/play.py <folder>   (interactive MuJoCo viewer; space = pause, arrows = step)
+scene.xml (+ its mesh files): the MuJoCo scene; play.py: opens it (only needs pip install mujoco numpy).
 """
 import glob, json, os, sys
 import numpy as np
@@ -40,6 +40,12 @@ def export(out_dir, take_dir, cam):
                keys_midi=R.midi_roll(midi, time), keys_sim=diag["key_depression"].astype(np.float32),
                rest_lh=F["rest_lh"], rest_rh=F["rest_rh"], fps=np.float32(fps))
     np.savez_compressed(os.path.join(out_dir, "sim_data.npz"), **out)
+    # the scene itself (piano + this player's hands) as plain MuJoCo XML, so the take opens without this code base
+    import shutil, scene
+    from dm_control import mjcf
+    root, _ = scene.build(rest_rh=F["rest_rh"], rest_lh=F["rest_lh"])
+    mjcf.export_with_assets(root, out_dir, "scene.xml")
+    shutil.copy(os.path.join(os.path.dirname(__file__), "play.py"), out_dir)
     return out
 
 

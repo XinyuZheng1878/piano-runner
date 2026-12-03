@@ -2,6 +2,7 @@
 
 | 文件 | 内容 |
 |---|---|
+| `scene.xml`, `play.py` | 仿真场景和播放脚本（见下） |
 | `sim_data.npz` | **人手仿真数据**（主文件）。每帧约 1/30 秒，时间和 MIDI 对齐 |
 | `shadow.npz` | 同一段演奏换成 Shadow 机器手的关节角（给机器人/FB 训练用，20 帧/秒） |
 | `tri.npz` | 多机位算出的 3D 手部关键点（原始 + 校正后） |
@@ -21,7 +22,10 @@
 ```python
 import numpy as np; d = np.load("sim_data.npz"); d["hand_qpos"].shape
 ```
-在仿真里打开播放（需要有屏幕的电脑，代码在 piano-runner/code/human-hand）：
+在仿真里打开播放：把整个文件夹下载到有屏幕的电脑上（服务器没有屏幕），然后在这个文件夹里运行
 ```
-mjpython human-hand/recon/play.py <这个文件夹>      # Mac 用 mjpython，Linux 用 python
+pip install mujoco numpy
+mjpython play.py          # Mac；Windows/Linux 用 python play.py
+python play.py --kinematic   # 不算物理，手直接摆到每帧记录的姿势
 ```
+`scene.xml` 是这段用的仿真场景（钢琴 + 按这位演奏者手型搭的双手），也可以拖进 MuJoCo 自带的 simulate 程序单独查看。
