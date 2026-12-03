@@ -12,6 +12,7 @@ Differences from the Shadow-hand env (seg_env.py):
   * no forearm slide, so hands are not placed above the first note: the arms must move there;
   * arm and finger targets move at most ARM_STEP / HAND_STEP per step (real RM75 / L20 speeds); a simulator blow-up ends the episode;
   * home is static5 with both arms lowered by HOME_DROP and is reached during reset, before the score starts;
+  * with RM75_PLAN set, the policy output is a residual added to a planned action sequence (rm75-plan/plan.py);
   * official RoboPianist reward terms of the task (plus the v3 frame term when weights['frame'] > 0) (key press, PIG fingering, energy, 0.5 for no collision /
     joint limit violation).
 """
@@ -27,6 +28,8 @@ from robopianist.music import midi_file
 from robopianist.suite.tasks.piano_with_rm75_l20 import PianoWithRM75L20, RM75MidiFile
 
 LEAD = 0.5
+RES_ARM = float(os.environ.get("RM75_RES_ARM", "0.05"))   # residual range, in normalised action units
+RES_HAND = float(os.environ.get("RM75_RES_HAND", "0.5"))
 SETTLE = int(os.environ.get("RM75_SETTLE", "10"))  # control steps spent moving to home at reset (added to the lead)
 HOME_DROP = float(os.environ.get("RM75_HOME_DROP", "0.08"))  # rad off arm joint 2 at home: static5 leaves fingertips
 # ~4.5 cm above the keys and a finger alone can reach down only ~2.6 cm; 0.08 puts them ~0.5 cm above the key tops
@@ -139,7 +142,12 @@ class GymEnv(gym.Env):
         self._obs = ts.observation.astype(np.float32)
         return self._obs, {}
 
+    plan = None  # residual mode: (T, 47) planned actions indexed like task._notes; the policy adds a small correction
+
     def step(self, a):
+        if self.plan is not None:
+            base = self.plan[min(self.task._t_idx, len(self.plan) - 1)]
+            a = np.clip(base + self.res_scale * np.clip(a, -1, 1), -1, 1)
         t = self.to_targets(a)
         t[self.ARM] = self.prev[self.ARM] + np.clip(t[self.ARM] - self.prev[self.ARM], -self.ARM_STEP, self.ARM_STEP)
         t[self.HAND] = self.prev[self.HAND] + np.clip(t[self.HAND] - self.prev[self.HAND], -self.HAND_STEP, self.HAND_STEP)
@@ -172,6 +180,9 @@ def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=
     env = ConcatObservationWrapper(env)  # float32 cast in GymEnv (SinglePrecisionWrapper breaks on numpy 2)
     g = GymEnv(env, task)
     g.frame_w = float((weights or {}).get("frame", 0.0))
+    if os.environ.get("RM75_PLAN"):  # residual RL on top of a score-driven plan (rm75-plan/plan.py --out)
+        g.plan = np.load(os.environ["RM75_PLAN"])["actions"]
+        g.res_scale = np.r_[np.full(7, RES_ARM), np.full(16, RES_HAND), np.full(7, RES_ARM), np.full(16, RES_HAND), 0.0]
     g.sampler = sampler; g.set_category_weights = sampler.set_weights
     return g
 
