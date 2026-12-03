@@ -36,7 +36,9 @@ def cfg_ns(**kw):
 def build_args(argv=None):
     ap = argparse.ArgumentParser()
     A = ap.add_argument
-    A("--clips", required=True); A("--experts", required=True); A("--out", required=True)
+    A("--clips", required=True); A("--out", required=True)
+    A("--experts", required=True, help="comma-separated dirs of expert .npz (SAC recordings and/or kinematic human data)")
+    A("--disc-kin", action="store_true", help="discriminator sees only what kinematic (human) data has: no previous action")
     A("--envs", type=int, default=64); A("--steps", type=int, default=30_000_000)
     A("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     A("--buffer", type=int, default=2_000_000); A("--buffer-device", default="cpu")
@@ -77,7 +79,13 @@ class Agent:
         self.F = nets.build_forward(IN, d, ACT_DIM, fcfg).to(dev)
         self.pi = nets.build_actor(IN, d, ACT_DIM, acfg).to(dev)
         self.Q = nets.build_forward(IN, d, ACT_DIM, fcfg, output_dim=1).to(dev)
-        self.D = nets.build_discriminator(IN, d, cfg_ns(hidden_dim=1024, hidden_layers=3)).to(dev)
+        # D sees the full input, or (--disc-kin) everything but the previous action (cols 223..267), which
+        # kinematic recordings do not have; joint deltas are recomputed from consecutive frames there.
+        dsel = torch.ones(IN, dtype=torch.bool)
+        if a.disc_kin:
+            dsel[OBS_DIM - ACT_DIM:OBS_DIM] = False
+        self.dsel = dsel.to(dev)
+        self.D = nets.build_discriminator(int(dsel.sum()), d, cfg_ns(hidden_dim=1024, hidden_layers=3)).to(dev)
         self.QA = nets.build_forward(IN, d, ACT_DIM, fcfg, output_dim=1).to(dev)
         for m in (self.B, self.F, self.pi, self.Q, self.D, self.QA):
             m.apply(nets.weight_init)
@@ -162,6 +170,7 @@ class Agent:
             on_o, on_z = obs[:n_online], z_roll[:n_online]
             j = torch.randint(0, eobs.shape[0], (n_online,), device=obs.device)
             eo, ezz = eobs[j], ez[j]
+            eo, on_o = eo[:, self.dsel], on_o[:, self.dsel]
             el = self.D.compute_logits(eo, ezz); ul = self.D.compute_logits(on_o, on_z)
             dl = (-Fn.logsigmoid(el) + Fn.softplus(ul)).mean()
             al = torch.rand(n_online, 1, device=obs.device)
@@ -211,7 +220,7 @@ class Agent:
         # discriminator critic
         if a.reg > 0:
             with torch.no_grad():
-                s = torch.sigmoid(self.D.compute_logits(obs, z)).clamp(1e-7, 1 - 1e-7)
+                s = torch.sigmoid(self.D.compute_logits(obs[:, self.dsel], z)).clamp(1e-7, 1 - 1e-7)
                 r = s.log() - (1 - s).log()
                 nv = self.unc(self.Qt(nobs, z, na), a.pess_critic)
                 tq = r + disc * nv
@@ -285,40 +294,65 @@ class Replay:
 
 
 class Experts:
-    """Specialist recordings (fb/record_expert.py). Per step: obs, score (before the step), next_obs, next_score,
-    act, ach (keys sounding after the step)."""
-    KEYS = ("obs", "ach", "score", "next_obs", "next_score", "act")
+    """Expert data for CPR (and, when it has actions, for mixing into FB batches).
+
+    Two file kinds, both .npz with per-step rows and an episode id `ep` (steps at 20 Hz, consecutive within an episode):
+      * SAC recordings (fb/record_expert.py): obs, act, score, next_obs, [next_score], ach, clip.
+      * kinematic recordings (e.g. human playing retargeted to the robot): no actions. Required:
+          obs  (N, 223 or 268): [joint pos 52 | (joint pos - previous frame's) * 10, 52 (0 on an episode's first
+                frame) | key state 0..1, 88 | sustain 1 | fingertip xyz 30, sim world frame, rh th..lf then lh] -
+                the first 223 columns of the robot obs; prev-action columns, if present, are ignored with --disc-kin
+          ach  (N, 88): keys sounding at the end of that step (0/1)
+        optional: score (N, 11, 88) targets from the score/MIDI; if absent it is taken from what was played:
+                  score[t, k] = ach[t + k] (zero past the episode end).
+      Kinematic data needs --disc-kin (D must not look at actions they do not have).
+    """
 
     def __init__(self, files, L, device):
-        D = {k: [] for k in self.KEYS}; starts = []; off = 0
+        O, A, S, starts = [], [], [], []; off = 0
+        T = {k: [] for k in ("idx", "next_obs", "next_score", "act")}
         for f in files:
-            d = np.load(f); ep = d["ep"]
-            missing = [k for k in self.KEYS if k not in d.files and k != "next_score"]
-            assert not missing, f"{f}: recorded with an old record_expert.py, missing {missing}"
-            for k in self.KEYS:
-                if k == "next_score" and k not in d.files:  # older recordings: next step's score, same episode
-                    sc = d["score"].reshape(len(ep), LOOK, N_KEYS); ns = np.zeros_like(sc)
-                    ns[:-1] = sc[1:]; last = np.r_[ep[1:] != ep[:-1], True]
+            d = np.load(f); ep = d["ep"]; n = len(ep)
+            obs = d["obs"].astype(np.float32)
+            if obs.shape[1] == OBS_DIM - ACT_DIM:
+                obs = np.concatenate([obs, np.zeros((n, ACT_DIM), np.float32)], 1)
+            assert obs.shape[1] == OBS_DIM, f"{f}: obs has {obs.shape[1]} columns"
+            ach = d["ach"].astype(np.float32)
+            last = np.r_[ep[1:] != ep[:-1], True]  # last step of each episode
+            if "score" in d.files:
+                sc = d["score"].reshape(n, LOOK, N_KEYS).astype(np.uint8)
+            else:
+                sc = np.zeros((n, LOOK, N_KEYS), np.uint8)
+                for e in np.unique(ep):
+                    ix = np.where(ep == e)[0]; m = len(ix)
+                    for k in range(min(LOOK, m)):  # frame k at step t = keys sounding after step t + k
+                        sc[ix[: m - k], k] = ach[ix[k:]] > 0.5
+            O.append(obs); A.append(ach); S.append(sc)
+            if "act" in d.files:  # transitions usable inside FB batches
+                ns = d["next_score"].reshape(n, LOOK, N_KEYS) if "next_score" in d.files else None
+                if ns is None:
+                    ns = np.zeros_like(sc); ns[:-1] = sc[1:]
                     ns[last, :-1] = sc[last, 1:]; ns[last, -1] = 0  # episode end: the window just moves on
-                    D[k].append(ns.reshape(d["score"].shape))
-                else:
-                    D[k].append(d[k])
+                T["idx"].append(off + np.arange(n)); T["next_obs"].append(d["next_obs"].astype(np.float32))
+                T["next_score"].append(ns.astype(np.uint8)); T["act"].append(d["act"].astype(np.float32))
             for e in np.unique(ep):
                 ix = np.where(ep == e)[0]
                 starts += list(off + ix[: max(0, len(ix) - L + 1)])  # windows that stay inside the episode
-            off += len(ep)
-        cat = lambda k, t: torch.as_tensor(np.concatenate(D[k])).to(t).to(device)
-        self.obs, self.next_obs, self.act = cat("obs", torch.float32), cat("next_obs", torch.float32), cat("act", torch.float32)
-        self.ach = cat("ach", torch.float32)
-        self.score = cat("score", torch.uint8).reshape(-1, LOOK, N_KEYS); self.next_score = cat("next_score", torch.uint8).reshape(-1, LOOK, N_KEYS)
+            off += n
+        t = lambda x, dt: torch.as_tensor(np.concatenate(x)).to(dt).to(device)
+        self.obs, self.ach, self.score = t(O, torch.float32), t(A, torch.float32), t(S, torch.uint8)
         self.starts = torch.as_tensor(np.array(starts)).to(device); self.L = L
+        self.has_tr = len(T["idx"]) > 0
+        if self.has_tr:
+            self.tr_idx = t(T["idx"], torch.long); self.next_obs = t(T["next_obs"], torch.float32)
+            self.next_score = t(T["next_score"], torch.uint8); self.act = t(T["act"], torch.float32)
 
     def transitions(self, b, dev, agent):
-        """Expert transitions in the replay format; z = the score's tracking intent (they were playing the score)."""
-        i = torch.randint(0, len(self.obs), (b,), device=self.obs.device)
+        """Expert transitions (action-labelled files only) in the replay format; z = the score's tracking intent."""
+        j = torch.randint(0, len(self.tr_idx), (b,), device=self.tr_idx.device); i = self.tr_idx[j]
         sc = self.score[i].to(dev).float()
-        return dict(obs=self.obs[i].to(dev), next_obs=self.next_obs[i].to(dev), action=self.act[i].to(dev),
-                    ach=self.ach[i].to(dev), score=sc, next_score=self.next_score[i].to(dev).float(), z=agent.track_z(sc),
+        return dict(obs=self.obs[i].to(dev), next_obs=self.next_obs[j].to(dev), action=self.act[j].to(dev),
+                    ach=self.ach[i].to(dev), score=sc, next_score=self.next_score[j].to(dev).float(), z=agent.track_z(sc),
                     term=torch.zeros(b, 1, device=dev), trk=torch.ones(b, 1, device=dev))
 
     def sample(self, b, dev):
@@ -357,8 +391,10 @@ def main(argv=None):
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     json.dump(vars(a), open(out / "config.json", "w"), indent=1)
     clips = json.load(open(a.clips))["clips"]
-    efiles = sorted(Path(a.experts).glob("*.npz"))
-    eclips = [int(np.load(f)["clip"]) for f in efiles]
+    efiles = sorted(f for dd in a.experts.split(",") for f in Path(dd).glob("*.npz"))
+    eclips = [int(np.load(f)["clip"]) for f in efiles if "clip" in np.load(f).files]  # PIG clips the experts played
+    if any("act" not in np.load(f).files for f in efiles):
+        assert a.disc_kin, "kinematic expert files (no actions) need --disc-kin"
     # unseen eval = same rule as train_bc.py: pieces no specialist used, rng(0)
     used = {clips[i]["file"] for i in eclips}
     cand = [c for c in clips if c["file"] not in used]
@@ -422,7 +458,7 @@ def main(argv=None):
         t += n
         if t - t0 >= a.seed_steps and (t // n) % a.update_every == 0:
             for _ in range(n_upd):
-                k = int(a.batch * a.mix_expert)
+                k = int(a.batch * a.mix_expert) if experts.has_tr else 0
                 tb = rb.sample(a.batch - k, a.device)
                 if k:
                     ex = experts.transitions(k, a.device, agent)
