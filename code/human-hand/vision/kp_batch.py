@@ -38,6 +38,23 @@ def run_video(model, path, out):
     return i, float(S[:i, 91:].mean()) if i else 0.0
 
 
+def load_model(mode, device):
+    """rtmlib downloads its model files on first use; several processes starting together on one machine corrupt
+    them.  One process at a time per machine (file lock); a corrupt download is deleted and fetched again."""
+    import fcntl
+    from rtmlib import Wholebody
+    with open("/tmp/rtmlib_model.lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        for attempt in range(3):
+            try:
+                return Wholebody(mode=mode, backend="onnxruntime", device=device, to_openpose=False)
+            except Exception as e:
+                print("model load failed, re-downloading:", type(e).__name__, e, flush=True)
+                for f in glob.glob(os.path.expanduser("~/.cache/rtmlib/hub/checkpoints/*")):
+                    os.remove(f)
+        raise RuntimeError("model could not be loaded")
+
+
 def claim(out, stale_h=3.0):
     """Several processes / machines share one video list: a video is taken by creating <out>.lock first.
     A lock older than stale_h hours (crashed run) can be taken again."""
@@ -76,8 +93,7 @@ def main():
         if hasattr(ort, "preload_dlls"):
             ort.preload_dlls()          # CUDA / cuDNN from the nvidia-* wheels
         assert "CUDAExecutionProvider" in ort.get_available_providers(), ort.get_available_providers()
-    from rtmlib import Wholebody
-    model = Wholebody(mode=a.mode, backend="onnxruntime", device=a.device, to_openpose=False)
+    model = load_model(a.mode, a.device)
     if a.device == "cuda":     # onnxruntime silently falls back to CPU when CUDA libraries are missing
         sess = getattr(model.pose_model, "session", None)
         used = sess.get_providers() if sess is not None else ["unknown"]
