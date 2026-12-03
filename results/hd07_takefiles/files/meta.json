@@ -1,0 +1,230 @@
+{
+  "schema_version": "2.1",
+  "take_id": "202612020135",
+  "date": "2026-12-02",
+  "take_index": 1,
+  "intended_posture": {
+    "index": 1,
+    "name": "正确"
+  },
+  "task": {
+    "piece": "哈农_No.1",
+    "bpm": 100,
+    "target_takes": 8,
+    "player": "",
+    "use_take_suffix": true
+  },
+  "timing": {
+    "wall_start_ms": 1796196369143,
+    "wall_stop_ms": 1796196410138,
+    "record_start_perf_ns": 59005827917600,
+    "first_note_perf_ns": 59006827917600,
+    "last_activity_perf_ns": 59042433469800,
+    "stop_perf_ns": 59044503448200,
+    "pre_roll_sec": 1.0,
+    "effective_duration_sec": 35.606,
+    "valid_note_count": 467
+  },
+  "modalities": {
+    "cameras": {
+      "CAM_1": {
+        "cam_id": "CAM_1",
+        "serial": "327322062755",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_1.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1119,
+        "preroll_frames": 36,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005859745600,
+        "last_perf_ns": 59043421305100,
+        "returncode": 0,
+        "error": ""
+      },
+      "CAM_2": {
+        "cam_id": "CAM_2",
+        "serial": "319522061576",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_2.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1119,
+        "preroll_frames": 36,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005855370300,
+        "last_perf_ns": 59043416877700,
+        "returncode": 0,
+        "error": ""
+      },
+      "CAM_3": {
+        "cam_id": "CAM_3",
+        "serial": "319522062635",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_3.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1120,
+        "preroll_frames": 37,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005830108600,
+        "last_perf_ns": 59043425634800,
+        "returncode": 0,
+        "error": ""
+      },
+      "CAM_5": {
+        "cam_id": "CAM_5",
+        "serial": "348322061909",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_5.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1119,
+        "preroll_frames": 36,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005859013200,
+        "last_perf_ns": 59043420676100,
+        "returncode": 0,
+        "error": ""
+      },
+      "CAM_4": {
+        "cam_id": "CAM_4",
+        "serial": "348322060291",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_4.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1119,
+        "preroll_frames": 37,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005844317700,
+        "last_perf_ns": 59043406062300,
+        "returncode": 0,
+        "error": ""
+      }
+    },
+    "audio": {
+      "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\mic_麦克风_(PLATANE_UP2_SE).wav",
+      "device_name": "麦克风 (PLATANE UP2 SE)",
+      "samplerate": 44100,
+      "channels": 2,
+      "frames_written": 1658052,
+      "duration_sec": 37.59755102040816,
+      "preroll_chunks": 54,
+      "dropped_chunks": 0,
+      "peak_dbfs": -25.141042617284185,
+      "rms_dbfs": -39.86166275898556,
+      "first_perf_ns": 59005835928300,
+      "last_perf_ns": 59043433469800,
+      "error": ""
+    },
+    "midi": {
+      "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\midi_C2MIDI_Pro.mid",
+      "input_port": "C2MIDI Pro",
+      "total_events": 934,
+      "note_on_count": 467,
+      "preroll_events": 6,
+      "duration_sec": 37.6055522,
+      "first_perf_ns": 59006827917600,
+      "last_perf_ns": 59042433469800,
+      "error": ""
+    },
+    "mocap": {
+      "output_csv": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\202612020135.csv",
+      "take_id": "202612020135",
+      "frames_written": 3756,
+      "preroll_frames": 123,
+      "frame_gaps": 0,
+      "dropped_point_ratio": 0.0,
+      "max_dropped_in_frame": 0,
+      "max_other_markers": 0,
+      "scatter_frames": 0,
+      "max_scatter_sustain_sec": 0.0,
+      "first_perf_ns": 59005835415000,
+      "last_perf_ns": 59043432735200,
+      "first_i_frame": 384915,
+      "last_i_frame": 388670,
+      "cap_backup_started": true,
+      "cap_backup_stopped": true,
+      "cap_backup_copied_dir": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\cap_backup",
+      "cap_backup_info": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>\n<CaptureStart RESULT=\"0\" Reason=\"SUCESS\">\n    <PacketID VALUE=\"3047\" />\n</CaptureStart>",
+      "error": ""
+    }
+  },
+  "qc": {
+    "status": "PASS",
+    "issues": [],
+    "warnings": [],
+    "metrics": {
+      "cameras": {
+        "CAM_1": {
+          "ok": true,
+          "frames": 1119,
+          "fps": 30.0,
+          "width": 640,
+          "height": 480,
+          "duration_sec": 37.3,
+          "size_bytes": 9231291
+        },
+        "CAM_2": {
+          "ok": true,
+          "frames": 1119,
+          "fps": 30.0,
+          "width": 640,
+          "height": 480,
+          "duration_sec": 37.3,
+          "size_bytes": 9088995
+        },
+        "CAM_3": {
+          "ok": true,
+          "frames": 1120,
+          "fps": 30.0,
+          "width": 640,
+          "height": 480,
+          "duration_sec": 37.333,
+          "size_bytes": 8852477
+        },
+        "CAM_4": {
+          "ok": true,
+          "frames": 1119,
+          "fps": 30.0,
+          "width": 640,
+          "height": 480,
+          "duration_sec": 37.3,
+          "size_bytes": 9093828
+        },
+        "CAM_5": {
+          "ok": true,
+          "frames": 1119,
+          "fps": 30.0,
+          "width": 640,
+          "height": 480,
+          "duration_sec": 37.3,
+          "size_bytes": 7948732
+        }
+      },
+      "audio": {
+        "ok": true,
+        "samplerate": 44100,
+        "channels": 2,
+        "duration_sec": 37.598,
+        "rms_dbfs": -39.74,
+        "size_bytes": 6632252
+      },
+      "midi": {
+        "ok": true,
+        "note_on_count": 467,
+        "length_sec": 37.605,
+        "ticks_per_beat": 480,
+        "size_bytes": 3458
+      },
+      "mocap": {
+        "ok": true,
+        "filename": "202612020135.csv",
+        "columns": 972,
+        "frames": 3756,
+        "drop_ratio": 0.0,
+        "size_bytes": 37856340
+      },
+      "camera_frame_spread": 1
+    },
+    "performance_check": {
+      "ok": true,
+      "has_pause_error": false,
+      "threshold_sec": 1.0,
+      "max_pause_sec": 0.17,
+      "pause_count": 0,
+      "pauses": []
+    }
+  }
+}

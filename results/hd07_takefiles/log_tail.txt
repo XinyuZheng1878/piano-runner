@@ -1,0 +1,100 @@
+total 87178
+drwxr-xr-x   3 root root     4096 Dec  2 10:40 .
+drwxr-xr-x 111 root root     8192 Dec  2 10:46 ..
+-rw-r--r--   1 root root 37856340 Dec  2 10:40 202612020135.csv
+-rw-r--r--   1 root root  9231291 Dec  2 10:40 CAM_1.mp4
+-rw-r--r--   1 root root  9088995 Dec  2 10:40 CAM_2.mp4
+-rw-r--r--   1 root root  8852477 Dec  2 10:40 CAM_3.mp4
+-rw-r--r--   1 root root  9093828 Dec  2 10:40 CAM_4.mp4
+-rw-r--r--   1 root root  7948732 Dec  2 10:40 CAM_5.mp4
+drwxr-xr-x   3 root root     4096 Dec  2 10:40 cap_backup
+-rw-r--r--   1 root root     7213 Dec  2 10:40 meta.json
+-rw-r--r--   1 root root  6632252 Dec  2 10:40 mic_麦克风_(PLATANE_UP2_SE).wav
+-rw-r--r--   1 root root     3458 Dec  2 10:40 midi_C2MIDI_Pro.mid
+cp: -r not specified; omitting directory 'cap_backup'
+{
+  "schema_version": "2.1",
+  "take_id": "202612020135",
+  "date": "2026-12-02",
+  "take_index": 1,
+  "intended_posture": {
+    "index": 1,
+    "name": "正确"
+  },
+  "task": {
+    "piece": "哈农_No.1",
+    "bpm": 100,
+    "target_takes": 8,
+    "player": "",
+    "use_take_suffix": true
+  },
+  "timing": {
+    "wall_start_ms": 1796196369143,
+    "wall_stop_ms": 1796196410138,
+    "record_start_perf_ns": 59005827917600,
+    "first_note_perf_ns": 59006827917600,
+    "last_activity_perf_ns": 59042433469800,
+    "stop_perf_ns": 59044503448200,
+    "pre_roll_sec": 1.0,
+    "effective_duration_sec": 35.606,
+    "valid_note_count": 467
+  },
+  "modalities": {
+    "cameras": {
+      "CAM_1": {
+        "cam_id": "CAM_1",
+        "serial": "327322062755",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_1.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1119,
+        "preroll_frames": 36,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005859745600,
+        "last_perf_ns": 59043421305100,
+        "returncode": 0,
+        "error": ""
+      },
+      "CAM_2": {
+        "cam_id": "CAM_2",
+        "serial": "319522061576",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_2.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1119,
+        "preroll_frames": 36,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005855370300,
+        "last_perf_ns": 59043416877700,
+        "returncode": 0,
+        "error": ""
+      },
+      "CAM_3": {
+        "cam_id": "CAM_3",
+        "serial": "319522062635",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_3.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1120,
+        "preroll_frames": 37,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005830108600,
+        "last_perf_ns": 59043425634800,
+        "returncode": 0,
+        "error": ""
+      },
+      "CAM_5": {
+        "cam_id": "CAM_5",
+        "serial": "348322061909",
+        "output_path": "C:\\Users\\xgj21\\Desktop\\叶鑫数据采集\\_recording\\REC_20261202_15-26-09_202612020135\\CAM_5.mp4",
+        "encoder": "h264_nvenc",
+        "frames_written": 1119,
+        "preroll_frames": 36,
+        "dropped_queue_frames": 0,
+        "first_perf_ns": 59005859013200,
+        "last_perf_ns": 59043420676100,
+        "returncode": 0,
+        "error": ""
+total 16386
+drwxr-xr-x 2 root root     4096 Dec  3 04:00 .
+drwxr-xr-x 3 root root     4096 Dec  3 03:59 ..
+-rw-r--r-- 1 root root 37856340 Dec  3 04:00 202612020135.csv
+-rw-r--r-- 1 root root     7213 Dec  3 04:00 meta.json
+-rw-r--r-- 1 root root     3458 Dec  3 04:00 midi_C2MIDI_Pro.mid
