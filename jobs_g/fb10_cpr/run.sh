@@ -7,5 +7,5 @@ until [ -f $W/envgpu/OK ]; do echo "waiting for envgpu"; sleep 60; done
 until $PY -c "import numpy as np,glob,sys; f=glob.glob('$E/*.npz'); sys.exit(0 if len(f)>=12 and all('act' in np.load(x).files for x in f) else 1)" 2>/dev/null; do echo "waiting for experts"; sleep 60; done
 ( while true; do cp -f $RUN/progress.csv $RUN/config.json $OUT/ 2>/dev/null; sleep 60; done ) & COPIER=$!
 $PY -W ignore controller-baseline/fb/train_fb.py --clips controller-baseline/out/clips.json --experts $E --out $RUN \
-  --envs 40 --steps 30000000 --device cuda --torch-threads 4 --reg 0.01 --aux 0 2>&1 | grep --line-buffered -v 'fingering reward'
+  --envs 8 --steps 30000000 --device cuda --torch-threads 4 --reg 0.01 --aux 0 2>&1 | grep --line-buffered -v 'fingering reward'
 rc=${PIPESTATUS[0]}; cp -f $RUN/progress.csv $RUN/config.json $OUT/ 2>/dev/null; kill $COPIER; exit $rc
