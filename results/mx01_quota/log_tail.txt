@@ -1,0 +1,47 @@
+cpu.max: 5500000 100000 | cfs: / | nproc 64
+sched_getaffinity 64
+no GPU
+ 10:43:22 up 37 days, 20 min,  0 user,  load average: 79.24, 75.63, 74.15
+%Cpu(s): 86.2 us,  1.2 sy,  0.0 ni, 12.6 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 515382.0 total,  63724.2 free, 165942.8 used, 289071.4 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used. 349439.3 avail Mem 
+%CPU COMMAND
+1241 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python 
+1240 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python 
+1207 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python 
+1207 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python 
+ 294 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -W
+ 146 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 141 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 117 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 115 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 7.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -W
+ 7.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -W
+ 7.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -W
+ 7.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -W
+ 7.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -W
+ 7.6 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env/bin/python -W
+ 4.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.5 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 4.4 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 1.9 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && J
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
+ 0.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -
