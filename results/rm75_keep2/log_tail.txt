@@ -7,3 +7,6 @@
 {"clip": 0, "name": "ode_to_joy_500ms.proto", "steps": 181, "seconds": 9.05, "f1": 0.7541, "tp": 115, "fp": 45, "fn": 30, "max_arm_step_rad": 0.1409, "max_hand_step": 30.0}
 {"replay_f1": 0.7089, "export_f1": 0.7541, "tp": 112, "fp": 59, "fn": 33}
 12:25:49 rm75s_ode_b eval 0.804 saved
+{"clip": 1, "name": "ode_to_joy_300ms.proto", "steps": 117, "seconds": 5.85, "f1": 0.8914, "tp": 78, "fp": 12, "fn": 7, "max_arm_step_rad": 0.136, "max_hand_step": 30.0}
+{"replay_f1": 0.8523, "export_f1": 0.8914, "tp": 75, "fp": 16, "fn": 10}
+12:26:50 rm75s_ode300 eval 0.8914 saved
