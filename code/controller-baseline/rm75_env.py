@@ -50,7 +50,10 @@ _PIECES = {}
 
 def _piece(fname):
     if fname not in _PIECES:
-        _PIECES[fname] = midi_file.MidiFile.from_file(str(_pig_dir() / fname))  # PIG: finger in note.part
+        f = _pig_dir() / fname
+        if not f.exists() and os.environ.get("RM75_SONGS"):  # extra pieces (rm75-plan/songs) in the same format
+            f = Path(os.environ["RM75_SONGS"]) / fname
+        _PIECES[fname] = midi_file.MidiFile.from_file(str(f))  # PIG: finger in note.part
     return _PIECES[fname]
 
 

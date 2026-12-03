@@ -17,10 +17,11 @@ PLAY = [1, 2, 3, 4]                     # fingers used (thumb tip sits 3.5 cm hi
 KNUCKLE = {1: 1, 2: 2, 3: 3, 4: 4}      # finger -> position of its l20 knuckle channel in the 16 hand channels
 SIDE = {"right": (0, 7), "left": (23, 30)}  # arm / hand offsets in the 47-vector
 PRESS = float(os.environ.get('PLAN_PRESS', 100))  # knuckle command while pressing (home ~198 = up; 70 curls under and lets go)
-WHITE_X, BLACK_X = 0.035, float(os.environ.get('PLAN_BLACK_X', -0.06))        # press point along the key (front of white keys / middle of black keys)
+WHITE_X, BLACK_X = float(os.environ.get('PLAN_WHITE_X', 0.035)), float(os.environ.get('PLAN_BLACK_X', -0.06))        # press point along the key (front of white keys / middle of black keys)
 IDLE_UP = float(os.environ.get('PLAN_IDLE_UP', 0.008))  # idle fingers this much higher than the playing one
 REST = float(os.environ.get('PLAN_REST', 198))  # knuckle command of a resting finger (home 198 = straight)
 PRESS_LEAD = int(os.environ.get('PLAN_PRESS_LEAD', 1))  # steps before the onset the press starts
+CHORD_TOL = float(os.environ.get('PLAN_CHORD_TOL', 0.02))  # max misfit when one hand position covers a chord
 SEG_TOL = float(os.environ.get('PLAN_SEG_TOL', 0.008))  # anchors this close share one hand position
 HOVER = float(os.environ.get('PLAN_HOVER', 0.004))                          # fingertip height above the key top at rest
 
@@ -111,6 +112,8 @@ def hand_notes(task, side):
 
 def assign(pl, side, notes):
     """DP over hand anchor (y of the index tip): every note gets a finger; cost = hand travel + stretch."""
+    if not notes:
+        return []
     off = pl.finger_offsets(side)
     onsets = sorted({n[0] for n in notes})
     groups = [[n for n in notes if n[0] == t] for t in onsets]
@@ -121,13 +124,12 @@ def assign(pl, side, notes):
         keys = sorted(n[2] for n in grp)
         import itertools
         for fs in itertools.permutations(PLAY, len(keys)) if len(keys) <= 4 else []:
-            if list(fs) != sorted(fs) and side == "right":
-                continue  # right hand: higher key -> higher finger
-            if side == "left" and list(fs) != sorted(fs, reverse=True):
+            # fingers must lie across the keys in the same order as the keys (by y), whichever hand
+            if len(keys) > 1 and list(np.argsort([off[f] for f in fs])) != list(np.argsort([pl.key_y[k] for k in keys])):
                 continue
             anchors = [pl.key_y[k] - off[f] for k, f in zip(keys, fs)]
             spread = max(anchors) - min(anchors)
-            if spread > 0.012:
+            if spread > CHORD_TOL:
                 continue
             cands[fs] = (float(np.mean(anchors)), spread)
         if not cands:  # too wide for one hand: give up on the extra notes (keep lowest/highest by finger order)
@@ -162,7 +164,7 @@ def assign(pl, side, notes):
     return plan
 
 
-def build(pl, lead_steps=3, smooth=0.5):
+def build(pl, lead_steps=int(os.environ.get('PLAN_LEAD', 3)), smooth=0.5):
     T = len(pl.task._notes)
     tgt = np.tile(pl.home, (T, 1))  # absolute targets (joint angles / channel commands)
     info = {}
@@ -189,7 +191,8 @@ def build(pl, lead_steps=3, smooth=0.5):
         for i in range(1, len(segs)):
             prev, nxt = segs[i - 1], segs[i]
             end = max(nxt["t0"] - 1, prev["last_on"] + 1)        # arrive one step before the first press
-            start = min(max(prev["last_on"] + 1, end - lead_steps - 2), end - 1)  # leave after the last press began
+            # leave once the previous notes are released (a held note must not be dragged), but early enough to arrive
+            start = min(max(prev["last_on"] + 1, min(prev["t1"] - 1, end - 2), end - lead_steps - 2), end - 1)
             for t in range(start, T):
                 u = min(1.0, (t - start + 1) / max(1, end - start))
                 w = u * u * u * (10 - 15 * u + 6 * u * u)             # minimum-jerk profile
