@@ -1,0 +1,5 @@
+compiler paths: gcc= clang=
+torch 2.14.1+cu130
+native triton ops before ['bmm']
+disabled native bmm override
+BMM_BACKWARD_OK 0.0028734137304127216 0.003037471557036042
