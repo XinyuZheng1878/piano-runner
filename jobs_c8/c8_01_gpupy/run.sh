@@ -1,6 +1,7 @@
 # Pick the GPU python for machine C (8 GPU) and write its path to $W/.gpu_py_c8.
 # Newer driver (CUDA 13.x): env2's own torch (cu130) works as is. Otherwise: separate envgpu with torch cu128.
 set -e
+export PYTHONPATH=$CODE/omnipiano-setup:$CODE/controller-baseline:$W/omnipiano:$W/omnipiano/omnipiano/envs
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv; nproc
 cd /tmp
 if $W/env2/bin/python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)"; then
