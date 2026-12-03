@@ -1,0 +1,47 @@
+cpu.max: 2000000 100000 | cfs: / | nproc 64
+sched_getaffinity 64
+no GPU
+ 10:45:58 up 42 days,  4:40,  0 user,  load average: 34.63, 36.46, 39.53
+%Cpu(s): 38.5 us,  0.9 sy,  0.0 ni, 60.3 id,  0.0 wa,  0.0 hi,  0.3 si,  0.0 st 
+MiB Mem : 515382.1 total,  11285.7 free, 153656.3 used, 353848.7 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used. 361725.8 avail Mem 
+%CPU COMMAND
+ 459 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /inspire/hdd/global
+ 457 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /inspire/hdd/global
+ 438 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /inspire/hdd/global
+ 433 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/envhd/bin/python -W ignore kp_batch.py /inspire/hdd/global
+ 224 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py
+89.0 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py
+88.7 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore controller-baseline/train_ppo.py
+19.0 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+18.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+18.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+18.9 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+18.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+18.8 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.2 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.2 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.2 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.2 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.2 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.1 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.1 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.0 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.0 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.0 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.0 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 5.0 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 0.7 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='mx01_quota__d' W='/inspire/hdd/global
+ 0.2 /bin/bash /etc/inspire/launch_jupyterlab.sh
+ 0.2 bash -c  #!/bin/bash  # init total_rchar=0 total_wchar=0 total_syscr=0 total_syscw=0 total_read_bytes=0 total_write_
+ 0.0 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-root --LabApp.bas
+ 0.0 /bin/bash /etc/inspire/launch_jupyterlab.sh
+ 0.0 bash runner.sh
+ 0.0 /etc/inspire/code-server-bak-001/lib/node /etc/inspire/code-server-bak-001/out/node/entry
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_d/jobs_d/rm75t_470_v3/run.sh
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_d/jobs_d/hd29_kp_cpu_d/run.sh
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_d/jobs_d/rm75s_twinkle/run.sh
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_d/jobs_d/rm75s_ode/run.sh
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_d/jobs_d/hd29_kp_cpu_d/run.sh
+ 0.0 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiprocessing.forkserve
+ 0.0 /etc/inspire/code-server-bak-001/lib/node /etc/inspire/code-server-bak-001 --bind-addr 0.0.0.0:8082 --auth none --di
