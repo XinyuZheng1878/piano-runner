@@ -2,3 +2,9 @@ ort-gpu archive: /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/.uv_c
 onnxruntime
 onnxruntime_gpu-1.23.2.dist-info
 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/ortgpu/onnxruntime/__init__.py 1.23.2 ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+[0;93m2026-12-04 02:55:29.847398892 [W:onnxruntime:, session_state.cc:1316 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-04 02:55:29.847421417 [W:onnxruntime:, session_state.cc:1318 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+load /root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+shard 0/1: 1 videos
+20261202/勃拉姆斯帕格尼尼变奏曲_TIME_25S_TAKE_01/CAM_1.mp4	813 frames	30.5 fps	hand score 5.35
