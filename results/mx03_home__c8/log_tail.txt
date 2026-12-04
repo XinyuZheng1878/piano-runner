@@ -1,0 +1,56 @@
+HOME=/root user=root host=acpp--be9a741c674f-flnikpfe44
+overlay         3.5T  2.8T  798G  78% /
+ls: cannot access '/root/.bash_profile': No such file or directory
+-rw------- 1 root root 4308 Dec  4 04:47 /root/.bashrc
+-rw-r--r-- 1 root root  187 Oct 13 15:43 /root/.profile
+SHELL=/bin/bash
+103
+. "$HOME/.local/bin/env"
+
+# GPU keepalive (2026-10-19)
+source /inspire/hdd/global_user/xuguangjun-253208580299/CapWAM/scripts/vedlm_train/train_supervisor.sh
+if [ -f /dev/shm/.welcome_Inspire ]; then eval "echo -e \"$(cat /dev/shm/.welcome_Inspire)\""; fi
+total 4
+drwxr-xr-x 2 root root 38 Aug  8  2024 .
+drwxr-xr-x 1 root root 57 Dec  4 04:47 ..
+-rw-r--r-- 1 root root 96 Oct 15  2021 01-locale-fix.sh
+/usr/bin/crontab
+/usr/sbin/cron
+/usr/bin/tmux
+      1       0    04:59:23 /bin/sh -c /etc/inspire/launch_jupyterlab.sh
+ 128452  128436    04:41:09 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/relay_g2/run
+ 128467  128447    04:41:09 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/relay_h2/run
+ 204962  204948    04:32:38 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb50_cpr/run
+ 204970  204955    04:32:38 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb52_pure/ru
+ 204983  204963    04:32:38 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb53_seq4/ru
+ 204994  204975    04:32:38 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb54_noobs/r
+ 205005  204986    04:32:38 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb60_pure_se
+ 205011  204997    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb61_pure_e2
+ 205029  205010    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb62_pure_no
+ 205038  205021    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb63_pure_s2
+ 205982  204983    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb53_seq4/ru
+ 205983  204962    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb50_cpr/run
+ 205984  205029    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb62_pure_no
+ 205985  205011    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb61_pure_e2
+ 205986  205038    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb63_pure_s2
+ 205987  205005    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb60_pure_se
+ 206006  204970    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb52_pure/ru
+ 206008  204994    04:32:37 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb54_noobs/r
+ 278682  278638       00:00 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/mx03_home__c
+ 391737  391735    04:30:09 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/runner.sh
+1281600 1281572    04:21:15 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb40_human/r
+1281652 1281587    04:21:15 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb41_human_o
+1281693 1281607    04:21:15 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb42_kin_sac
+1282159 1281600    04:21:15 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb40_human/r
+1282164 1281652    04:21:15 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb41_human_o
+1282204 1281693    04:21:15 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb42_kin_sac
+INSPIRE_PROJECT_PATHS=[{"ProjectId":"project-4493c9f7-2fbf-459a-ad90-749a5a420b9
+INSPIRE_PROJECT_PUBLIC_hdd=/inspire/hdd/project/project-public/public
+JOBDIR=jobs_c8
+INSPIRE_GLOBAL_PUBLIC=/inspire/hdd/global_public
+INSPIRE_PROJECT_USER_ssd=/inspire/ssd/project/project-public/xuguangjun-25320858
+JOB=mx03_home__c8
+INSPIRE_PROJECT_PUBLIC_ssd=/inspire/ssd/project/project-public/public
+INSPIRE_SHARE_DIRS=/inspire/hdd/project/project-public/inspire_shared/mount/test
+INSPIRE_PROJECT_USER_hdd=/inspire/hdd/project/project-public/xuguangjun-25320858
+INSPIRE_GLOBAL_USER=/inspire/hdd/global_user/xuguangjun-253208580299
