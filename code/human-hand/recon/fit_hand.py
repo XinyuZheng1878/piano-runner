@@ -82,7 +82,7 @@ class HandIK:
         sel = np.arange(len(self.qadr))[:ndof] if sel is None else np.asarray(sel)
         cols = self.dadr[sel]; qa = self.qadr[sel]; lim = self.limited[sel]; lo, hi = self.lo[sel], self.hi[sel]
         jp, jr = np.zeros((3, self.m.nv)), np.zeros((3, self.m.nv))
-        for it in range(iters):
+        for it in range(iters if ok.any() else 0):     # nothing to fit (e.g. wrist and knuckles unseen): keep the pose
             mujoco.mj_kinematics(self.m, self.d); mujoco.mj_comPos(self.m, self.d)
             P = self.points(); r = (Y - P)[ok] * w[ok, None]
             J = []
@@ -148,6 +148,7 @@ def fit(X, every=1, restart_mm=10.0, tip_w=3.0, iters=40, pressing=None, press_w
     phys, root, hands = scene.physics(rest_rh=rest_rh, rest_lh=rest_lh)
     iks = {0: HandIK(phys, "lh"), 1: HandIK(phys, "rh")}
     qpos = np.zeros((n, phys.model.nq)); err = np.full((n, 2, 21), np.nan); restarts = [0, 0]; fixes = [0, 0]
+    fresh = [True, True]                                  # a hand's first seen frame starts from a flat hand
     W = np.ones(21); W[[4, 8, 12, 16, 20]] = tip_w        # fingertips decide which keys sound
     for t in range(0, n, every):
         for h in (0, 1):
@@ -158,7 +159,7 @@ def fit(X, every=1, restart_mm=10.0, tip_w=3.0, iters=40, pressing=None, press_w
             Wt = W.copy()
             if pressing is not None:
                 Wt[[4, 8, 12, 16, 20]] = np.where(pressing[t, h], press_w, Wt[[4, 8, 12, 16, 20]])
-            e = ik.restart(Y) if t == 0 else ik.solve(Y, iters=iters, w=Wt)
+            e = ik.restart(Y) if fresh[h] else ik.solve(Y, iters=iters, w=Wt); fresh[h] = False
             if med(e) > restart_mm / 1000:          # stuck in a wrong pose: try a fresh start, keep the better one
                 q_warm = phys.data.qpos[ik.qadr].copy(); e2 = ik.restart(Y)
                 if med(e2) < med(e):

@@ -38,3 +38,17 @@ def test_hard_takes_replay_their_notes(take, tmp_path):
     s = run_take.run(str(calib), str(TAKES / take), str(TAKES / take), str(tmp_path))
     assert s["per_note_f1_physical"] >= FLOOR[take], s
     assert s["ik_err_mm_median"] <= 7.0, s
+
+
+def test_hand_without_wrist_and_knuckles_does_not_crash():
+    """A hand seen only by its fingers (wrist and knuckles missing) on its first frame must still be fitted."""
+    import fit_hand as F
+    rng = np.random.default_rng(1)
+    X = np.full((3, 2, 21, 3), np.nan)
+    base = np.array([0.0, 0.25, 0.10])
+    for h, dx in ((0, -0.15), (1, 0.15)):
+        pts = base + [dx, 0, 0] + rng.normal(0, 0.03, (21, 3))
+        X[:, h] = pts
+    X[0, :, [0, 1, 5, 9, 13, 17]] = np.nan          # first frame: no wrist / knuckles
+    r = F.fit(X)
+    assert np.isfinite(r["qpos"]).all()
