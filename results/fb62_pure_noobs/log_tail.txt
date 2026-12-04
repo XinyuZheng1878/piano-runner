@@ -1,2 +1,3 @@
 12 expert clips, train pool 484 clips, unseen eval 10 (pieces held out)
 resumed at 10000004
+{'steps': 10500000, 'min': 24.4, 'f1_seen': 0.4243, 'f1_unseen': 0.3172, 'f1_train_track': 0.4319} {'fb': 57.235172271728516, 'orth': 3071.655517578125, 'q_fb': 1076.390380859375, 'disc_loss': nan, 'disc_r': nan, 'key_r': nan} seen [0.282, 0.143, 0.385, 0.512, 0.627, 0.404, 0.364, 0.413, 0.493, 0.738, 0.28, 0.449] unseen [0.354, 0.331, 0.297, 0.381, 0.356, 0.347, 0.309, 0.348, 0.299, 0.148]
