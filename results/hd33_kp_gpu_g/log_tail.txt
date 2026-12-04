@@ -29,3 +29,9 @@ Downloading opencv-python-headless (60.8MiB)
 Downloading opencv-python (75.6MiB)
 Downloading onnxruntime-gpu (286.6MiB)
 Downloading onnxruntime (16.6MiB)
+== https://mirrors.aliyun.com/pypi/simple/
+Using Python 3.10.22 environment at: envhdg2
+error: Failed to fetch:
+       https://mirrors.aliyun.com/pypi/packages/cb/ae/39283748c68a96be4f5f8a9561e0e3ca92af1eae6c2b1c07fb1da5f65cd1/onnxruntime_gpu-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+  cause: HTTP status client error (403 Forbidden) for url
+         (https://mirrors.aliyun.com/pypi/packages/cb/ae/39283748c68a96be4f5f8a9561e0e3ca92af1eae6c2b1c07fb1da5f65cd1/onnxruntime_gpu-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
