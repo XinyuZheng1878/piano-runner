@@ -35,6 +35,7 @@ class Planner:
         self.ph = ph.copy(share_model=True)
         p = self.task.piano
         kg = ph.bind(p._key_geoms)
+        self.key_x = kg.xpos[:, 0].copy()  # 0 unless the piano is shifted (RM75_PIANO_SHIFT)
         self.key_y = kg.xpos[:, 1].copy()
         self.key_top = kg.xpos[:, 2] + kg.size[:, 2]
         self.black = np.array([p.is_key_black(k) if callable(getattr(p, "is_key_black", None)) else False
@@ -185,7 +186,7 @@ def build(pl, lead_steps=int(os.environ.get('PLAN_LEAD', 3)), smooth=0.5):
             else:
                 segs.append(dict(anchor=n["anchor"], fk={n["finger"]: n["key"]}, t0=n["t0"], t1=n["t1"], last_on=n["t0"]))
         for sg in segs:
-            trg = {f: np.array([BLACK_X if pl.black[k] else WHITE_X, pl.key_y[k], pl.key_top[k] + HOVER])
+            trg = {f: np.array([pl.key_x[k] + (BLACK_X if pl.black[k] else WHITE_X), pl.key_y[k], pl.key_top[k] + HOVER])
                    for f, k in sg["fk"].items()}
             sg["q"] = pl.ik(side, trg, idle_z=0.0225 + HOVER + IDLE_UP)
         arm = np.zeros((T, 7)); arm[:] = segs[0]["q"]

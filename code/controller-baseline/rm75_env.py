@@ -34,7 +34,10 @@ SETTLE = int(os.environ.get("RM75_SETTLE", "10"))  # control steps spent moving 
 # robustness training (training envs only, not evaluation / export): every episode a random constant arm joint
 # offset (calibration error, rad, std) plus per-step arm noise is added to what the simulated robot receives
 DR_ARM = float(os.environ.get("RM75_DR_ARM", "0")); DR_NOISE = float(os.environ.get("RM75_DR_NOISE", "0"))
-FREEZE_UNUSED = os.environ.get("RM75_FREEZE_UNUSED", "") == "1"  # no residual on a side the plan never moves
+FREEZE_UNUSED = os.environ.get("RM75_FREEZE_UNUSED", "") == "1"
+# measured real piano vs the sim (calib_piano.py solve): "dx,dy,dz,yaw_deg,cx,cy,cz" in the right arm base frame (m),
+# the turn is about the vertical axis through (cx,cy,cz); the piano is moved so the sim matches the real setup
+PIANO_SHIFT = os.environ.get("RM75_PIANO_SHIFT", "")  # no residual on a side the plan never moves
 HOME_DROP = float(os.environ.get("RM75_HOME_DROP", "0.08"))  # rad off arm joint 2 at home: static5 leaves fingertips
 # ~4.5 cm above the keys and a finger alone can reach down only ~2.6 cm; 0.08 puts them ~0.5 cm above the key tops
 
@@ -179,6 +182,32 @@ class GymEnv(gym.Env):
         return self._obs, r, term, bool(ts.last() and not term), {}
 
 
+def _quat_mat(q):
+    w, x, y, z = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
+def shift_piano(task, spec):
+    """Move the piano's attachment frame by a calib_piano.py result (see PIANO_SHIFT)."""
+    from dm_control import mjcf
+    v = [float(x) for x in spec.split(",")]
+    d, yaw, c = np.array(v[0:3]), np.radians(v[3]), np.array(v[4:7])
+    hb = task.right_hand.root_body
+    pb = np.array(hb.pos if hb.pos is not None else [0, 0, 0], float)
+    Rb = _quat_mat(hb.quat if hb.quat is not None else [1, 0, 0, 0])
+    frame = mjcf.get_attachment_frame(task.piano.mjcf_model)
+    p0 = np.array(frame.pos if frame.pos is not None else [0, 0, 0], float)
+    q0 = np.array(frame.quat if frame.quat is not None else [1, 0, 0, 0], float)
+    cw, dw = pb + Rb @ c, Rb @ d
+    cz, sz = np.cos(yaw), np.sin(yaw); Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    frame.pos = cw + Rz @ (p0 - cw) + dw
+    qz = np.array([np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]); w1, x1, y1, z1 = qz; w2, x2, y2, z2 = q0
+    frame.quat = [w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2, w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+                  w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2, w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2]
+
+
 def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=None, sequential=False,
                  finger_ahead=False, fingering="annot", place_hands=True, lead=LEAD):
     """category_weights / place_hands are accepted for interface parity and ignored; of weights only 'frame' is used."""
@@ -188,6 +217,8 @@ def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=
                        trim_silence=False, initial_buffer_time=lead + SETTLE * 0.05, augmentations=[sampler],
                        disable_fingering_reward=(fingering == "ot"),
                        change_color_on_activation=False, gravity_compensation=True)
+    if PIANO_SHIFT:
+        shift_piano(task, PIANO_SHIFT)
     env = composer.Environment(task=task, random_state=seed, strip_singleton_obs_buffer_dim=True)
     env = ConcatObservationWrapper(env)  # float32 cast in GymEnv (SinglePrecisionWrapper breaks on numpy 2)
     g = GymEnv(env, task)
