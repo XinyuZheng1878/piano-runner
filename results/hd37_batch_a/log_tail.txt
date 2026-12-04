@@ -1,0 +1,10 @@
+ok numpy
+ok scipy
+MISSING cv2
+MISSING mujoco
+ok pretty_midi
+ok dm_control
+MISSING seg_env
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'cv2'
