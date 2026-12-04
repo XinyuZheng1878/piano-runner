@@ -15,7 +15,10 @@
 set -u
 W=${W:-/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl}
 REPO=$(cd "$(dirname "$0")" && pwd)
-TAG=${TAG:-}; JOBDIR=${JOBDIR:-jobs}
+TAG=${TAG:-}
+# a clone named runner_<x> belongs to machine <x>: if TAG was forgotten at start, take it from the folder name
+case $(basename "$REPO") in runner_?*) [ -z "$TAG" ] && TAG=_${REPO##*/runner_} ;; esac
+JOBDIR=${JOBDIR:-jobs$TAG}
 STATE=${STATE:-$W/.runner_state$TAG}; mkdir -p "$STATE" "$REPO/results"
 SELF=$(git -C "$REPO" hash-object "$0")
 POLL=${POLL:-60}; SYNC_EVERY=${SYNC_EVERY:-3}   # push every SYNC_EVERY polls, and at once on a status change
