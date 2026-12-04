@@ -45,6 +45,8 @@ while true; do
   find "$REPO/.git/index.lock" -mmin +10 -delete 2>/dev/null
   # results/ files left uncommitted (runner killed between writing and pushing) must not block the pull
   G pull -q --rebase --autostash || true
+  # an autostash that failed to re-apply leaves conflicted files: results/ is rewritten every poll, so drop them
+  if [ -n "$(git -C "$REPO" ls-files -u)" ]; then G reset -q; G checkout -q -- results; G stash drop -q 2>/dev/null; G pull -q --rebase --autostash || true; fi
   changed=0
   if [ "$(git -C "$REPO" hash-object "$0")" != "$SELF" ]; then exec bash "$0"; fi   # runner updated: restart
   for jd in "$REPO"/$JOBDIR/*/; do
