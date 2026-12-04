@@ -8,3 +8,9 @@ load /root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x2
 providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
 shard 0/1: 1 videos
 20261202/勃拉姆斯帕格尼尼变奏曲_TIME_25S_TAKE_01/CAM_1.mp4	813 frames	30.5 fps	hand score 5.35
+load /root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+shard 0/2: 284 videos
+load /root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+shard 1/2: 283 videos
