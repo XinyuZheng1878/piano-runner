@@ -1,0 +1,34 @@
+HOME=/root user=root host=acpp3--8dd32e1dbe34-cytewezvdr
+overlay         1.8T  1.4T  415G  77% /
+ls: cannot access '/root/.bash_profile': No such file or directory
+-rw-r--r-- 1 root root 3396 Dec  1 05:10 /root/.bashrc
+-rw-r--r-- 1 root root  187 Dec  1 05:10 /root/.profile
+SHELL=/bin/bash
+86
+# INSPIRE_PATH_CONFIG
+export PATH=$PATH:"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/inspire/hdd/global_public/public_bin"
+if [ -f /dev/shm/.welcome_Inspire ]; then eval "echo -e \"$(cat /dev/shm/.welcome_Inspire)\""; fi
+
+. "$HOME/.local/bin/env"
+total 4
+drwxr-xr-x 2 root root 30 Feb 17  2026 .
+drwxr-xr-x 1 root root 54 Dec  1 06:34 ..
+-rw-r--r-- 1 root root 96 Apr 22  2024 01-locale-fix.sh
+/usr/bin/tmux
+      1       0  3-05:44:47 /bin/sh -c /etc/inspire/launch_jupyterlab.sh
+ 554333  554332    04:52:07 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner/runner.sh
+1462028 1462018    07:39:22 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner/jobs/rm75_bach6m/run.sh
+1462058 1462040    07:39:22 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner/jobs/rm75_mozart6m/run.
+1463306 1462028    07:39:15 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner/jobs/rm75_bach6m/run.sh
+1463320 1462058    07:39:15 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner/jobs/rm75_mozart6m/run.
+2296310 2296297       00:00 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner/jobs/mx03_home/run.sh
+INSPIRE_PROJECT_PATHS=[{"ProjectId":"project-4493c9f7-2fbf-459a-ad90-749a5a420b9
+INSPIRE_PROJECT_PUBLIC_hdd=/inspire/hdd/project/project-public/public
+INSPIRE_GLOBAL_PUBLIC=/inspire/hdd/global_public
+INSPIRE_PROJECT_USER_ssd=/inspire/ssd/project/project-public/xuguangjun-25320858
+JOB=mx03_home
+INSPIRE_PROJECT_PUBLIC_ssd=/inspire/ssd/project/project-public/public
+INSPIRE_SHARE_DIRS=/inspire/hdd/project/project-public/inspire_shared/mount/test
+INSPIRE_PROJECT_USER_hdd=/inspire/hdd/project/project-public/xuguangjun-25320858
+INSPIRE_GLOBAL_USER=/inspire/hdd/global_user/xuguangjun-253208580299
+KUBERNETES_SERVICE_HOST=10.96.0.1
