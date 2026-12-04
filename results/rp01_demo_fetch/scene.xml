@@ -1,0 +1,803 @@
+<mujoco model="human_piano">
+  <compiler autolimits="true" angle="radian"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <visual>
+    <headlight ambient="0.5 0.5 0.5"/>
+  </visual>
+  <default>
+    <default class="/"/>
+    <default class="piano/">
+      <joint type="hinge" axis="0 1 0"/>
+      <geom type="box" contype="0" conaffinity="1"/>
+      <site type="box" group="4" rgba="1 0 0 1"/>
+      <default class="piano/white_key">
+        <joint pos="-0.074999999999999997 0 0" stiffness="2" range="0 0.066568163775823808" springref="-0.017453292519943295" armature="0.001" damping="0.050000000000000003"/>
+        <geom size="0.074999999999999997 0.01125 0.01125" material="piano/white" mass="0.040000000000000001"/>
+        <site size="0.074999999999999997 0.01125 0.01125"/>
+      </default>
+      <default class="piano/black_key">
+        <joint pos="-0.044999999999999998 0 0" stiffness="2" range="0 0.088655881867437475" springref="-0.017453292519943295" armature="0.001" damping="0.050000000000000003"/>
+        <geom size="0.044999999999999998 0.0050000000000000001 0.0089999999999999993" material="piano/black" mass="0.02"/>
+        <site size="0.044999999999999998 0.0050000000000000001 0.0089999999999999993"/>
+      </default>
+    </default>
+    <default class="rh_human_hand/">
+      <default class="rh_human_hand/rh_hand">
+        <geom contype="1" conaffinity="2" condim="3" friction="1 0.0050000000000000001 0.0001" density="1100" solref="0.0040000000000000001 1" solimp="0.5 0.94999999999999996 0.0040000000000000001" rgba="0.87 0.71999999999999997 0.59999999999999998 1"/>
+      </default>
+      <default class="rh_human_hand/rh_mcp_flex">
+        <joint range="-0.34999999999999998 1.6000000000000001" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.34999999999999998 1.6000000000000001" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="rh_human_hand/rh_mcp_abd">
+        <joint range="-0.5 0.5" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.5 0.5" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="rh_human_hand/rh_pip">
+        <joint range="0 1.8999999999999999" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="0 1.8999999999999999" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="rh_human_hand/rh_dip">
+        <joint range="0 1.3999999999999999" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="0 1.3999999999999999" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="rh_human_hand/rh_cmc_flex">
+        <joint range="-0.59999999999999998 0.90000000000000002" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.59999999999999998 0.90000000000000002" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="rh_human_hand/rh_cmc_abd">
+        <joint range="-0.59999999999999998 0.90000000000000002" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.59999999999999998 0.90000000000000002" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="rh_human_hand/rh_cmc_rot">
+        <joint range="-1.2 1.2" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-1.2 1.2" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="rh_human_hand/rh_th_mcp">
+        <joint range="-0.29999999999999999 1.5" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.29999999999999999 1.5" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="rh_human_hand/rh_th_ip">
+        <joint range="-0.40000000000000002 1.3999999999999999" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.40000000000000002 1.3999999999999999" forcerange="-3 3" kp="3"/>
+      </default>
+    </default>
+    <default class="lh_human_hand/">
+      <default class="lh_human_hand/lh_hand">
+        <geom contype="1" conaffinity="2" condim="3" friction="1 0.0050000000000000001 0.0001" density="1100" solref="0.0040000000000000001 1" solimp="0.5 0.94999999999999996 0.0040000000000000001" rgba="0.87 0.71999999999999997 0.59999999999999998 1"/>
+      </default>
+      <default class="lh_human_hand/lh_mcp_flex">
+        <joint range="-0.34999999999999998 1.6000000000000001" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.34999999999999998 1.6000000000000001" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="lh_human_hand/lh_mcp_abd">
+        <joint range="-0.5 0.5" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.5 0.5" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="lh_human_hand/lh_pip">
+        <joint range="0 1.8999999999999999" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="0 1.8999999999999999" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="lh_human_hand/lh_dip">
+        <joint range="0 1.3999999999999999" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="0 1.3999999999999999" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="lh_human_hand/lh_cmc_flex">
+        <joint range="-0.59999999999999998 0.90000000000000002" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.59999999999999998 0.90000000000000002" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="lh_human_hand/lh_cmc_abd">
+        <joint range="-0.59999999999999998 0.90000000000000002" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.59999999999999998 0.90000000000000002" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="lh_human_hand/lh_cmc_rot">
+        <joint range="-1.2 1.2" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-1.2 1.2" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="lh_human_hand/lh_th_mcp">
+        <joint range="-0.29999999999999999 1.5" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.29999999999999999 1.5" forcerange="-3 3" kp="3"/>
+      </default>
+      <default class="lh_human_hand/lh_th_ip">
+        <joint range="-0.40000000000000002 1.3999999999999999" armature="0.001" damping="0.050000000000000003"/>
+        <position ctrlrange="-0.40000000000000002 1.3999999999999999" forcerange="-3 3" kp="3"/>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="piano/white" class="piano/" rgba="0.90000000000000002 0.90000000000000002 0.90000000000000002 1"/>
+    <material name="piano/black" class="piano/" rgba="0.10000000000000001 0.10000000000000001 0.10000000000000001 1"/>
+  </asset>
+  <worldbody>
+    <light name="//unnamed_light_0" class="/" pos="0.40000000000000002 0 1.2" dir="-0.29999999999999999 0 -1"/>
+    <geom name="//unnamed_geom_0" class="/" type="plane" contype="0" conaffinity="0" size="2 2 0.10000000000000001" rgba="0.29999999999999999 0.29999999999999999 0.32000000000000001 1"/>
+    <body name="piano/">
+      <body name="piano/base" pos="-0.127 0 0.02">
+        <geom name="piano//unnamed_geom_0" class="piano/" type="box" size="0.050000000000000003 0.61049999999999993 0.02" rgba="0.14999999999999999 0.14999999999999999 0.14999999999999999 1"/>
+      </body>
+      <body name="piano/white_key_0" pos="0 -0.59924999999999995 0.01125">
+        <geom name="piano/white_key_geom_0" class="piano/white_key"/>
+        <joint name="piano/white_joint_0" class="piano/white_key"/>
+        <site name="piano/white_key_site_0" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_1" pos="-0.029999999999999999 -0.58750000000000002 0.026000000000000002">
+        <geom name="piano/black_key_geom_1" class="piano/black_key"/>
+        <joint name="piano/black_joint_1" class="piano/black_key"/>
+        <site name="piano/black_key_site_1" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_2" pos="0 -0.57574999999999998 0.01125">
+        <geom name="piano/white_key_geom_2" class="piano/white_key"/>
+        <joint name="piano/white_joint_2" class="piano/white_key"/>
+        <site name="piano/white_key_site_2" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_3" pos="0 -0.55224999999999991 0.01125">
+        <geom name="piano/white_key_geom_3" class="piano/white_key"/>
+        <joint name="piano/white_joint_3" class="piano/white_key"/>
+        <site name="piano/white_key_site_3" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_4" pos="-0.029999999999999999 -0.53999999999999992 0.026000000000000002">
+        <geom name="piano/black_key_geom_4" class="piano/black_key"/>
+        <joint name="piano/black_joint_4" class="piano/black_key"/>
+        <site name="piano/black_key_site_4" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_5" pos="0 -0.52874999999999994 0.01125">
+        <geom name="piano/white_key_geom_5" class="piano/white_key"/>
+        <joint name="piano/white_joint_5" class="piano/white_key"/>
+        <site name="piano/white_key_site_5" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_6" pos="-0.029999999999999999 -0.51649999999999985 0.026000000000000002">
+        <geom name="piano/black_key_geom_6" class="piano/black_key"/>
+        <joint name="piano/black_joint_6" class="piano/black_key"/>
+        <site name="piano/black_key_site_6" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_7" pos="0 -0.50524999999999998 0.01125">
+        <geom name="piano/white_key_geom_7" class="piano/white_key"/>
+        <joint name="piano/white_joint_7" class="piano/white_key"/>
+        <site name="piano/white_key_site_7" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_8" pos="0 -0.48174999999999996 0.01125">
+        <geom name="piano/white_key_geom_8" class="piano/white_key"/>
+        <joint name="piano/white_joint_8" class="piano/white_key"/>
+        <site name="piano/white_key_site_8" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_9" pos="-0.029999999999999999 -0.46949999999999997 0.026000000000000002">
+        <geom name="piano/black_key_geom_9" class="piano/black_key"/>
+        <joint name="piano/black_joint_9" class="piano/black_key"/>
+        <site name="piano/black_key_site_9" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_10" pos="0 -0.45824999999999994 0.01125">
+        <geom name="piano/white_key_geom_10" class="piano/white_key"/>
+        <joint name="piano/white_joint_10" class="piano/white_key"/>
+        <site name="piano/white_key_site_10" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_11" pos="-0.029999999999999999 -0.4459999999999999 0.026000000000000002">
+        <geom name="piano/black_key_geom_11" class="piano/black_key"/>
+        <joint name="piano/black_joint_11" class="piano/black_key"/>
+        <site name="piano/black_key_site_11" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_12" pos="0 -0.43474999999999997 0.01125">
+        <geom name="piano/white_key_geom_12" class="piano/white_key"/>
+        <joint name="piano/white_joint_12" class="piano/white_key"/>
+        <site name="piano/white_key_site_12" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_13" pos="-0.029999999999999999 -0.42249999999999993 0.026000000000000002">
+        <geom name="piano/black_key_geom_13" class="piano/black_key"/>
+        <joint name="piano/black_joint_13" class="piano/black_key"/>
+        <site name="piano/black_key_site_13" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_14" pos="0 -0.41124999999999995 0.01125">
+        <geom name="piano/white_key_geom_14" class="piano/white_key"/>
+        <joint name="piano/white_joint_14" class="piano/white_key"/>
+        <site name="piano/white_key_site_14" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_15" pos="0 -0.38774999999999993 0.01125">
+        <geom name="piano/white_key_geom_15" class="piano/white_key"/>
+        <joint name="piano/white_joint_15" class="piano/white_key"/>
+        <site name="piano/white_key_site_15" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_16" pos="-0.029999999999999999 -0.37549999999999994 0.026000000000000002">
+        <geom name="piano/black_key_geom_16" class="piano/black_key"/>
+        <joint name="piano/black_joint_16" class="piano/black_key"/>
+        <site name="piano/black_key_site_16" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_17" pos="0 -0.36424999999999996 0.01125">
+        <geom name="piano/white_key_geom_17" class="piano/white_key"/>
+        <joint name="piano/white_joint_17" class="piano/white_key"/>
+        <site name="piano/white_key_site_17" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_18" pos="-0.029999999999999999 -0.35199999999999987 0.026000000000000002">
+        <geom name="piano/black_key_geom_18" class="piano/black_key"/>
+        <joint name="piano/black_joint_18" class="piano/black_key"/>
+        <site name="piano/black_key_site_18" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_19" pos="0 -0.34074999999999994 0.01125">
+        <geom name="piano/white_key_geom_19" class="piano/white_key"/>
+        <joint name="piano/white_joint_19" class="piano/white_key"/>
+        <site name="piano/white_key_site_19" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_20" pos="0 -0.31724999999999992 0.01125">
+        <geom name="piano/white_key_geom_20" class="piano/white_key"/>
+        <joint name="piano/white_joint_20" class="piano/white_key"/>
+        <site name="piano/white_key_site_20" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_21" pos="-0.029999999999999999 -0.30499999999999994 0.026000000000000002">
+        <geom name="piano/black_key_geom_21" class="piano/black_key"/>
+        <joint name="piano/black_joint_21" class="piano/black_key"/>
+        <site name="piano/black_key_site_21" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_22" pos="0 -0.29374999999999996 0.01125">
+        <geom name="piano/white_key_geom_22" class="piano/white_key"/>
+        <joint name="piano/white_joint_22" class="piano/white_key"/>
+        <site name="piano/white_key_site_22" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_23" pos="-0.029999999999999999 -0.28149999999999986 0.026000000000000002">
+        <geom name="piano/black_key_geom_23" class="piano/black_key"/>
+        <joint name="piano/black_joint_23" class="piano/black_key"/>
+        <site name="piano/black_key_site_23" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_24" pos="0 -0.27024999999999993 0.01125">
+        <geom name="piano/white_key_geom_24" class="piano/white_key"/>
+        <joint name="piano/white_joint_24" class="piano/white_key"/>
+        <site name="piano/white_key_site_24" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_25" pos="-0.029999999999999999 -0.2579999999999999 0.026000000000000002">
+        <geom name="piano/black_key_geom_25" class="piano/black_key"/>
+        <joint name="piano/black_joint_25" class="piano/black_key"/>
+        <site name="piano/black_key_site_25" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_26" pos="0 -0.24674999999999997 0.01125">
+        <geom name="piano/white_key_geom_26" class="piano/white_key"/>
+        <joint name="piano/white_joint_26" class="piano/white_key"/>
+        <site name="piano/white_key_site_26" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_27" pos="0 -0.22324999999999995 0.01125">
+        <geom name="piano/white_key_geom_27" class="piano/white_key"/>
+        <joint name="piano/white_joint_27" class="piano/white_key"/>
+        <site name="piano/white_key_site_27" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_28" pos="-0.029999999999999999 -0.21099999999999997 0.026000000000000002">
+        <geom name="piano/black_key_geom_28" class="piano/black_key"/>
+        <joint name="piano/black_joint_28" class="piano/black_key"/>
+        <site name="piano/black_key_site_28" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_29" pos="0 -0.19974999999999993 0.01125">
+        <geom name="piano/white_key_geom_29" class="piano/white_key"/>
+        <joint name="piano/white_joint_29" class="piano/white_key"/>
+        <site name="piano/white_key_site_29" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_30" pos="-0.029999999999999999 -0.18749999999999989 0.026000000000000002">
+        <geom name="piano/black_key_geom_30" class="piano/black_key"/>
+        <joint name="piano/black_joint_30" class="piano/black_key"/>
+        <site name="piano/black_key_site_30" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_31" pos="0 -0.17624999999999996 0.01125">
+        <geom name="piano/white_key_geom_31" class="piano/white_key"/>
+        <joint name="piano/white_joint_31" class="piano/white_key"/>
+        <site name="piano/white_key_site_31" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_32" pos="0 -0.15274999999999994 0.01125">
+        <geom name="piano/white_key_geom_32" class="piano/white_key"/>
+        <joint name="piano/white_joint_32" class="piano/white_key"/>
+        <site name="piano/white_key_site_32" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_33" pos="-0.029999999999999999 -0.14049999999999996 0.026000000000000002">
+        <geom name="piano/black_key_geom_33" class="piano/black_key"/>
+        <joint name="piano/black_joint_33" class="piano/black_key"/>
+        <site name="piano/black_key_site_33" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_34" pos="0 -0.12924999999999998 0.01125">
+        <geom name="piano/white_key_geom_34" class="piano/white_key"/>
+        <joint name="piano/white_joint_34" class="piano/white_key"/>
+        <site name="piano/white_key_site_34" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_35" pos="-0.029999999999999999 -0.11699999999999988 0.026000000000000002">
+        <geom name="piano/black_key_geom_35" class="piano/black_key"/>
+        <joint name="piano/black_joint_35" class="piano/black_key"/>
+        <site name="piano/black_key_site_35" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_36" pos="0 -0.10574999999999996 0.01125">
+        <geom name="piano/white_key_geom_36" class="piano/white_key"/>
+        <joint name="piano/white_joint_36" class="piano/white_key"/>
+        <site name="piano/white_key_site_36" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_37" pos="-0.029999999999999999 -0.093499999999999917 0.026000000000000002">
+        <geom name="piano/black_key_geom_37" class="piano/black_key"/>
+        <joint name="piano/black_joint_37" class="piano/black_key"/>
+        <site name="piano/black_key_site_37" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_38" pos="0 -0.082249999999999934 0.01125">
+        <geom name="piano/white_key_geom_38" class="piano/white_key"/>
+        <joint name="piano/white_joint_38" class="piano/white_key"/>
+        <site name="piano/white_key_site_38" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_39" pos="0 -0.058749999999999969 0.01125">
+        <geom name="piano/white_key_geom_39" class="piano/white_key"/>
+        <joint name="piano/white_joint_39" class="piano/white_key"/>
+        <site name="piano/white_key_site_39" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_40" pos="-0.029999999999999999 -0.046499999999999986 0.026000000000000002">
+        <geom name="piano/black_key_geom_40" class="piano/black_key"/>
+        <joint name="piano/black_joint_40" class="piano/black_key"/>
+        <site name="piano/black_key_site_40" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_41" pos="0 -0.035249999999999893 0.01125">
+        <geom name="piano/white_key_geom_41" class="piano/white_key"/>
+        <joint name="piano/white_joint_41" class="piano/white_key"/>
+        <site name="piano/white_key_site_41" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_42" pos="-0.029999999999999999 -0.022999999999999909 0.026000000000000002">
+        <geom name="piano/black_key_geom_42" class="piano/black_key"/>
+        <joint name="piano/black_joint_42" class="piano/black_key"/>
+        <site name="piano/black_key_site_42" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_43" pos="0 -0.011749999999999927 0.01125">
+        <geom name="piano/white_key_geom_43" class="piano/white_key"/>
+        <joint name="piano/white_joint_43" class="piano/white_key"/>
+        <site name="piano/white_key_site_43" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_44" pos="0 0.011750000000000038 0.01125">
+        <geom name="piano/white_key_geom_44" class="piano/white_key"/>
+        <joint name="piano/white_joint_44" class="piano/white_key"/>
+        <site name="piano/white_key_site_44" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_45" pos="-0.029999999999999999 0.024000000000000021 0.026000000000000002">
+        <geom name="piano/black_key_geom_45" class="piano/black_key"/>
+        <joint name="piano/black_joint_45" class="piano/black_key"/>
+        <site name="piano/black_key_site_45" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_46" pos="0 0.035250000000000004 0.01125">
+        <geom name="piano/white_key_geom_46" class="piano/white_key"/>
+        <joint name="piano/white_joint_46" class="piano/white_key"/>
+        <site name="piano/white_key_site_46" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_47" pos="-0.029999999999999999 0.047500000000000098 0.026000000000000002">
+        <geom name="piano/black_key_geom_47" class="piano/black_key"/>
+        <joint name="piano/black_joint_47" class="piano/black_key"/>
+        <site name="piano/black_key_site_47" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_48" pos="0 0.05875000000000008 0.01125">
+        <geom name="piano/white_key_geom_48" class="piano/white_key"/>
+        <joint name="piano/white_joint_48" class="piano/white_key"/>
+        <site name="piano/white_key_site_48" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_49" pos="-0.029999999999999999 0.071000000000000063 0.026000000000000002">
+        <geom name="piano/black_key_geom_49" class="piano/black_key"/>
+        <joint name="piano/black_joint_49" class="piano/black_key"/>
+        <site name="piano/black_key_site_49" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_50" pos="0 0.082250000000000045 0.01125">
+        <geom name="piano/white_key_geom_50" class="piano/white_key"/>
+        <joint name="piano/white_joint_50" class="piano/white_key"/>
+        <site name="piano/white_key_site_50" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_51" pos="0 0.10575000000000001 0.01125">
+        <geom name="piano/white_key_geom_51" class="piano/white_key"/>
+        <joint name="piano/white_joint_51" class="piano/white_key"/>
+        <site name="piano/white_key_site_51" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_52" pos="-0.029999999999999999 0.11799999999999999 0.026000000000000002">
+        <geom name="piano/black_key_geom_52" class="piano/black_key"/>
+        <joint name="piano/black_joint_52" class="piano/black_key"/>
+        <site name="piano/black_key_site_52" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_53" pos="0 0.12925000000000009 0.01125">
+        <geom name="piano/white_key_geom_53" class="piano/white_key"/>
+        <joint name="piano/white_joint_53" class="piano/white_key"/>
+        <site name="piano/white_key_site_53" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_54" pos="-0.029999999999999999 0.14150000000000007 0.026000000000000002">
+        <geom name="piano/black_key_geom_54" class="piano/black_key"/>
+        <joint name="piano/black_joint_54" class="piano/black_key"/>
+        <site name="piano/black_key_site_54" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_55" pos="0 0.15275000000000005 0.01125">
+        <geom name="piano/white_key_geom_55" class="piano/white_key"/>
+        <joint name="piano/white_joint_55" class="piano/white_key"/>
+        <site name="piano/white_key_site_55" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_56" pos="0 0.17625000000000002 0.01125">
+        <geom name="piano/white_key_geom_56" class="piano/white_key"/>
+        <joint name="piano/white_joint_56" class="piano/white_key"/>
+        <site name="piano/white_key_site_56" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_57" pos="-0.029999999999999999 0.1885 0.026000000000000002">
+        <geom name="piano/black_key_geom_57" class="piano/black_key"/>
+        <joint name="piano/black_joint_57" class="piano/black_key"/>
+        <site name="piano/black_key_site_57" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_58" pos="0 0.19975000000000009 0.01125">
+        <geom name="piano/white_key_geom_58" class="piano/white_key"/>
+        <joint name="piano/white_joint_58" class="piano/white_key"/>
+        <site name="piano/white_key_site_58" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_59" pos="-0.029999999999999999 0.21200000000000008 0.026000000000000002">
+        <geom name="piano/black_key_geom_59" class="piano/black_key"/>
+        <joint name="piano/black_joint_59" class="piano/black_key"/>
+        <site name="piano/black_key_site_59" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_60" pos="0 0.22325000000000006 0.01125">
+        <geom name="piano/white_key_geom_60" class="piano/white_key"/>
+        <joint name="piano/white_joint_60" class="piano/white_key"/>
+        <site name="piano/white_key_site_60" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_61" pos="-0.029999999999999999 0.23550000000000004 0.026000000000000002">
+        <geom name="piano/black_key_geom_61" class="piano/black_key"/>
+        <joint name="piano/black_joint_61" class="piano/black_key"/>
+        <site name="piano/black_key_site_61" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_62" pos="0 0.24675000000000002 0.01125">
+        <geom name="piano/white_key_geom_62" class="piano/white_key"/>
+        <joint name="piano/white_joint_62" class="piano/white_key"/>
+        <site name="piano/white_key_site_62" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_63" pos="0 0.2702500000000001 0.01125">
+        <geom name="piano/white_key_geom_63" class="piano/white_key"/>
+        <joint name="piano/white_joint_63" class="piano/white_key"/>
+        <site name="piano/white_key_site_63" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_64" pos="-0.029999999999999999 0.28250000000000008 0.026000000000000002">
+        <geom name="piano/black_key_geom_64" class="piano/black_key"/>
+        <joint name="piano/black_joint_64" class="piano/black_key"/>
+        <site name="piano/black_key_site_64" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_65" pos="0 0.29375000000000007 0.01125">
+        <geom name="piano/white_key_geom_65" class="piano/white_key"/>
+        <joint name="piano/white_joint_65" class="piano/white_key"/>
+        <site name="piano/white_key_site_65" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_66" pos="-0.029999999999999999 0.30600000000000016 0.026000000000000002">
+        <geom name="piano/black_key_geom_66" class="piano/black_key"/>
+        <joint name="piano/black_joint_66" class="piano/black_key"/>
+        <site name="piano/black_key_site_66" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_67" pos="0 0.31725000000000003 0.01125">
+        <geom name="piano/white_key_geom_67" class="piano/white_key"/>
+        <joint name="piano/white_joint_67" class="piano/white_key"/>
+        <site name="piano/white_key_site_67" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_68" pos="0 0.34075 0.01125">
+        <geom name="piano/white_key_geom_68" class="piano/white_key"/>
+        <joint name="piano/white_joint_68" class="piano/white_key"/>
+        <site name="piano/white_key_site_68" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_69" pos="-0.029999999999999999 0.35299999999999998 0.026000000000000002">
+        <geom name="piano/black_key_geom_69" class="piano/black_key"/>
+        <joint name="piano/black_joint_69" class="piano/black_key"/>
+        <site name="piano/black_key_site_69" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_70" pos="0 0.36425000000000007 0.01125">
+        <geom name="piano/white_key_geom_70" class="piano/white_key"/>
+        <joint name="piano/white_joint_70" class="piano/white_key"/>
+        <site name="piano/white_key_site_70" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_71" pos="-0.029999999999999999 0.37650000000000006 0.026000000000000002">
+        <geom name="piano/black_key_geom_71" class="piano/black_key"/>
+        <joint name="piano/black_joint_71" class="piano/black_key"/>
+        <site name="piano/black_key_site_71" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_72" pos="0 0.38775000000000004 0.01125">
+        <geom name="piano/white_key_geom_72" class="piano/white_key"/>
+        <joint name="piano/white_joint_72" class="piano/white_key"/>
+        <site name="piano/white_key_site_72" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_73" pos="-0.029999999999999999 0.40000000000000002 0.026000000000000002">
+        <geom name="piano/black_key_geom_73" class="piano/black_key"/>
+        <joint name="piano/black_joint_73" class="piano/black_key"/>
+        <site name="piano/black_key_site_73" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_74" pos="0 0.41125 0.01125">
+        <geom name="piano/white_key_geom_74" class="piano/white_key"/>
+        <joint name="piano/white_joint_74" class="piano/white_key"/>
+        <site name="piano/white_key_site_74" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_75" pos="0 0.43475000000000008 0.01125">
+        <geom name="piano/white_key_geom_75" class="piano/white_key"/>
+        <joint name="piano/white_joint_75" class="piano/white_key"/>
+        <site name="piano/white_key_site_75" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_76" pos="-0.029999999999999999 0.44700000000000006 0.026000000000000002">
+        <geom name="piano/black_key_geom_76" class="piano/black_key"/>
+        <joint name="piano/black_joint_76" class="piano/black_key"/>
+        <site name="piano/black_key_site_76" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_77" pos="0 0.45825000000000016 0.01125">
+        <geom name="piano/white_key_geom_77" class="piano/white_key"/>
+        <joint name="piano/white_joint_77" class="piano/white_key"/>
+        <site name="piano/white_key_site_77" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_78" pos="-0.029999999999999999 0.47050000000000014 0.026000000000000002">
+        <geom name="piano/black_key_geom_78" class="piano/black_key"/>
+        <joint name="piano/black_joint_78" class="piano/black_key"/>
+        <site name="piano/black_key_site_78" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_79" pos="0 0.48175000000000001 0.01125">
+        <geom name="piano/white_key_geom_79" class="piano/white_key"/>
+        <joint name="piano/white_joint_79" class="piano/white_key"/>
+        <site name="piano/white_key_site_79" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_80" pos="0 0.50525000000000009 0.01125">
+        <geom name="piano/white_key_geom_80" class="piano/white_key"/>
+        <joint name="piano/white_joint_80" class="piano/white_key"/>
+        <site name="piano/white_key_site_80" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_81" pos="-0.029999999999999999 0.51750000000000007 0.026000000000000002">
+        <geom name="piano/black_key_geom_81" class="piano/black_key"/>
+        <joint name="piano/black_joint_81" class="piano/black_key"/>
+        <site name="piano/black_key_site_81" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_82" pos="0 0.52875000000000016 0.01125">
+        <geom name="piano/white_key_geom_82" class="piano/white_key"/>
+        <joint name="piano/white_joint_82" class="piano/white_key"/>
+        <site name="piano/white_key_site_82" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_83" pos="-0.029999999999999999 0.54100000000000015 0.026000000000000002">
+        <geom name="piano/black_key_geom_83" class="piano/black_key"/>
+        <joint name="piano/black_joint_83" class="piano/black_key"/>
+        <site name="piano/black_key_site_83" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_84" pos="0 0.55225000000000002 0.01125">
+        <geom name="piano/white_key_geom_84" class="piano/white_key"/>
+        <joint name="piano/white_joint_84" class="piano/white_key"/>
+        <site name="piano/white_key_site_84" class="piano/white_key"/>
+      </body>
+      <body name="piano/black_key_85" pos="-0.029999999999999999 0.56450000000000011 0.026000000000000002">
+        <geom name="piano/black_key_geom_85" class="piano/black_key"/>
+        <joint name="piano/black_joint_85" class="piano/black_key"/>
+        <site name="piano/black_key_site_85" class="piano/black_key"/>
+      </body>
+      <body name="piano/white_key_86" pos="0 0.5757500000000001 0.01125">
+        <geom name="piano/white_key_geom_86" class="piano/white_key"/>
+        <joint name="piano/white_joint_86" class="piano/white_key"/>
+        <site name="piano/white_key_site_86" class="piano/white_key"/>
+      </body>
+      <body name="piano/white_key_87" pos="0 0.59924999999999995 0.01125">
+        <geom name="piano/white_key_geom_87" class="piano/white_key"/>
+        <joint name="piano/white_joint_87" class="piano/white_key"/>
+        <site name="piano/white_key_site_87" class="piano/white_key"/>
+      </body>
+    </body>
+    <site name="rh_mount" class="/" pos="0.16 0.25 0.12" euler="0 0 3.1415926535897931" size="0.001 0.001 0.001"/>
+    <body pos="0.16 0.25 0.12" euler="0 0 3.1415926535897931" name="rh_human_hand/">
+      <body name="rh_human_hand/rh_root">
+        <joint name="rh_human_hand/rh_tx" class="rh_human_hand/" type="slide" axis="1 0 0" range="-1 1" damping="5"/>
+        <joint name="rh_human_hand/rh_ty" class="rh_human_hand/" type="slide" axis="0 1 0" range="-1 1" damping="5"/>
+        <joint name="rh_human_hand/rh_tz" class="rh_human_hand/" type="slide" axis="0 0 1" range="-1 1" damping="5"/>
+        <joint name="rh_human_hand/rh_rx" class="rh_human_hand/" type="hinge" axis="1 0 0" range="-3.1415999999999999 3.1415999999999999" damping="0.5"/>
+        <joint name="rh_human_hand/rh_ry" class="rh_human_hand/" type="hinge" axis="0 1 0" range="-3.1415999999999999 3.1415999999999999" damping="0.5"/>
+        <joint name="rh_human_hand/rh_rz" class="rh_human_hand/" type="hinge" axis="0 0 1" range="-3.1415999999999999 3.1415999999999999" damping="0.5"/>
+        <body name="rh_human_hand/rh_wrist">
+          <geom name="rh_human_hand//unnamed_geom_0" class="rh_human_hand/rh_hand" type="capsule" size="0.010999999999999999" fromto="0 0 0 0.068893099999999999 0.0190555 0"/>
+          <geom name="rh_human_hand//unnamed_geom_1" class="rh_human_hand/rh_hand" type="capsule" size="0.010999999999999999" fromto="0 0 0 0.068940000000000001 0.0043087500000000001 0"/>
+          <geom name="rh_human_hand//unnamed_geom_2" class="rh_human_hand/rh_hand" type="capsule" size="0.010999999999999999" fromto="0 0 0 0.0652253 -0.0086011300000000002 0"/>
+          <geom name="rh_human_hand//unnamed_geom_3" class="rh_human_hand/rh_hand" type="capsule" size="0.010999999999999999" fromto="0 0 0 0.058533000000000002 -0.020451299999999999 0"/>
+          <geom name="rh_human_hand//unnamed_geom_4" class="rh_human_hand/rh_hand" type="capsule" size="0.010999999999999999" fromto="0.068893099999999999 0.0190555 0 0.068940000000000001 0.0043087500000000001 0"/>
+          <geom name="rh_human_hand//unnamed_geom_5" class="rh_human_hand/rh_hand" type="capsule" size="0.010999999999999999" fromto="0.068940000000000001 0.0043087500000000001 0 0.0652253 -0.0086011300000000002 0"/>
+          <geom name="rh_human_hand//unnamed_geom_6" class="rh_human_hand/rh_hand" type="capsule" size="0.010999999999999999" fromto="0.0652253 -0.0086011300000000002 0 0.058533000000000002 -0.020451299999999999 0"/>
+          <geom name="rh_human_hand//unnamed_geom_7" class="rh_human_hand/rh_hand" type="capsule" size="0.010999999999999999" fromto="0 0 0 0.022632599999999999 0.022632599999999999 -0.0082300299999999993"/>
+          <geom name="rh_human_hand//unnamed_geom_8" class="rh_human_hand/rh_hand" type="box" size="0.040000000000000001 0.035000000000000003 0.010999999999999999" pos="0.034470000000000001 0.0021543700000000001 0.002"/>
+          <body name="rh_human_hand/rh_th_cmc" pos="0.022632599999999999 0.022632599999999999 -0.0082300299999999993" quat="0.939693 0 0 0.34201999999999999">
+            <joint name="rh_human_hand/rh_th_cmc_flex" class="rh_human_hand/rh_cmc_flex" axis="0 1 0"/>
+            <joint name="rh_human_hand/rh_th_cmc_abd" class="rh_human_hand/rh_cmc_abd" axis="0 0 1"/>
+            <joint name="rh_human_hand/rh_th_cmc_rot" class="rh_human_hand/rh_cmc_rot" axis="1 0 0"/>
+            <geom name="rh_human_hand//unnamed_geom_9" class="rh_human_hand/rh_hand" type="capsule" size="0.010500000000000001" fromto="0 0 0 0.0302002 0 0"/>
+            <body name="rh_human_hand/rh_th_mcp" pos="0.0302002 1.1458299999999999e-19 0" quat="1 0 0 -3.4210600000000001e-18">
+              <joint name="rh_human_hand/rh_th_th_mcp" class="rh_human_hand/rh_th_mcp" axis="0 1 0"/>
+              <geom name="rh_human_hand//unnamed_geom_10" class="rh_human_hand/rh_hand" type="capsule" size="0.0094999999999999998" fromto="0 0 0 0.026563 0 0"/>
+              <body name="rh_human_hand/rh_th_ip" pos="0.026563 -2.6498100000000002e-19 0" quat="1 0 0 1.64894e-16">
+                <joint name="rh_human_hand/rh_th_th_ip" class="rh_human_hand/rh_th_ip" axis="0 1 0"/>
+                <geom name="rh_human_hand//unnamed_geom_11" class="rh_human_hand/rh_hand" type="capsule" size="0.0085000000000000006" fromto="0 0 0 0.0232412 0 0"/>
+                <site name="rh_human_hand/rh_th_tip" class="rh_human_hand/" pos="0.0232412 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+          <body name="rh_human_hand/rh_ff_mcp" pos="0.068893099999999999 0.0190555 0" quat="1 0 0 0">
+            <joint name="rh_human_hand/rh_ff_mcp_flex" class="rh_human_hand/rh_mcp_flex" axis="0 1 0"/>
+            <joint name="rh_human_hand/rh_ff_mcp_abd" class="rh_human_hand/rh_mcp_abd" axis="0 0 1"/>
+            <geom name="rh_human_hand//unnamed_geom_12" class="rh_human_hand/rh_hand" type="capsule" size="0.0094999999999999998" fromto="0 0 0 0.032858800000000001 0 0"/>
+            <body name="rh_human_hand/rh_ff_pip" pos="0.032858800000000001 0 0" quat="1 0 0 0">
+              <joint name="rh_human_hand/rh_ff_pip" class="rh_human_hand/rh_pip" axis="0 1 0"/>
+              <geom name="rh_human_hand//unnamed_geom_13" class="rh_human_hand/rh_hand" type="capsule" size="0.0085000000000000006" fromto="0 0 0 0.018558499999999999 0 0"/>
+              <body name="rh_human_hand/rh_ff_dip" pos="0.018558499999999999 0 0" quat="1 0 0 0">
+                <joint name="rh_human_hand/rh_ff_dip" class="rh_human_hand/rh_dip" axis="0 1 0"/>
+                <geom name="rh_human_hand//unnamed_geom_14" class="rh_human_hand/rh_hand" type="capsule" size="0.0077999999999999996" fromto="0 0 0 0.0150151 0 0"/>
+                <site name="rh_human_hand/rh_ff_tip" class="rh_human_hand/" pos="0.0150151 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+          <body name="rh_human_hand/rh_mf_mcp" pos="0.068940000000000001 0.0043087500000000001 0" quat="1 0 0 0">
+            <joint name="rh_human_hand/rh_mf_mcp_flex" class="rh_human_hand/rh_mcp_flex" axis="0 1 0"/>
+            <joint name="rh_human_hand/rh_mf_mcp_abd" class="rh_human_hand/rh_mcp_abd" axis="0 0 1"/>
+            <geom name="rh_human_hand//unnamed_geom_15" class="rh_human_hand/rh_hand" type="capsule" size="0.0097999999999999997" fromto="0 0 0 0.035246600000000003 0 0"/>
+            <body name="rh_human_hand/rh_mf_pip" pos="0.035246600000000003 0 0" quat="1 0 0 0">
+              <joint name="rh_human_hand/rh_mf_pip" class="rh_human_hand/rh_pip" axis="0 1 0"/>
+              <geom name="rh_human_hand//unnamed_geom_16" class="rh_human_hand/rh_hand" type="capsule" size="0.0088000000000000005" fromto="0 0 0 0.019454900000000001 0 0"/>
+              <body name="rh_human_hand/rh_mf_dip" pos="0.019454900000000001 0 0" quat="1 0 0 0">
+                <joint name="rh_human_hand/rh_mf_dip" class="rh_human_hand/rh_dip" axis="0 1 0"/>
+                <geom name="rh_human_hand//unnamed_geom_17" class="rh_human_hand/rh_hand" type="capsule" size="0.0080000000000000002" fromto="0 0 0 0.012671399999999999 0 0"/>
+                <site name="rh_human_hand/rh_mf_tip" class="rh_human_hand/" pos="0.012671399999999999 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+          <body name="rh_human_hand/rh_rf_mcp" pos="0.0652253 -0.0086011300000000002 0" quat="1 0 0 0">
+            <joint name="rh_human_hand/rh_rf_mcp_flex" class="rh_human_hand/rh_mcp_flex" axis="0 1 0"/>
+            <joint name="rh_human_hand/rh_rf_mcp_abd" class="rh_human_hand/rh_mcp_abd" axis="0 0 1"/>
+            <geom name="rh_human_hand//unnamed_geom_18" class="rh_human_hand/rh_hand" type="capsule" size="0.0091999999999999998" fromto="0 0 0 0.03159 0 0"/>
+            <body name="rh_human_hand/rh_rf_pip" pos="0.03159 0 0" quat="1 0 0 0">
+              <joint name="rh_human_hand/rh_rf_pip" class="rh_human_hand/rh_pip" axis="0 1 0"/>
+              <geom name="rh_human_hand//unnamed_geom_19" class="rh_human_hand/rh_hand" type="capsule" size="0.0083000000000000001" fromto="0 0 0 0.017257999999999999 0 0"/>
+              <body name="rh_human_hand/rh_rf_dip" pos="0.017257999999999999 0 0" quat="1 0 0 0">
+                <joint name="rh_human_hand/rh_rf_dip" class="rh_human_hand/rh_dip" axis="0 1 0"/>
+                <geom name="rh_human_hand//unnamed_geom_20" class="rh_human_hand/rh_hand" type="capsule" size="0.0076" fromto="0 0 0 0.012324999999999999 0 0"/>
+                <site name="rh_human_hand/rh_rf_tip" class="rh_human_hand/" pos="0.012324999999999999 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+          <body name="rh_human_hand/rh_lf_mcp" pos="0.058533000000000002 -0.020451299999999999 0" quat="1 0 0 0">
+            <joint name="rh_human_hand/rh_lf_mcp_flex" class="rh_human_hand/rh_mcp_flex" axis="0 1 0"/>
+            <joint name="rh_human_hand/rh_lf_mcp_abd" class="rh_human_hand/rh_mcp_abd" axis="0 0 1"/>
+            <geom name="rh_human_hand//unnamed_geom_21" class="rh_human_hand/rh_hand" type="capsule" size="0.0085000000000000006" fromto="0 0 0 0.022958099999999999 0 0"/>
+            <body name="rh_human_hand/rh_lf_pip" pos="0.022958099999999999 0 0" quat="1 0 0 0">
+              <joint name="rh_human_hand/rh_lf_pip" class="rh_human_hand/rh_pip" axis="0 1 0"/>
+              <geom name="rh_human_hand//unnamed_geom_22" class="rh_human_hand/rh_hand" type="capsule" size="0.0076" fromto="0 0 0 0.014536 0 0"/>
+              <body name="rh_human_hand/rh_lf_dip" pos="0.014536 0 0" quat="1 0 0 0">
+                <joint name="rh_human_hand/rh_lf_dip" class="rh_human_hand/rh_dip" axis="0 1 0"/>
+                <geom name="rh_human_hand//unnamed_geom_23" class="rh_human_hand/rh_hand" type="capsule" size="0.0070000000000000001" fromto="0 0 0 0.0116737 0 0"/>
+                <site name="rh_human_hand/rh_lf_tip" class="rh_human_hand/" pos="0.0116737 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <site name="lh_mount" class="/" pos="0.16 -0.25 0.12" euler="0 0 3.1415926535897931" size="0.001 0.001 0.001"/>
+    <body pos="0.16 -0.25 0.12" euler="0 0 3.1415926535897931" name="lh_human_hand/">
+      <body name="lh_human_hand/lh_root">
+        <joint name="lh_human_hand/lh_tx" class="lh_human_hand/" type="slide" axis="1 0 0" range="-1 1" damping="5"/>
+        <joint name="lh_human_hand/lh_ty" class="lh_human_hand/" type="slide" axis="0 1 0" range="-1 1" damping="5"/>
+        <joint name="lh_human_hand/lh_tz" class="lh_human_hand/" type="slide" axis="0 0 1" range="-1 1" damping="5"/>
+        <joint name="lh_human_hand/lh_rx" class="lh_human_hand/" type="hinge" axis="1 0 0" range="-3.1415999999999999 3.1415999999999999" damping="0.5"/>
+        <joint name="lh_human_hand/lh_ry" class="lh_human_hand/" type="hinge" axis="0 1 0" range="-3.1415999999999999 3.1415999999999999" damping="0.5"/>
+        <joint name="lh_human_hand/lh_rz" class="lh_human_hand/" type="hinge" axis="0 0 1" range="-3.1415999999999999 3.1415999999999999" damping="0.5"/>
+        <body name="lh_human_hand/lh_wrist">
+          <geom name="lh_human_hand//unnamed_geom_0" class="lh_human_hand/lh_hand" type="capsule" size="0.010999999999999999" fromto="0 -0 0 0.075262499999999996 -0.0208173 0"/>
+          <geom name="lh_human_hand//unnamed_geom_1" class="lh_human_hand/lh_hand" type="capsule" size="0.010999999999999999" fromto="0 -0 0 0.0760715 -0.0047544700000000002 0"/>
+          <geom name="lh_human_hand//unnamed_geom_2" class="lh_human_hand/lh_hand" type="capsule" size="0.010999999999999999" fromto="0 -0 0 0.072381100000000004 0.0095447599999999994 0"/>
+          <geom name="lh_human_hand//unnamed_geom_3" class="lh_human_hand/lh_hand" type="capsule" size="0.010999999999999999" fromto="0 -0 0 0.066259100000000001 0.023150799999999999 0"/>
+          <geom name="lh_human_hand//unnamed_geom_4" class="lh_human_hand/lh_hand" type="capsule" size="0.010999999999999999" fromto="0.075262499999999996 -0.0208173 0 0.0760715 -0.0047544700000000002 0"/>
+          <geom name="lh_human_hand//unnamed_geom_5" class="lh_human_hand/lh_hand" type="capsule" size="0.010999999999999999" fromto="0.0760715 -0.0047544700000000002 0 0.072381100000000004 0.0095447599999999994 0"/>
+          <geom name="lh_human_hand//unnamed_geom_6" class="lh_human_hand/lh_hand" type="capsule" size="0.010999999999999999" fromto="0.072381100000000004 0.0095447599999999994 0 0.066259100000000001 0.023150799999999999 0"/>
+          <geom name="lh_human_hand//unnamed_geom_7" class="lh_human_hand/lh_hand" type="capsule" size="0.010999999999999999" fromto="0 -0 0 0.022277000000000002 -0.022277000000000002 -0.0081007400000000004"/>
+          <geom name="lh_human_hand//unnamed_geom_8" class="lh_human_hand/lh_hand" type="box" size="0.040000000000000001 0.035000000000000003 0.010999999999999999" pos="0.038035699999999999 -0.0023772300000000001 0.002"/>
+          <body name="lh_human_hand/lh_th_cmc" pos="0.022277000000000002 -0.022277000000000002 -0.0081007400000000004" quat="0.939693 0 0 -0.34201999999999999">
+            <joint name="lh_human_hand/lh_th_cmc_flex" class="lh_human_hand/lh_cmc_flex" axis="0 1 0"/>
+            <joint name="lh_human_hand/lh_th_cmc_abd" class="lh_human_hand/lh_cmc_abd" axis="0 0 -1"/>
+            <joint name="lh_human_hand/lh_th_cmc_rot" class="lh_human_hand/lh_cmc_rot" axis="-1 0 0"/>
+            <geom name="lh_human_hand//unnamed_geom_9" class="lh_human_hand/lh_hand" type="capsule" size="0.010500000000000001" fromto="0 0 0 0.031191799999999999 0 0"/>
+            <body name="lh_human_hand/lh_th_mcp" pos="0.031191799999999999 2.08447e-18 0" quat="1 0 0 1.4759500000000001e-16">
+              <joint name="lh_human_hand/lh_th_th_mcp" class="lh_human_hand/lh_th_mcp" axis="0 1 0"/>
+              <geom name="lh_human_hand//unnamed_geom_10" class="lh_human_hand/lh_hand" type="capsule" size="0.0094999999999999998" fromto="0 0 0 0.028151900000000001 0 0"/>
+              <body name="lh_human_hand/lh_th_ip" pos="0.028151900000000001 2.6711799999999998e-19 0" quat="1 0 0 0">
+                <joint name="lh_human_hand/lh_th_th_ip" class="lh_human_hand/lh_th_ip" axis="0 1 0"/>
+                <geom name="lh_human_hand//unnamed_geom_11" class="lh_human_hand/lh_hand" type="capsule" size="0.0085000000000000006" fromto="0 0 0 0.023701400000000001 0 0"/>
+                <site name="lh_human_hand/lh_th_tip" class="lh_human_hand/" pos="0.023701400000000001 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+          <body name="lh_human_hand/lh_ff_mcp" pos="0.075262499999999996 -0.0208173 0" quat="1 0 0 0">
+            <joint name="lh_human_hand/lh_ff_mcp_flex" class="lh_human_hand/lh_mcp_flex" axis="0 1 0"/>
+            <joint name="lh_human_hand/lh_ff_mcp_abd" class="lh_human_hand/lh_mcp_abd" axis="0 0 -1"/>
+            <geom name="lh_human_hand//unnamed_geom_12" class="lh_human_hand/lh_hand" type="capsule" size="0.0094999999999999998" fromto="0 0 0 0.030360399999999999 0 0"/>
+            <body name="lh_human_hand/lh_ff_pip" pos="0.030360399999999999 0 0" quat="1 0 0 0">
+              <joint name="lh_human_hand/lh_ff_pip" class="lh_human_hand/lh_pip" axis="0 1 0"/>
+              <geom name="lh_human_hand//unnamed_geom_13" class="lh_human_hand/lh_hand" type="capsule" size="0.0085000000000000006" fromto="0 0 0 0.016721 0 0"/>
+              <body name="lh_human_hand/lh_ff_dip" pos="0.016721 0 0" quat="1 0 0 0">
+                <joint name="lh_human_hand/lh_ff_dip" class="lh_human_hand/lh_dip" axis="0 1 0"/>
+                <geom name="lh_human_hand//unnamed_geom_14" class="lh_human_hand/lh_hand" type="capsule" size="0.0077999999999999996" fromto="0 0 0 0.012950700000000001 0 0"/>
+                <site name="lh_human_hand/lh_ff_tip" class="lh_human_hand/" pos="0.012950700000000001 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+          <body name="lh_human_hand/lh_mf_mcp" pos="0.0760715 -0.0047544700000000002 0" quat="1 0 0 0">
+            <joint name="lh_human_hand/lh_mf_mcp_flex" class="lh_human_hand/lh_mcp_flex" axis="0 1 0"/>
+            <joint name="lh_human_hand/lh_mf_mcp_abd" class="lh_human_hand/lh_mcp_abd" axis="0 0 -1"/>
+            <geom name="lh_human_hand//unnamed_geom_15" class="lh_human_hand/lh_hand" type="capsule" size="0.0097999999999999997" fromto="0 0 0 0.033811000000000001 0 0"/>
+            <body name="lh_human_hand/lh_mf_pip" pos="0.033811000000000001 0 0" quat="1 0 0 0">
+              <joint name="lh_human_hand/lh_mf_pip" class="lh_human_hand/lh_pip" axis="0 1 0"/>
+              <geom name="lh_human_hand//unnamed_geom_16" class="lh_human_hand/lh_hand" type="capsule" size="0.0088000000000000005" fromto="0 0 0 0.020938399999999999 0 0"/>
+              <body name="lh_human_hand/lh_mf_dip" pos="0.020938399999999999 0 0" quat="1 0 0 0">
+                <joint name="lh_human_hand/lh_mf_dip" class="lh_human_hand/lh_dip" axis="0 1 0"/>
+                <geom name="lh_human_hand//unnamed_geom_17" class="lh_human_hand/lh_hand" type="capsule" size="0.0080000000000000002" fromto="0 0 0 0.0143345 0 0"/>
+                <site name="lh_human_hand/lh_mf_tip" class="lh_human_hand/" pos="0.0143345 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+          <body name="lh_human_hand/lh_rf_mcp" pos="0.072381100000000004 0.0095447599999999994 0" quat="1 0 0 0">
+            <joint name="lh_human_hand/lh_rf_mcp_flex" class="lh_human_hand/lh_mcp_flex" axis="0 1 0"/>
+            <joint name="lh_human_hand/lh_rf_mcp_abd" class="lh_human_hand/lh_mcp_abd" axis="0 0 -1"/>
+            <geom name="lh_human_hand//unnamed_geom_18" class="lh_human_hand/lh_hand" type="capsule" size="0.0091999999999999998" fromto="0 0 0 0.0306477 0 0"/>
+            <body name="lh_human_hand/lh_rf_pip" pos="0.0306477 0 0" quat="1 0 0 0">
+              <joint name="lh_human_hand/lh_rf_pip" class="lh_human_hand/lh_pip" axis="0 1 0"/>
+              <geom name="lh_human_hand//unnamed_geom_19" class="lh_human_hand/lh_hand" type="capsule" size="0.0083000000000000001" fromto="0 0 0 0.017935400000000001 0 0"/>
+              <body name="lh_human_hand/lh_rf_dip" pos="0.017935400000000001 0 0" quat="1 0 0 0">
+                <joint name="lh_human_hand/lh_rf_dip" class="lh_human_hand/lh_dip" axis="0 1 0"/>
+                <geom name="lh_human_hand//unnamed_geom_20" class="lh_human_hand/lh_hand" type="capsule" size="0.0076" fromto="0 0 0 0.012 0 0"/>
+                <site name="lh_human_hand/lh_rf_tip" class="lh_human_hand/" pos="0.012 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+          <body name="lh_human_hand/lh_lf_mcp" pos="0.066259100000000001 0.023150799999999999 0" quat="1 0 0 0">
+            <joint name="lh_human_hand/lh_lf_mcp_flex" class="lh_human_hand/lh_mcp_flex" axis="0 1 0"/>
+            <joint name="lh_human_hand/lh_lf_mcp_abd" class="lh_human_hand/lh_mcp_abd" axis="0 0 -1"/>
+            <geom name="lh_human_hand//unnamed_geom_21" class="lh_human_hand/lh_hand" type="capsule" size="0.0085000000000000006" fromto="0 0 0 0.022234299999999999 0 0"/>
+            <body name="lh_human_hand/lh_lf_pip" pos="0.022234299999999999 0 0" quat="1 0 0 0">
+              <joint name="lh_human_hand/lh_lf_pip" class="lh_human_hand/lh_pip" axis="0 1 0"/>
+              <geom name="lh_human_hand//unnamed_geom_22" class="lh_human_hand/lh_hand" type="capsule" size="0.0076" fromto="0 0 0 0.015503100000000001 0 0"/>
+              <body name="lh_human_hand/lh_lf_dip" pos="0.015503100000000001 0 0" quat="1 0 0 0">
+                <joint name="lh_human_hand/lh_lf_dip" class="lh_human_hand/lh_dip" axis="0 1 0"/>
+                <geom name="lh_human_hand//unnamed_geom_23" class="lh_human_hand/lh_hand" type="capsule" size="0.0070000000000000001" fromto="0 0 0 0.011706899999999999 0 0"/>
+                <site name="lh_human_hand/lh_lf_tip" class="lh_human_hand/" pos="0.011706899999999999 0 0" size="0.0040000000000000001" rgba="1 0 0 1"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <camera name="front" class="/" pos="0.62 0 0.41999999999999998" xyaxes="0 1 0 -0.59999999999999998 0 0.80000000000000004"/>
+  </worldbody>
+  <actuator>
+    <position name="rh_human_hand/rh_th_cmc_flex" class="rh_human_hand/rh_cmc_flex" joint="rh_human_hand/rh_th_cmc_flex"/>
+    <position name="rh_human_hand/rh_th_cmc_abd" class="rh_human_hand/rh_cmc_abd" joint="rh_human_hand/rh_th_cmc_abd"/>
+    <position name="rh_human_hand/rh_th_cmc_rot" class="rh_human_hand/rh_cmc_rot" joint="rh_human_hand/rh_th_cmc_rot"/>
+    <position name="rh_human_hand/rh_th_th_mcp" class="rh_human_hand/rh_th_mcp" joint="rh_human_hand/rh_th_th_mcp"/>
+    <position name="rh_human_hand/rh_th_th_ip" class="rh_human_hand/rh_th_ip" joint="rh_human_hand/rh_th_th_ip"/>
+    <position name="rh_human_hand/rh_ff_mcp_flex" class="rh_human_hand/rh_mcp_flex" joint="rh_human_hand/rh_ff_mcp_flex"/>
+    <position name="rh_human_hand/rh_ff_mcp_abd" class="rh_human_hand/rh_mcp_abd" joint="rh_human_hand/rh_ff_mcp_abd"/>
+    <position name="rh_human_hand/rh_ff_pip" class="rh_human_hand/rh_pip" joint="rh_human_hand/rh_ff_pip"/>
+    <position name="rh_human_hand/rh_ff_dip" class="rh_human_hand/rh_dip" joint="rh_human_hand/rh_ff_dip"/>
+    <position name="rh_human_hand/rh_mf_mcp_flex" class="rh_human_hand/rh_mcp_flex" joint="rh_human_hand/rh_mf_mcp_flex"/>
+    <position name="rh_human_hand/rh_mf_mcp_abd" class="rh_human_hand/rh_mcp_abd" joint="rh_human_hand/rh_mf_mcp_abd"/>
+    <position name="rh_human_hand/rh_mf_pip" class="rh_human_hand/rh_pip" joint="rh_human_hand/rh_mf_pip"/>
+    <position name="rh_human_hand/rh_mf_dip" class="rh_human_hand/rh_dip" joint="rh_human_hand/rh_mf_dip"/>
+    <position name="rh_human_hand/rh_rf_mcp_flex" class="rh_human_hand/rh_mcp_flex" joint="rh_human_hand/rh_rf_mcp_flex"/>
+    <position name="rh_human_hand/rh_rf_mcp_abd" class="rh_human_hand/rh_mcp_abd" joint="rh_human_hand/rh_rf_mcp_abd"/>
+    <position name="rh_human_hand/rh_rf_pip" class="rh_human_hand/rh_pip" joint="rh_human_hand/rh_rf_pip"/>
+    <position name="rh_human_hand/rh_rf_dip" class="rh_human_hand/rh_dip" joint="rh_human_hand/rh_rf_dip"/>
+    <position name="rh_human_hand/rh_lf_mcp_flex" class="rh_human_hand/rh_mcp_flex" joint="rh_human_hand/rh_lf_mcp_flex"/>
+    <position name="rh_human_hand/rh_lf_mcp_abd" class="rh_human_hand/rh_mcp_abd" joint="rh_human_hand/rh_lf_mcp_abd"/>
+    <position name="rh_human_hand/rh_lf_pip" class="rh_human_hand/rh_pip" joint="rh_human_hand/rh_lf_pip"/>
+    <position name="rh_human_hand/rh_lf_dip" class="rh_human_hand/rh_dip" joint="rh_human_hand/rh_lf_dip"/>
+    <position name="rh_human_hand/rh_tx" class="rh_human_hand/" ctrlrange="-1 1" forcerange="-200 200" joint="rh_human_hand/rh_tx" kp="800" kv="80"/>
+    <position name="rh_human_hand/rh_ty" class="rh_human_hand/" ctrlrange="-1 1" forcerange="-200 200" joint="rh_human_hand/rh_ty" kp="800" kv="80"/>
+    <position name="rh_human_hand/rh_tz" class="rh_human_hand/" ctrlrange="-1 1" forcerange="-200 200" joint="rh_human_hand/rh_tz" kp="800" kv="80"/>
+    <position name="rh_human_hand/rh_rx" class="rh_human_hand/" ctrlrange="-3.1415999999999999 3.1415999999999999" forcerange="-20 20" joint="rh_human_hand/rh_rx" kp="40" kv="4"/>
+    <position name="rh_human_hand/rh_ry" class="rh_human_hand/" ctrlrange="-3.1415999999999999 3.1415999999999999" forcerange="-20 20" joint="rh_human_hand/rh_ry" kp="40" kv="4"/>
+    <position name="rh_human_hand/rh_rz" class="rh_human_hand/" ctrlrange="-3.1415999999999999 3.1415999999999999" forcerange="-20 20" joint="rh_human_hand/rh_rz" kp="40" kv="4"/>
+    <position name="lh_human_hand/lh_th_cmc_flex" class="lh_human_hand/lh_cmc_flex" joint="lh_human_hand/lh_th_cmc_flex"/>
+    <position name="lh_human_hand/lh_th_cmc_abd" class="lh_human_hand/lh_cmc_abd" joint="lh_human_hand/lh_th_cmc_abd"/>
+    <position name="lh_human_hand/lh_th_cmc_rot" class="lh_human_hand/lh_cmc_rot" joint="lh_human_hand/lh_th_cmc_rot"/>
+    <position name="lh_human_hand/lh_th_th_mcp" class="lh_human_hand/lh_th_mcp" joint="lh_human_hand/lh_th_th_mcp"/>
+    <position name="lh_human_hand/lh_th_th_ip" class="lh_human_hand/lh_th_ip" joint="lh_human_hand/lh_th_th_ip"/>
+    <position name="lh_human_hand/lh_ff_mcp_flex" class="lh_human_hand/lh_mcp_flex" joint="lh_human_hand/lh_ff_mcp_flex"/>
+    <position name="lh_human_hand/lh_ff_mcp_abd" class="lh_human_hand/lh_mcp_abd" joint="lh_human_hand/lh_ff_mcp_abd"/>
+    <position name="lh_human_hand/lh_ff_pip" class="lh_human_hand/lh_pip" joint="lh_human_hand/lh_ff_pip"/>
+    <position name="lh_human_hand/lh_ff_dip" class="lh_human_hand/lh_dip" joint="lh_human_hand/lh_ff_dip"/>
+    <position name="lh_human_hand/lh_mf_mcp_flex" class="lh_human_hand/lh_mcp_flex" joint="lh_human_hand/lh_mf_mcp_flex"/>
+    <position name="lh_human_hand/lh_mf_mcp_abd" class="lh_human_hand/lh_mcp_abd" joint="lh_human_hand/lh_mf_mcp_abd"/>
+    <position name="lh_human_hand/lh_mf_pip" class="lh_human_hand/lh_pip" joint="lh_human_hand/lh_mf_pip"/>
+    <position name="lh_human_hand/lh_mf_dip" class="lh_human_hand/lh_dip" joint="lh_human_hand/lh_mf_dip"/>
+    <position name="lh_human_hand/lh_rf_mcp_flex" class="lh_human_hand/lh_mcp_flex" joint="lh_human_hand/lh_rf_mcp_flex"/>
+    <position name="lh_human_hand/lh_rf_mcp_abd" class="lh_human_hand/lh_mcp_abd" joint="lh_human_hand/lh_rf_mcp_abd"/>
+    <position name="lh_human_hand/lh_rf_pip" class="lh_human_hand/lh_pip" joint="lh_human_hand/lh_rf_pip"/>
+    <position name="lh_human_hand/lh_rf_dip" class="lh_human_hand/lh_dip" joint="lh_human_hand/lh_rf_dip"/>
+    <position name="lh_human_hand/lh_lf_mcp_flex" class="lh_human_hand/lh_mcp_flex" joint="lh_human_hand/lh_lf_mcp_flex"/>
+    <position name="lh_human_hand/lh_lf_mcp_abd" class="lh_human_hand/lh_mcp_abd" joint="lh_human_hand/lh_lf_mcp_abd"/>
+    <position name="lh_human_hand/lh_lf_pip" class="lh_human_hand/lh_pip" joint="lh_human_hand/lh_lf_pip"/>
+    <position name="lh_human_hand/lh_lf_dip" class="lh_human_hand/lh_dip" joint="lh_human_hand/lh_lf_dip"/>
+    <position name="lh_human_hand/lh_tx" class="lh_human_hand/" ctrlrange="-1 1" forcerange="-200 200" joint="lh_human_hand/lh_tx" kp="800" kv="80"/>
+    <position name="lh_human_hand/lh_ty" class="lh_human_hand/" ctrlrange="-1 1" forcerange="-200 200" joint="lh_human_hand/lh_ty" kp="800" kv="80"/>
+    <position name="lh_human_hand/lh_tz" class="lh_human_hand/" ctrlrange="-1 1" forcerange="-200 200" joint="lh_human_hand/lh_tz" kp="800" kv="80"/>
+    <position name="lh_human_hand/lh_rx" class="lh_human_hand/" ctrlrange="-3.1415999999999999 3.1415999999999999" forcerange="-20 20" joint="lh_human_hand/lh_rx" kp="40" kv="4"/>
+    <position name="lh_human_hand/lh_ry" class="lh_human_hand/" ctrlrange="-3.1415999999999999 3.1415999999999999" forcerange="-20 20" joint="lh_human_hand/lh_ry" kp="40" kv="4"/>
+    <position name="lh_human_hand/lh_rz" class="lh_human_hand/" ctrlrange="-3.1415999999999999 3.1415999999999999" forcerange="-20 20" joint="lh_human_hand/lh_rz" kp="40" kv="4"/>
+  </actuator>
+</mujoco>
