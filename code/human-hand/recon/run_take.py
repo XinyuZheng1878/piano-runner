@@ -31,18 +31,18 @@ def run(calib_path, take_dir, kp_dir, out_dir, cams=None, render=False):
     off, mg = MG.fit_offsets(tri["X"], ts, notes)
     tri["X_uncorrected"] = tri["X"]; tri["X_offset"] = MG.apply(tri["X"], off); tri["midi_offsets"] = off
     roll = R.midi_roll(midi, ts)
-    tri["X"], moves = MG.refine(tri["X_offset"], roll); tri["midi_moves"] = moves
+    tri["X"], moves, pressing = MG.refine(tri["X_offset"], roll, with_pressing=True); tri["midi_moves"] = moves; tri["pressing"] = pressing
     mv = np.linalg.norm(moves, axis=-1); mv = mv[mv > 0]
     mg["per_frame_move_mm_median"] = float(np.median(mv) * 1000) if len(mv) else 0.0
     mg["per_frame_move_mm_p90"] = float(np.percentile(mv, 90) * 1000) if len(mv) else 0.0
     np.savez_compressed(os.path.join(out_dir, "tri.npz"), **tri)
     json.dump(mg, open(os.path.join(out_dir, "midi_guide.json"), "w"), indent=1); print(json.dumps(mg))
-    fit = F.fit(tri["X"])
+    fit = F.fit(tri["X"], pressing=pressing)
     # no hand part may sit inside a key that is not sounding (physically impossible; it would play extra notes)
     import depenetrate as DP
     fit["qpos_raw"] = fit["qpos"]; sim = R.Sim(fit["rest_rh"], fit["rest_lh"])
     fit["qpos"], held = DP.hold_unseen(sim, fit["qpos"], tri["ok"]); mg["frames_held_unseen"] = held
-    fit["qpos"], pen = DP.depenetrate(sim, fit["qpos"], roll)
+    fit["qpos"], pen = DP.depenetrate(sim, fit["qpos"], roll, pressing=pressing)
     mg["frames_penetrating_silent_key_before"] = int((pen > 0.001).sum())
     np.savez_compressed(os.path.join(out_dir, "fit.npz"), **fit)
     cmd = [sys.executable, os.path.join(os.path.dirname(__file__), "replay.py"), os.path.join(out_dir, "fit.npz"), midi,
@@ -53,7 +53,7 @@ def run(calib_path, take_dir, kp_dir, out_dir, cams=None, render=False):
     rep = json.load(open(os.path.join(out_dir, "replay.json")))
     summary = dict(frames=int(len(tri["X"])), offsets=offsets, ok_left=float(tri["ok"][:, 0].mean()), ok_right=float(tri["ok"][:, 1].mean()),
                    reproj_px_median=float(np.nanmedian(tri["err"])), ik_err_mm_median=float(np.nanmedian(fit["err"]) * 1000),
-                   move_mm_median=mg["per_frame_move_mm_median"], move_mm_p90=mg["per_frame_move_mm_p90"], heldout_abs_dz_mm=mg["heldout_abs_dz_mm_after"], heldout_abs_dy_mm=mg["heldout_abs_dy_mm_after"], kinematic_f1=rep["kinematic"]["f1"], physical_f1=rep["physical"]["f1"], per_note_f1_kinematic=rep["per_note_f1"]["kinematic"]["f1"], per_note_f1_physical=rep["per_note_f1"]["physical"]["f1"], best_offset_s=rep["best_offset_s"], frames_held_unseen=mg["frames_held_unseen"], frames_penetrating_silent_key_before=mg["frames_penetrating_silent_key_before"])
+                   move_mm_median=mg["per_frame_move_mm_median"], move_mm_p90=mg["per_frame_move_mm_p90"], heldout_abs_dz_mm=mg["heldout_abs_dz_mm_after"], heldout_abs_dy_mm=mg["heldout_abs_dy_mm_after"], kinematic_f1=rep["kinematic"]["f1"], physical_f1=rep["physical"]["f1"], per_note_f1_kinematic=rep["per_note_f1"]["kinematic"]["f1"], per_note_f1_physical=rep["per_note_f1"]["physical"]["f1"], best_offset_s=rep["best_offset_s"], frames_held_unseen=mg["frames_held_unseen"], frames_penetrating_silent_key_before=mg["frames_penetrating_silent_key_before"], ik_restarts=fit["restarts"].tolist(), ik_finger_fixes=fit["finger_fixes"].tolist())
     json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w"), indent=1); print(json.dumps(summary))
     return summary
 

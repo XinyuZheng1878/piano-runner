@@ -53,8 +53,9 @@ def _f(v):
 
 
 # joint ranges (rad): flexion is positive (fingers curl towards the palm, i.e. down)
-RANGES = {"mcp_flex": (-0.35, 1.6), "mcp_abd": (-0.35, 0.35), "pip": (0.0, 1.9), "dip": (0.0, 1.4),
-          "cmc_flex": (-0.6, 0.9), "cmc_abd": (-0.6, 0.9), "cmc_rot": (-0.8, 0.8), "th_mcp": (-0.3, 1.2), "th_ip": (-0.3, 1.4)}
+# a pianist's stretch: finger spread up to ~29 deg, thumb rotation (opposition) up to ~69 deg
+RANGES = {"mcp_flex": (-0.35, 1.6), "mcp_abd": (-0.5, 0.5), "pip": (0.0, 1.9), "dip": (0.0, 1.4),
+          "cmc_flex": (-0.6, 0.9), "cmc_abd": (-0.6, 0.9), "cmc_rot": (-1.2, 1.2), "th_mcp": (-0.3, 1.5), "th_ip": (-0.4, 1.4)}
 RADIUS = {"th": (0.0105, 0.0095, 0.0085), "ff": (0.0095, 0.0085, 0.0078), "mf": (0.0098, 0.0088, 0.008),
           "rf": (0.0092, 0.0083, 0.0076), "lf": (0.0085, 0.0076, 0.007)}
 

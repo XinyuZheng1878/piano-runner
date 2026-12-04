@@ -28,6 +28,11 @@ for f, ids in H.FINGERS.items():
     KP_TARGET[ids[3]] = ("site", f"{f}_tip")
 
 
+TIPS = [4, 8, 12, 16, 20]
+FINGER_ORDER_KP = ["th", "ff", "mf", "rf", "lf"]                 # keypoint order of the five fingers
+FINGER_KP = {f: [1 + 4 * i, 2 + 4 * i, 3 + 4 * i, 4 + 4 * i] for i, f in enumerate(FINGER_ORDER_KP)}
+
+
 def bone_lengths(X):
     """X (n, 21, 3) one hand -> median length of each segment (dict child -> metres)."""
     L = {}
@@ -50,7 +55,7 @@ def rest_from_lengths(L):
 
 class HandIK:
     def __init__(self, physics, side):
-        self.m, self.d = physics.model.ptr, physics.data.ptr
+        self.m, self.d = physics.model.ptr, physics.data.ptr; self.side = side; self.rng = np.random.default_rng(0)
         pre = f"{side}_human_hand/{side}_"
         name = lambda t, s: mujoco.mj_name2id(self.m, t, pre + s)
         self.targets = []
@@ -70,9 +75,12 @@ class HandIK:
     def points(self):
         return np.array([self.d.xpos[i] if k == "body" else self.d.site_xpos[i] for k, i in self.targets])
 
-    def solve(self, Y, iters=30, lam=1e-3, w=None):
-        """Move this hand's joints so its keypoints match Y (21, 3) (NaN = unknown). Returns per-point error."""
-        ok = np.isfinite(Y[:, 0]); w = np.ones(21) if w is None else w
+    def solve(self, Y, iters=30, lam=1e-3, w=None, ndof=None, sel=None):
+        """Move this hand's joints so its keypoints match Y (21, 3) (NaN = unknown). Returns per-point error.
+        ndof: only the first ndof joints move (6 = the wrist root alone); sel: only these joint indices move."""
+        w = np.ones(21) if w is None else w; ok = np.isfinite(Y[:, 0]) & (w > 0)
+        sel = np.arange(len(self.qadr))[:ndof] if sel is None else np.asarray(sel)
+        cols = self.dadr[sel]; qa = self.qadr[sel]; lim = self.limited[sel]; lo, hi = self.lo[sel], self.hi[sel]
         jp, jr = np.zeros((3, self.m.nv)), np.zeros((3, self.m.nv))
         for it in range(iters):
             mujoco.mj_kinematics(self.m, self.d); mujoco.mj_comPos(self.m, self.d)
@@ -85,20 +93,53 @@ class HandIK:
                     mujoco.mj_jacBody(self.m, self.d, jp, jr, i)
                 else:
                     mujoco.mj_jacSite(self.m, self.d, jp, jr, i)
-                J.append(jp[:, self.dadr].copy())
+                J.append(jp[:, cols].copy())
             J = np.concatenate(J) * np.repeat(w[ok], 3)[:, None]; r = r.ravel()
-            dq = np.linalg.solve(J.T @ J + lam * np.eye(len(self.dadr)), J.T @ r)
-            q = self.d.qpos[self.qadr] + dq
-            q = np.where(self.limited, np.clip(q, self.lo, self.hi), q)
-            self.d.qpos[self.qadr] = q
+            dq = np.linalg.solve(J.T @ J + lam * np.eye(len(cols)), J.T @ r)
+            q = self.d.qpos[qa] + dq
+            q = np.where(lim, np.clip(q, lo, hi), q)
+            self.d.qpos[qa] = q
             if np.abs(dq).max() < 1e-5:
                 break
         mujoco.mj_kinematics(self.m, self.d)
         return np.linalg.norm(self.points() - Y, axis=-1)
 
+    def refinger(self, Y, e, w, thr=0.008, starts=8):
+        """A finger can sit in a wrong (twisted) pose that the gradient steps never leave.  For every finger whose tip
+        is off by more than thr: solve that finger alone from several start poses and keep the best, then all joints."""
+        names = H.joint_names(self.side); changed = False
+        for fi, f in enumerate(FINGER_ORDER_KP):
+            tip = TIPS[fi]
+            if not np.isfinite(Y[tip, 0]) or e[tip] <= thr:
+                continue
+            sel = np.array([i for i, n in enumerate(names) if n.startswith(f"{self.side}_{f}_")])
+            q0 = self.d.qpos[self.qadr[sel]].copy(); best = (e[tip], q0)
+            lo, hi = self.lo[sel], self.hi[sel]
+            for s in range(starts):
+                self.d.qpos[self.qadr[sel]] = (0.0 * lo if s == 0 else (lo + hi) / 2 if s == 1 else lo + self.rng.random(len(sel)) * (hi - lo))
+                wf = np.zeros(21); wf[FINGER_KP[f]] = 1.0; wf[tip] = 3.0
+                ef = self.solve(Y, iters=30, w=wf, sel=sel)
+                if ef[tip] < best[0]:
+                    best = (ef[tip], self.d.qpos[self.qadr[sel]].copy())
+            self.d.qpos[self.qadr[sel]] = best[1]; changed |= best[0] < e[tip]
+        if changed:
+            return self.solve(Y, iters=20, w=w), True
+        mujoco.mj_kinematics(self.m, self.d)
+        return e, False
 
-def fit(X, every=1):
-    """X (n, 2, 21, 3) [left, right]. Returns dict(qpos, err, rest_lh, rest_rh, joint names)."""
+    def restart(self, Y):
+        """Fresh start (a warm start can sit in a wrong pose for the whole take): flat hand, the wrist root alone
+        placed on the wrist and knuckles, then all joints."""
+        self.d.qpos[self.qadr] = 0.0
+        w = np.zeros(21); w[[0, 1, 5, 9, 13, 17]] = 1.0
+        self.solve(Y, iters=40, w=w, ndof=6)
+        return self.solve(Y, iters=60)
+
+
+def fit(X, every=1, restart_mm=10.0, tip_w=3.0, iters=40, pressing=None, press_w=10.0, refinger=True):
+    """X (n, 2, 21, 3) [left, right]. Returns dict(qpos, err, rest_lh, rest_rh, joint names).
+    Fingertips weigh tip_w, tips pressing a key (pressing (n, 2, 5)) press_w; a hand far off is restarted from a flat
+    hand, a finger far off is re-solved from several start poses (refinger)."""
     n = len(X)
     mirror = np.array([1, -1, 1.0])
     Lr = bone_lengths(X[:, 1]); Ll = bone_lengths(X[:, 0])
@@ -106,16 +147,29 @@ def fit(X, every=1):
     # start the hands near their first seen wrist position
     phys, root, hands = scene.physics(rest_rh=rest_rh, rest_lh=rest_lh)
     iks = {0: HandIK(phys, "lh"), 1: HandIK(phys, "rh")}
-    qpos = np.zeros((n, phys.model.nq)); err = np.full((n, 2, 21), np.nan)
+    qpos = np.zeros((n, phys.model.nq)); err = np.full((n, 2, 21), np.nan); restarts = [0, 0]; fixes = [0, 0]
+    W = np.ones(21); W[[4, 8, 12, 16, 20]] = tip_w        # fingertips decide which keys sound
     for t in range(0, n, every):
         for h in (0, 1):
             Y = X[t, h]
             if np.isfinite(Y[:, 0]).sum() < 6:
                 continue
-            e = iks[h].solve(Y, iters=60 if t == 0 else 20)
-            err[t, h] = np.where(np.isfinite(Y[:, 0]), e, np.nan)
+            ik = iks[h]; seen = np.isfinite(Y[:, 0]); med = lambda e: float(np.median(e[seen]))
+            Wt = W.copy()
+            if pressing is not None:
+                Wt[[4, 8, 12, 16, 20]] = np.where(pressing[t, h], press_w, Wt[[4, 8, 12, 16, 20]])
+            e = ik.restart(Y) if t == 0 else ik.solve(Y, iters=iters, w=Wt)
+            if med(e) > restart_mm / 1000:          # stuck in a wrong pose: try a fresh start, keep the better one
+                q_warm = phys.data.qpos[ik.qadr].copy(); e2 = ik.restart(Y)
+                if med(e2) < med(e):
+                    e = e2; restarts[h] += 1
+                else:
+                    phys.data.qpos[ik.qadr] = q_warm; mujoco.mj_kinematics(ik.m, ik.d)
+            if refinger:
+                e, ch = ik.refinger(Y, e, Wt); fixes[h] += ch
+            err[t, h] = np.where(seen, e, np.nan)
         qpos[t] = phys.data.qpos.copy()
-    return dict(qpos=qpos, err=err, rest_rh=rest_rh, rest_lh=rest_lh, mirror=mirror)
+    return dict(qpos=qpos, err=err, rest_rh=rest_rh, rest_lh=rest_lh, mirror=mirror, restarts=np.array(restarts), finger_fixes=np.array(fixes))
 
 
 def main():

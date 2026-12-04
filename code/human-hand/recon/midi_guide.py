@@ -76,14 +76,15 @@ CHAIN = {4: [(4, 1.0), (3, 0.6), (2, 0.25)], 8: [(8, 1.0), (7, 0.6), (6, 0.25)],
 TIP = [4, 8, 12, 16, 20]
 WHITE_HALF, BLACK_HALF = 0.01125, 0.005
 BLACK_FRONT = -0.075 + 0.09          # x of the black keys' front end
+PRESS_SLACK = {False: 0.003, True: 0.002}   # a playing fingertip is centred on its key within this (m): its pad then clears the neighbours
 
 
-def refine(X, roll, clearance=0.003, smooth=2, slack=None, press=0.003):
+def refine(X, roll, clearance=0.003, smooth=2, slack=None, press=0.003, z_weight=0.0, with_pressing=False):
     """Per frame: the fingertip nearest each sounding key (one key per finger, greedy by distance) is moved onto it,
     pad at the pressed surface; every other fingertip over a key is lifted to `clearance` above it.  The finger's
     DIP / PIP follow part of the move.  roll (n, 88) bool, sounding keys per frame.
-    Returns corrected X and the per-frame tip moves (n, 2, 5, 3)."""
-    Y = key_y(); n = len(X); D = np.zeros((n, 2, 5, 3))
+    Returns corrected X and the per-frame tip moves (n, 2, 5, 3) [and, with_pressing, which tips press a key (n, 2, 5)]."""
+    Y = key_y(); n = len(X); D = np.zeros((n, 2, 5, 3)); pressing = np.zeros((n, 2, 5), bool)
     for t in range(n):
         T = X[t][:, TIP]                                   # (2, 5, 3)
         if np.isnan(T).all():
@@ -91,18 +92,22 @@ def refine(X, roll, clearance=0.003, smooth=2, slack=None, press=0.003):
         used = np.zeros((2, 5), bool)
         keys = np.where(roll[t])[0]
         pairs = []
+        def cost(k):        # across the keyboard, plus (z_weight) how far the tip is above the pressed key
+            b = bool(BLACK[k]); c = np.abs(T[..., 1] - Y[k]) + z_weight * np.clip(T[..., 2] - (TOP[b] - TRAVEL[b] + PAD), 0, None)
+            c[np.isnan(c)] = np.inf
+            return c
         for k in keys:
-            d = np.abs(T[..., 1] - Y[k]); d[np.isnan(d)] = np.inf
+            d = cost(k)
             for h, f in zip(*np.unravel_index(np.argsort(d, axis=None), d.shape)):
                 pairs.append((d[h, f], k, h, f)); break
         for _, k, h, f in sorted(pairs):
             if used[h, f]:
-                d = np.abs(T[..., 1] - Y[k]); d[np.isnan(d) | used] = np.inf
+                d = cost(k); d[used] = np.inf
                 if not np.isfinite(d).any():
                     continue
                 h, f = np.unravel_index(np.argmin(d), d.shape)
-            used[h, f] = True
-            p = T[h, f]; b = bool(BLACK[k]); half = ((BLACK_HALF if b else WHITE_HALF) - 0.002) if slack is None else slack[b]
+            used[h, f] = True; pressing[t, h, f] = True
+            p = T[h, f]; b = bool(BLACK[k]); half = (PRESS_SLACK if slack is None else slack)[b]
             ty = np.clip(p[1], Y[k] - half, Y[k] + half)
             tx = min(p[0], BLACK_FRONT - 0.006) if b else p[0]
             tz = TOP[b] - TRAVEL[b] + PAD - press          # press > 0: aim below the key bed (finger force)
@@ -127,7 +132,7 @@ def refine(X, roll, clearance=0.003, smooth=2, slack=None, press=0.003):
     for f, tip in enumerate(TIP):
         for j, w in CHAIN[tip]:
             Xc[:, :, j] += w * D[:, :, f]
-    return Xc, D
+    return (Xc, D, pressing) if with_pressing else (Xc, D)
 
 
 def assign_fingers(X, notes_frames):

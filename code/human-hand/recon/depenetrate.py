@@ -4,14 +4,16 @@ The fitted pose comes from camera keypoints, which are a few mm off; on most fra
 segment ends up 2-5 mm inside a silent key (a real finger cannot be there).  In physics that pushes the key down
 and plays a note the person did not play.  Per frame, the finger joints (not the wrist) are moved the least amount
 that puts every such part back on the key surface (`clear` above it).  Fingers keep resting on the keys; parts
-on sounding keys are left alone (that is the pressing).
+on sounding keys, and the fingers playing a note, are left alone (that is the pressing).
 """
 import numpy as np
 import mujoco
 
 
-def depenetrate(sim, Q, sounding, clear=0.0005, iters=12, lam=1e-4):
-    """sim: replay.Sim; Q (n, nq) fitted qpos; sounding (n, 88) bool. Returns corrected Q and per-frame max depth before (m)."""
+def depenetrate(sim, Q, sounding, clear=0.0005, iters=12, lam=1e-4, pressing=None):
+    """sim: replay.Sim; Q (n, nq) fitted qpos; sounding (n, 88) bool; pressing (n, 2, 5) bool [lh, rh] x [th..lf]:
+    fingers that are playing a note keep their pose (only the other fingers are moved off silent keys).
+    Returns corrected Q and per-frame max depth before (m)."""
     m, d = sim.m, sim.d
     key_of = {g: k for k, g in enumerate(sim.key_g)}
     fingers = []                     # dof / qpos addresses of finger joints (both hands; no wrist / root)
@@ -20,10 +22,13 @@ def depenetrate(sim, Q, sounding, clear=0.0005, iters=12, lam=1e-4):
         if "_human_hand/" in nm and not any(nm.endswith(s) for s in ("_tx", "_ty", "_tz", "_rx", "_ry", "_rz")):
             fingers.append(j)
     dof = np.array([m.jnt_dofadr[j] for j in fingers]); qa = np.array([m.jnt_qposadr[j] for j in fingers])
+    names = [mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_JOINT, j).split("/", 1)[1] for j in fingers]
+    of = np.array([[n.startswith(f"{side}_{f}_") for n in names] for side in ("lh", "rh") for f in ("th", "ff", "mf", "rf", "lf")])
     lo, hi = m.jnt_range[fingers, 0], m.jnt_range[fingers, 1]; lim = m.jnt_limited[fingers].astype(bool)
     jacp = np.zeros((3, m.nv)); out = Q.copy(); before = np.zeros(len(Q))
     for t in range(len(Q)):
         d.qpos[:] = Q[t]; d.qpos[sim.key_q] = 0
+        free = ~of[pressing[t].ravel()].any(0) if pressing is not None else np.ones(len(qa), bool)
         for it in range(iters):
             mujoco.mj_forward(m, d)
             rows, err = [], []
@@ -39,7 +44,7 @@ def depenetrate(sim, Q, sounding, clear=0.0005, iters=12, lam=1e-4):
                 rows.append(n @ jacp[:, dof]); err.append(clear - c.dist)
             if not rows:
                 break
-            J = np.array(rows); e = np.array(err)
+            J = np.array(rows) * free; e = np.array(err)
             dq = J.T @ np.linalg.solve(J @ J.T + lam * np.eye(len(e)), e)
             q = d.qpos[qa] + dq
             q[lim] = np.clip(q[lim], lo[lim], hi[lim]); d.qpos[qa] = q
