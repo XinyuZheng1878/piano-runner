@@ -1,0 +1,55 @@
+cpu.max: 11000000 100000 | cfs: / | nproc 128
+sched_getaffinity 128
+index, name, utilization.gpu [%], memory.used [MiB], memory.total [MiB]
+0, NVIDIA GeForce RTX 4090, 0 %, 14 MiB, 49140 MiB
+1, NVIDIA GeForce RTX 4090, 0 %, 14 MiB, 49140 MiB
+2, NVIDIA GeForce RTX 4090, 0 %, 14 MiB, 49140 MiB
+3, NVIDIA GeForce RTX 4090, 0 %, 14 MiB, 49140 MiB
+4, NVIDIA GeForce RTX 4090, 0 %, 14 MiB, 49140 MiB
+5, NVIDIA GeForce RTX 4090, 0 %, 14 MiB, 49140 MiB
+6, NVIDIA GeForce RTX 4090, 0 %, 14 MiB, 49140 MiB
+7, NVIDIA GeForce RTX 4090, 0 %, 14 MiB, 49140 MiB
+ 05:13:59 up 103 days,  2:10,  0 users,  load average: 0.90, 1.09, 1.53
+%Cpu(s):  1.4 us,  1.7 sy,  0.0 ni, 96.9 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem : 1031694.+total, 170452.6 free,  86487.8 used, 774754.5 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used. 937002.6 avail Mem 
+%CPU COMMAND
+ 1.0 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='fb52_pure' W='/inspire/hdd/global_use
+ 1.0 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='fb53_seq4' W='/inspire/hdd/global_use
+ 1.0 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='fb60_pure_seq4' W='/inspire/hdd/globa
+ 0.7 [python] <defunct>
+ 0.4 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-root --LabApp.bas
+ 0.0 /bin/sh -c /etc/inspire/launch_jupyterlab.sh
+ 0.0 /bin/bash /etc/inspire/launch_jupyterlab.sh
+ 0.0 bash -c # ssh-tunnel watchdog exec 9>/root/ssh-tunnel/run/watchdog.lock flock -n 9 || exit 0 while true; do   sleep 
+ 0.0 /inspire/hdd/global_user/xuguangjun-253208580299/CapWAM/PianoCoI/.venv/bin/python /inspire/hdd/global_user/xuguangju
+ 0.0 sshd: /usr/sbin/sshd -f /root/ssh-tunnel/conf/sshd_config_inspire [listener] 0 of 10-100 startups
+ 0.0 /root/ssh-tunnel/bin/rtunnel 127.0.0.1:10022 8902
+ 0.0 /inspire/hdd/global_user/xuguangjun-253208580299/CapWAM/PianoCoI/.venv/bin/python /inspire/hdd/global_user/xuguangju
+ 0.0 /bin/bash /etc/inspire/launch_jupyterlab.sh
+ 0.0 /bin/bash /etc/inspire/launch_jupyterlab.sh
+ 0.0 /etc/inspire/code-server-bak-001/lib/node /etc/inspire/code-server-bak-001 --bind-addr 0.0.0.0:8082 --auth none --di
+ 0.0 /etc/inspire/code-server-bak-001/lib/node /etc/inspire/code-server-bak-001/out/node/entry
+ 0.0 bash
+ 0.0 bash
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/runner.sh
+ 0.0 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='relay_g2' W='/inspire/hdd/global_user
+ 0.0 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='relay_h2' W='/inspire/hdd/global_user
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/relay_g2/run.sh
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/relay_h2/run.sh
+ 0.0 sleep 60
+ 0.0 sleep 60
+ 0.0 sleep 60
+ 0.0 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='fb50_cpr' W='/inspire/hdd/global_user
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb50_cpr/run.sh
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb52_pure/run.sh
+ 0.0 cp -r /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/code /inspire/hdd/global_user/xuguangjun-2
+ 0.0 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='fb54_noobs' W='/inspire/hdd/global_us
+ 0.0 cp -r /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/code /inspire/hdd/global_user/xuguangjun-2
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb53_seq4/run.sh
+ 0.0 cp -r /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/code /inspire/hdd/global_user/xuguangjun-2
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb54_noobs/run.sh
+ 0.0 bash -c cd '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl' && JOB='fb61_pure_e28' W='/inspire/hdd/global
+ 0.0 cp -r /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/code /inspire/hdd/global_user/xuguangjun-2
+ 0.0 bash /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/jobs_c8/fb60_pure_seq4/run.sh
+ 0.0 cp -r /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/code /inspire/hdd/global_user/xuguangjun-2
