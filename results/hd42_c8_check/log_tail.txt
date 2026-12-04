@@ -1,0 +1,23 @@
+Fri Dec  4 05:04:02 UTC 2026
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8.log
+-rw-r--r-- 1 root root 0 2026-12-04T05:03:21 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8.log
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_g.log
+-rw-r--r-- 1 root root 22 2026-12-04T05:02:36 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_g.log
+nohup: ignoring input
+== /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_h.log
+ls: cannot access '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_h.log': No such file or directory
+tail: cannot open '/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_h.log' for reading: No such file or directory
+== relay heartbeats
+-rw-r--r-- 1 root root 8220 2026-12-04T05:04:00 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/relay_g/results/_host_g.txt
+2026-12-04T05:04:00Z
+-rw-r--r-- 1 root root 8091 2026-12-04T05:03:37 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/relay_h/results/_host_h.txt
+2026-12-04T05:03:37Z
+== c8 clone
+ M results/_host_c8.txt
+?? code/omnipiano-setup/__pycache__/
+?? core.1227421
+?? core.1556712
+?? core.3038463
+fed324e4 results 2026-12-04T05:03:16Z
+2cf61540 RM75 real robot: piano calibration (calib_piano.py), one-person bring-up guide; sim/plan can shift the piano to a measured position (RM75_PIANO_SHIFT)
+a8ac30e2 results 2026-12-04T05:02:57Z
