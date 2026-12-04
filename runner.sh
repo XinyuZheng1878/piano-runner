@@ -25,7 +25,7 @@ push_results() {
   G add -A results >/dev/null 2>&1
   G diff --cached --quiet && return
   G commit -qm "results $(date -u +%FT%TZ)"
-  for _ in 1 2 3; do G pull -q --rebase && G push -q && return; sleep 5; done
+  for _ in 1 2 3; do G pull -q --rebase --autostash && G push -q && return; sleep 5; done
 }
 
 start_job() {  # $1 job dir, $2 out dir, $3 state dir
@@ -38,7 +38,10 @@ tick=0
 while true; do
   # a pull --rebase interrupted earlier leaves the clone stuck (no more jobs or reports): drop it and retry
   if [ -d "$REPO/.git/rebase-merge" ] || [ -d "$REPO/.git/rebase-apply" ]; then G rebase --abort 2>/dev/null || G rebase --quit; fi
-  G pull -q --rebase || true
+  # a git process killed mid-write leaves index.lock behind: drop it once it is stale
+  find "$REPO/.git/index.lock" -mmin +10 -delete 2>/dev/null
+  # results/ files left uncommitted (runner killed between writing and pushing) must not block the pull
+  G pull -q --rebase --autostash || true
   changed=0
   if [ "$(git -C "$REPO" hash-object "$0")" != "$SELF" ]; then exec bash "$0"; fi   # runner updated: restart
   for jd in "$REPO"/$JOBDIR/*/; do
