@@ -1,14 +1,16 @@
 """2D keypoints for many videos with one loaded model (GPU or CPU). Skips videos whose output already exists.
 
 usage: python kp_batch.py <data_root> <out_root> --shard i --nshard k [--device cuda] [--mode performance]
-Finds the calibrated cameras of every take: 20261202 -> CAM_1/3/5 (.mp4), 20261024 -> CAM_3/4/5 (.avi).
+Finds the calibrated cameras of every take: 20261024 -> CAM_3/4/5 (.avi); every later session -> CAM_1/3/5 (.avi / .mp4).
 Output: <out_root>/<take path relative to data_root>/CAM_x.npz (same content as kp2d.py).
 """
 import argparse, glob, os, sys, time
 import numpy as np
 import cv2
 
-CAMS = {"20261202": ["CAM_1", "CAM_3", "CAM_5"], "20261024": ["CAM_3", "CAM_4", "CAM_5"]}
+NEW = ["20261105", "20261109", "20261111", "20261112", "20261119", "20261123", "20261125", "20261126", "20261203"]
+CAMS = {"20261202": ["CAM_1", "CAM_3", "CAM_5"], "20261024": ["CAM_3", "CAM_4", "CAM_5"],
+        **{s: ["CAM_1", "CAM_3", "CAM_5"] for s in NEW}}       # same rig as 20261202 from 20261105 on
 
 
 def jobs(root):
