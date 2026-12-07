@@ -76,3 +76,39 @@ takes 50 with result 50  per-note F1 physical median 0.996 mean 0.990 >=0.95: 48
 50
 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/sim/20261109/README.md 50
 == 20261111
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+{"frames": 1297, "t0": 0.06311248073958281, "fps": 30.158017798165133, "kinematic_at_t0": {"f1": 0.9845189826760044, "precision": 0.9758860065765437, "recall": 0.9933060617329862, "tp": 2671, "fp": 66, "fn": 18}, "best_offset_s": -0.002619830640440246, "kinematic": {"f1": 0.9720176730486009, "precision": 0.9645597369382536, "recall": 0.9795918367346939, "tp": 2640, "fp": 97, "fn": 55}, "physical":
+takes 92 with result 92  per-note F1 physical median 0.986 mean 0.985 >=0.95: 92  <0.9: 0
+哈农_No.2_折指_BPM_70	ok	0.9533116178067318	
+未知_45.2秒	ok	0.9593147751605995	
+哈农_No.2_掌关节塌陷_BPM_60	ok	0.9603429796355841	
+哈农_No.2_折指_BPM_60	ok	0.9649890590809628	
+哈农_No.2_大拇指躺平_BPM_70	ok	0.9664570230607966	
+未知_63.2秒_TAKE_02	ok	0.9696969696969698	
+哈农_No.2_混合_BPM_60	ok	0.9701492537313432	
+哈农_No.2_正确_BPM_90	ok	0.970498474059003	
+未知_47.8秒_TAKE_01	ok	0.9709364908503767	
+哈农_No.2_大拇指躺平_BPM_80	ok	0.9733759318423855	
+哈农_No.2_手腕过低_BPM_80	ok	0.9746974697469747	
+未知_43.6秒	ok	0.9752252252252254	
+哈农_No.2_混合_BPM_70	ok	0.9756613756613757	
+哈农_No.2_混合_BPM_80	ok	0.9758241758241758	
+哈农_No.2_大拇指躺平_BPM_60	ok	0.975877192982456	
+哈农_No.2_手腕过高_BPM_60	ok	0.976897689768977	
+哈农_No.2_正确_BPM_80	ok	0.9786324786324786	
+哈农_No.3_折指_BPM_90_TAKE_02	ok	0.978675645342312	
+未知_50.7秒	ok	0.9791437980241492	
+哈农_No.2_折指_BPM_80	ok	0.9792802617230099	
+未知_40.2秒	ok	0.9801324503311258	
+哈农_No.2_手腕过低_BPM_70	ok	0.9802197802197802	
+未知_63.2秒_TAKE_01	ok	0.9802197802197802	
+未知_54.4秒	ok	0.9812154696132597	
+哈农_No.2_小拇指侧躺_BPM_70	ok	0.9812568908489526	
+未知_47.8秒_TAKE_02	ok	0.9812981298129813	
+未知_43.2秒	ok	0.9813391877058177	
+哈农_No.2_小拇指侧躺_BPM_60	ok	0.9815418023887079	
+哈农_No.3_折指_BPM_80_TAKE_02	ok	0.982102908277405	
+哈农_No.3_折指_BPM_70_TAKE_02	ok	0.9821428571428572	
+92
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/sim/20261111/README.md 92
