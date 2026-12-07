@@ -1,7 +1,9 @@
-2026-12-07T09:25:40Z
- 09:25:40 up 40 days, 23:02,  0 user,  load average: 1.24, 2.36, 1.86
+2026-12-07T09:28:50Z
+ 09:28:50 up 40 days, 23:06,  0 user,  load average: 0.73, 1.58, 1.64
                total        used        free      shared  buff/cache   available
 Mem:             503          74         120           0         311         428
 gpfs_hdd         10T  6.5T  3.6T  65% /inspire/hdd/global_user/xuguangjun-253208580299
 64
-    232  6-05:23:33 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+    232  6-05:26:43 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+4158597       00:00 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python session_readme.py /inspire/
+4158863       00:00 /etc/inspire/bin/python -
