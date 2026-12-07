@@ -43,7 +43,7 @@ def text(session, R, shadow_root=None):
           "", "## 文件在哪", "",
           f"- 每段一个文件夹：`human/sim/{session}/<演奏者>/<曲目>/`，里面的 sim_data.npz 是主文件，字段说明见 DATA_README.md。",
           f"- 汇总表：`human/sim/{session}_summary.csv`。",
-          f"- Shadow 机器手版本：`human/shadow/{session}/<段名>.npz`（段名里的子文件夹用 __ 连接`" + (f"，有误段在 `human/shadow/{session}_有误/`。" if bad else "。"),
+          f"- Shadow 机器手版本：`human/shadow/{session}/<段名>.npz`（段名里的子文件夹用 __ 连接）" + (f"，有误段在 `human/shadow/{session}_有误/`。" if bad else "。"),
           "", "## 每段弹对率（从低到高）", "", "| 段 | 手型 | 弹对率 | 备注 |", "|---|---|---|---|"]
     for r in sorted(R, key=lambda r: (r["f1"] is not None, r["f1"] or 0)):
         f1 = "" if r["f1"] is None else f"{r['f1']:.3f}"; note = (r["status"] + " " + r["reason"]).strip() if r["f1"] is None else ""
