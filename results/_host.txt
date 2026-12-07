@@ -1,8 +1,8 @@
-2026-12-07T09:58:13Z
- 09:58:13 up 40 days, 23:35,  0 user,  load average: 0.50, 0.74, 1.11
+2026-12-07T10:01:24Z
+ 10:01:24 up 40 days, 23:38,  0 user,  load average: 21.06, 10.27, 4.75
                total        used        free      shared  buff/cache   available
 Mem:             503          74         120           0         311         428
 gpfs_hdd         10T  6.5T  3.6T  65% /inspire/hdd/global_user/xuguangjun-253208580299
 64
-    232  6-05:56:07 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
- 161165       00:00 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -c import pretty_midi, scip
+    232  6-05:59:18 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+ 185203       00:22 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore session_calib.py 
