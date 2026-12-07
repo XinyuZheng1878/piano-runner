@@ -184,7 +184,11 @@ def run_batch(data_root, kp_root, out_root, session, workers=8, shard=0, nshard=
         cams = sorted(c for c in calibrated if os.path.exists(os.path.join(kp_dir, f"{c}.npz")))
         take_calib = calib_path
         if ov:
-            cams = [c for c in cams if ov.get(c, "keep") is not None]      # None: camera unusable in this take
+            kept = [c for c in cams if ov.get(c, "keep") is not None]      # None: camera unusable in this take
+            if len(kept) < 2:                                              # too few left: keep the session calibration
+                ov = {c: v for c, v in ov.items() if v is not None}
+            else:
+                cams = kept
             take_calib = write_take_calib(session_calib, ov, out_dir)
         if len(cams) < 2:
             results.append(_skip(take_id, out_dir, "fewer than 2 calibrated cameras with kp")); continue

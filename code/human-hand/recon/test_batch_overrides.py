@@ -6,7 +6,7 @@ import batch
 
 def _tree(tmp_path):
     data, kp, cal = tmp_path / "D", tmp_path / "K", tmp_path / "C"
-    for t in ("a", "b"):
+    for t in ("a", "b", "c"):
         (data / "S" / t).mkdir(parents=True); (data / "S" / t / "x.mid").write_text("")
         (kp / "S" / t).mkdir(parents=True)
         for c in ("CAM_1", "CAM_3", "CAM_5"):
@@ -15,7 +15,8 @@ def _tree(tmp_path):
     cams = {c: {"rvec": [0, 0, 0], "tvec": [0, 0, 1], "f": 582.0} for c in ("CAM_1", "CAM_3", "CAM_5")}
     json.dump({"cams": cams}, open(cal / "S.json", "w"))
     json.dump({"takes": {"S/a": {"CAM_1": {"rvec": [9, 9, 9], "tvec": [0, 0, 1], "f": 582.0}},
-                         "S/b": {"CAM_3": None}}}, open(cal / "S.takes.json", "w"))
+                         "S/b": {"CAM_3": None},
+                         "S/c": {"CAM_1": None, "CAM_3": None}}}, open(cal / "S.takes.json", "w"))
     return data, kp, cal
 
 
@@ -36,3 +37,5 @@ def test_overrides(tmp_path, monkeypatch):
     assert json.load(open(a[4]))["cams"]["CAM_1"]["rvec"] == [9, 9, 9] and a[5] == ["CAM_1", "CAM_3", "CAM_5"]
     assert json.load(open(a[4]))["cams"]["CAM_3"]["rvec"] == [0, 0, 0]
     assert b[5] == ["CAM_1", "CAM_5"]
+    c = seen["S/c"]                                       # dropping two of three cameras: keep the session calibration
+    assert c[5] == ["CAM_1", "CAM_3", "CAM_5"] and json.load(open(c[4]))["cams"]["CAM_1"]["rvec"] == [0, 0, 0]
