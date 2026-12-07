@@ -9,3 +9,9 @@ load /root/.cache/rtmlib/hub/checkpoints/yolox_m_8xb8-300e_humanart-c2c7a14a.onn
 load /root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
 providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
 shard 1/2: 1576 videos
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_08/CAM_3.mp4	1746 frames	50.0 fps	hand score 5.16
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_07/CAM_5.mp4	1746 frames	52.0 fps	hand score 7.90
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_07/CAM_1.mp4	1746 frames	51.9 fps	hand score 5.54
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_05/CAM_5.mp4	1744 frames	51.4 fps	hand score 8.05
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_04/CAM_3.mp4	1737 frames	51.7 fps	hand score 5.19
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_03/CAM_1.mp4	1747 frames	52.4 fps	hand score 5.74

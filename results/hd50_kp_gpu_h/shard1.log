@@ -1,0 +1,15 @@
+[0;93m2026-12-07 03:12:33.787468566 [W:onnxruntime:, session_state.cc:1316 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-07 03:12:33.787634060 [W:onnxruntime:, session_state.cc:1318 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+[0;93m2026-12-07 03:12:34.073424001 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1701'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-12-07 03:12:34.073483687 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1706'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-12-07 03:12:34.073515407 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1709'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-12-07 03:12:34.211639605 [W:onnxruntime:, session_state.cc:1316 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-07 03:12:34.211696766 [W:onnxruntime:, session_state.cc:1318 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+load /root/.cache/rtmlib/hub/checkpoints/yolox_m_8xb8-300e_humanart-c2c7a14a.onnx with onnxruntime backend
+load /root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+shard 1/2: 1576 videos
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_06/CAM_3.mp4	1747 frames	48.4 fps	hand score 5.13
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_05/CAM_1.mp4	1744 frames	51.6 fps	hand score 5.67
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_03/CAM_5.mp4	1746 frames	51.7 fps	hand score 8.33
+20261203/哈农_No.4_TIME_57S_BPM_60_TAKE_02/CAM_3.mp4	1742 frames	51.9 fps	hand score 5.36
