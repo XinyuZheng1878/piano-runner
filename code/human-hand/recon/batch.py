@@ -156,8 +156,6 @@ def run_batch(data_root, kp_root, out_root, session, workers=8, shard=0, nshard=
             results.append({"take id": take_id, "status": "skipped", "reason": "already complete"})
             continue
         mids = sorted(glob.glob(os.path.join(take_dir, "*.mid")))
-        if not os.path.exists(os.path.join(take_dir, "meta.json")):
-            results.append(_skip(take_id, out_dir, "meta.json missing")); continue
         if not mids:
             results.append(_skip(take_id, out_dir, "no .mid")); continue
         kp_dir = os.path.join(kp_root, take_id)

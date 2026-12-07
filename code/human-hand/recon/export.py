@@ -20,8 +20,8 @@ import replay as R
 
 def export(out_dir, take_dir, cam):
     F = np.load(os.path.join(out_dir, "fit.npz")); T = np.load(os.path.join(out_dir, "tri.npz"))
-    meta = json.load(open(os.path.join(take_dir, "meta.json"))); midi = glob.glob(os.path.join(take_dir, "*.mid"))[0]
-    t0, fps = R.frame_clock(meta, cam); Q = F["qpos"]; n = len(Q); time = t0 + np.arange(n) / fps
+    midi = glob.glob(os.path.join(take_dir, "*.mid"))[0]
+    t0, fps = R.take_clock(take_dir, out_dir, cam); Q = F["qpos"]; n = len(Q); time = t0 + np.arange(n) / fps
     rep = json.load(open(os.path.join(out_dir, "replay.json"))) if os.path.exists(os.path.join(out_dir, "replay.json")) else {}
     time = time + rep.get("best_offset_s", 0.0)
     sim = R.Sim(F["rest_rh"], F["rest_lh"]); m, d = sim.m, sim.d

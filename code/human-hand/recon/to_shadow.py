@@ -78,8 +78,8 @@ def convert(tri_path, take, cam="CAM_1", seg=8.0, hz=20.0):
     X = np.load(tri_path)["X"]                                  # (n, 2, 21, 3) [left, right]
     if np.nanmean(X[:, 0, 0, 1]) > np.nanmean(X[:, 1, 0, 1]):  # the left hand must be on the bass side (-y)
         X = X[:, ::-1]
-    meta = json.load(open(os.path.join(take, "meta.json"))); midi = glob.glob(os.path.join(take, "*.mid"))[0]
-    t0, fps = R.frame_clock(meta, cam)
+    midi = glob.glob(os.path.join(take, "*.mid"))[0]
+    t0, fps = R.take_clock(take, os.path.dirname(tri_path), cam)
     ts = t0 + np.arange(len(X)) / fps
     tt = np.arange(ts[0], ts[-1], 1.0 / hz)
     tips = resample(X[:, :, TIPS], ts, tt)                      # (N, 2, 5, 3)

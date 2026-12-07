@@ -44,6 +44,14 @@ def frame_clock(meta, cam):
     return (c["first_perf_ns"] - t["record_start_perf_ns"]) / 1e9, (n - 1) / ((c["last_perf_ns"] - c["first_perf_ns"]) / 1e9)
 
 
+def take_clock(take_dir, out_dir, cam):
+    """(t0, fps) of a reconstructed take: sync.json written by run_take when timing was estimated, else meta.json."""
+    sj = os.path.join(out_dir, "sync.json")
+    if os.path.exists(sj):
+        s = json.load(open(sj)); return s["t0"], s["fps"]
+    return frame_clock(json.load(open(os.path.join(take_dir, "meta.json"))), cam)
+
+
 def f1(P, R):
     tp = (P & R).sum(); fp = (P & ~R).sum(); fn = (~P & R).sum()
     p, r = tp / max(tp + fp, 1), tp / max(tp + fn, 1)
