@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/code/human-hand/calib/take_check.py", line 10, in <module>
+    import keyboard as KB
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runner_c8/code/human-hand/calib/keyboard.py", line 13, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
