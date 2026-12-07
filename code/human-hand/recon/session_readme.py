@@ -9,13 +9,13 @@ import numpy as np
 from posture import posture
 
 
-def rows(sim_dir):
+def rows(sim_dir, data_dir=None):
     out = []
     for f in sorted(glob.glob(os.path.join(sim_dir, "**", "summary.json"), recursive=True)):
         s = json.load(open(f)); rel = os.path.relpath(os.path.dirname(f), sim_dir)
         out.append(dict(take=rel, status=s.get("status", "ok"), f1=s.get("per_note_f1_physical"), reason=s.get("reason", ""),
                         timing=s.get("timing", "meta"), bad="有误" in rel.split(os.sep)))
-        out[-1]["posture"], out[-1]["kind"] = posture(rel)
+        out[-1]["posture"], out[-1]["kind"] = posture(rel, os.path.join(data_dir, rel) if data_dir else None)
     return out
 
 
@@ -51,13 +51,13 @@ def text(session, R, shadow_root=None):
     return "\n".join(L) + "\n"
 
 
-def add_posture_columns(csv_path):
+def add_posture_columns(csv_path, data_root=None):
     if not os.path.exists(csv_path):
         return
     rows_ = list(csv.reader(open(csv_path, encoding="utf-8")))
     head = rows_[0]; keep = [i for i, h in enumerate(head) if h not in ("posture", "posture_kind")]
     out = [[head[i] for i in keep] + ["posture", "posture_kind"]]
-    out += [[r[i] for i in keep] + list(posture(r[0])) for r in rows_[1:] if r]
+    out += [[r[i] for i in keep] + list(posture(r[0], os.path.join(data_root, r[0]) if data_root else None)) for r in rows_[1:] if r]
     with open(csv_path, "w", encoding="utf-8", newline="") as f:
         csv.writer(f).writerows(out)
 
@@ -77,11 +77,12 @@ def write_shadow_posture(R, shadow_root, session):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("sim_root"); ap.add_argument("session"); ap.add_argument("--shadow_root")
+    ap.add_argument("--data", help="data root (reads meta.json intended_posture)")
     a = ap.parse_args()
-    d = os.path.join(a.sim_root, a.session); R = rows(d)
+    d = os.path.join(a.sim_root, a.session); R = rows(d, os.path.join(a.data, a.session) if a.data else None)
     open(os.path.join(d, "README.md"), "w").write(text(a.session, R))
     import shutil; shutil.copy(os.path.join(os.path.dirname(__file__), "DATA_README.md"), d)
-    add_posture_columns(os.path.join(a.sim_root, f"{a.session}_summary.csv"))
+    add_posture_columns(os.path.join(a.sim_root, f"{a.session}_summary.csv"), a.data)
     if a.shadow_root:
         write_shadow_posture(R, a.shadow_root, a.session)
     print(os.path.join(d, "README.md"), len(R))

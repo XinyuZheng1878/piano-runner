@@ -141,10 +141,11 @@ def _row(result):
 
 
 def run_batch(data_root, kp_root, out_root, session, workers=8, shard=0, nshard=1,
-              only_missing=False, timeout=1800):
+              only_missing=False, timeout=1800, calib_dir=None):
     if not (0 <= shard < nshard):
         raise ValueError("shard must satisfy 0 <= shard < nshard")
-    calib_path = os.path.join(os.path.dirname(__file__), "..", "calib", "sessions", f"{session}.json")
+    calib_dir = calib_dir or os.path.join(os.path.dirname(__file__), "..", "calib", "sessions")
+    calib_path = os.path.join(calib_dir, f"{session}.json")
     with open(calib_path) as f:
         calibrated = set(json.load(f)["cams"])
     results, jobs = [], []
@@ -185,8 +186,9 @@ def main():
     ap.add_argument("--session", required=True); ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshard", type=int, default=1)
     ap.add_argument("--only-missing", action="store_true"); ap.add_argument("--timeout", type=float, default=1800)
+    ap.add_argument("--calib_dir", default=None, help="folder of <session>.json (default: calib/sessions in this repo)")
     a = ap.parse_args()
-    run_batch(a.data, a.kp, a.out, a.session, a.workers, a.shard, a.nshard, a.only_missing, a.timeout)
+    run_batch(a.data, a.kp, a.out, a.session, a.workers, a.shard, a.nshard, a.only_missing, a.timeout, a.calib_dir)
 
 
 if __name__ == "__main__":
