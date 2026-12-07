@@ -1,8 +1,27 @@
-2026-12-07T05:20:38Z
- 05:20:38 up 40 days, 18:57,  0 user,  load average: 0.73, 0.83, 1.06
+2026-12-07T05:22:46Z
+ 05:22:46 up 40 days, 19:00,  0 user,  load average: 13.60, 5.89, 2.90
                total        used        free      shared  buff/cache   available
-Mem:             503          74         120           0         311         428
+Mem:             503          77         117           0         311         425
 gpfs_hdd         10T  6.5T  3.6T  65% /inspire/hdd/global_user/xuguangjun-253208580299
 64
-    232  6-01:18:32 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
-2018045       00:00 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -c import pretty_midi, scip
+    232  6-01:20:40 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+2018900       02:07 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2040371       01:05 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2040372       01:05 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2041131       01:04 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2043262       01:00 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2043343       00:59 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2045982       00:56 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2046124       00:53 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2046846       00:52 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2046847       00:52 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2046855       00:52 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2049691       00:47 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2049692       00:47 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2049693       00:45 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2065113       00:10 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python /inspire/hdd/global_user/xu
+2068090       00:06 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python /inspire/hdd/global_user/xu
+2068092       00:05 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore batch.py --data /
+2068093       00:04 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python /inspire/hdd/global_user/xu
+2068154       00:02 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python /inspire/hdd/global_user/xu
+2068348       00:01 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python /inspire/hdd/global_user/xu
