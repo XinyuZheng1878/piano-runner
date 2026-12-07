@@ -1,0 +1,74 @@
+20261024 takes with overrides: 12
+takes=50 ok=12 skipped=38 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 50 段，成功 50 段，失败 0 段。
+- 正常段：50 段，弹对率中位数 0.981，≥0.95 的 28 段，<0.90 的 6 段。
+- 弹对率 = 物理仿真里按响的音和 MIDI 逐音对比的 F1（1 = 全对）。
+- 时间对齐：这场没有 meta.json，帧率、三台相机的起始差、视频和 MIDI 的时间差都从数据里估出来（每段的 sync.json）。
+20261105 takes with overrides: 32
+takes=104 ok=32 skipped=72 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 104 段，成功 104 段，失败 0 段。
+- 正常段：104 段，弹对率中位数 0.985，≥0.95 的 102 段，<0.90 的 0 段。
+- **手型**：这场有故意弹错手型的录制，这些不是示范动作，做模仿学习要先筛掉。错误手型 100 段（大拇指躺平、小拇指侧躺、小拇指躺平、手腕过低、手腕过高、折指、掌关节塌陷、混合），正确手型 4 段，名字里没写手型的 0 段。汇总表的 posture_kind 列、shadow 文件夹里的 posture.tsv 都标了每段属于哪种。
+- 弹对率 = 物理仿真里按响的音和 MIDI 逐音对比的 F1（1 = 全对）。
+20261109 takes with overrides: 0
+20261111 takes with overrides: 5
+takes=92 ok=5 skipped=87 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 92 段，成功 92 段，失败 0 段。
+- 正常段：92 段，弹对率中位数 0.986，≥0.95 的 92 段，<0.90 的 0 段。
+- **手型**：这场有故意弹错手型的录制，这些不是示范动作，做模仿学习要先筛掉。错误手型 59 段（大拇指躺平、小拇指侧躺、手腕过低、手腕过高、折指、掌关节塌陷、混合），正确手型 5 段，名字里没写手型的 28 段。汇总表的 posture_kind 列、shadow 文件夹里的 posture.tsv 都标了每段属于哪种。
+- 弹对率 = 物理仿真里按响的音和 MIDI 逐音对比的 F1（1 = 全对）。
+20261112 takes with overrides: 0
+20261119 takes with overrides: 0
+20261123 takes with overrides: 0
+20261125 takes with overrides: 13
+takes=118 ok=9 skipped=109 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 118 段，成功 114 段，失败 4 段。
+- 正常段：114 段，弹对率中位数 0.991，≥0.95 的 112 段，<0.90 的 1 段。
+- 弹对率 = 物理仿真里按响的音和 MIDI 逐音对比的 F1（1 = 全对）。
+- 时间对齐：这场没有 meta.json，帧率、三台相机的起始差、视频和 MIDI 的时间差都从数据里估出来（每段的 sync.json）。
+20261126 takes with overrides: 8
+takes=162 ok=8 skipped=154 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 162 段，成功 162 段，失败 0 段。
+- 正常段：162 段，弹对率中位数 0.986，≥0.95 的 155 段，<0.90 的 3 段。
+- 弹对率 = 物理仿真里按响的音和 MIDI 逐音对比的 F1（1 = 全对）。
+- 时间对齐：这场没有 meta.json，帧率、三台相机的起始差、视频和 MIDI 的时间差都从数据里估出来（每段的 sync.json）。
+20261202 takes with overrides: 59
+takes=139 ok=58 skipped=81 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 139 段，成功 138 段，失败 1 段。
+- 正常段：106 段，弹对率中位数 0.992，≥0.95 的 88 段，<0.90 的 8 段。
+- 「有误」段（录制时标记有误）：32 段，弹对率中位数 0.928，≥0.95 的 6 段，<0.90 的 7 段。
+- **手型**：这场有故意弹错手型的录制，这些不是示范动作，做模仿学习要先筛掉。错误手型 70 段（大拇指躺平、小拇指侧躺、手腕过低、手腕过高、折指、掌关节塌陷、混合），正确手型 10 段，名字里没写手型的 59 段。汇总表的 posture_kind 列、shadow 文件夹里的 posture.tsv 都标了每段属于哪种。
+20261203 takes with overrides: 13
+takes=161 ok=161 skipped=0 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 161 段，成功 161 段，失败 0 段。
+- 正常段：161 段，弹对率中位数 0.980，≥0.95 的 151 段，<0.90 的 3 段。
+- **手型**：这场有故意弹错手型的录制，这些不是示范动作，做模仿学习要先筛掉。错误手型 140 段（大拇指躺平、小拇指侧躺、手腕过低、手腕过高、折指、掌关节塌陷、混合），正确手型 20 段，名字里没写手型的 1 段。汇总表的 posture_kind 列、shadow 文件夹里的 posture.tsv 都标了每段属于哪种。
+- 弹对率 = 物理仿真里按响的音和 MIDI 逐音对比的 F1（1 = 全对）。
