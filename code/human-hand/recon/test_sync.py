@@ -29,5 +29,8 @@ def test_estimated_timing_matches_meta(take):
     off, _ = S.camera_offsets(calib, kps, CAMS)
     assert all(abs(off[c] - true[c]) <= 1 for c in CAMS), (off, true)
     notes = [n for i in pretty_midi.PrettyMIDI(str(d / "midi_C2MIDI_Pro.mid")).instruments for n in i.notes]
-    t0, diag = S.midi_clock(T.run(calib, kps, off, fps=fps)["X"], fps, notes)
+    t0, f, diag = S.midi_clock(T.run(calib, kps, off, fps=fps * 1.008)["X"], fps * 1.008, notes)   # start from a wrong rate
     assert abs(t0 - t_ref) < 0.06, (t0, t_ref, diag)     # within 2 frames
+    n = len(kps[CAMS[0]]["kp"])
+    end_err = (t0 + n / f) - (t_ref + n / fps)          # the rate is recovered: the last frame lands within 3 frames
+    assert abs(end_err) < 0.1, (end_err, f, fps)
