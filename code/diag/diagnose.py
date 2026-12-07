@@ -98,6 +98,9 @@ def fk_tip(pl, side, vec47, finger):
     return pl.tips(side, np.r_[vec47[ao:ao + 7], vec47[ho:ho + 16]])[finger]
 
 
+a_planner = "plan"
+
+
 def analyse(pl, tgt, notes, L, mode):
     on, want, tips, cmd, depth = L["on"], L["want"], L["tips"], L["cmd"], L["depth"]
     T = len(on)
@@ -176,7 +179,7 @@ def analyse(pl, tgt, notes, L, mode):
                     fnc["gap_slid_off_front"] += 1
                 elif abs(tips[t, si, x["finger"], 1] - pl.key_y[k]) > hw[k]:
                     fnc["gap_slid_sideways"] += 1
-                elif tgt[tt, ho + P.KNUCKLE[x["finger"]]] != P.PRESS:
+                elif a_planner == "plan" and tgt[tt, ho + P.KNUCKLE[x["finger"]]] != P.PRESS:
                     fnc["gap_plan_lifted"] += 1
                 elif np.abs(tgt[tt, ao:ao + 7] - tgt[min(x["t0"] + 1, len(tgt) - 1), ao:ao + 7]).max() > 0.02:
                     fnc["gap_arm_moving"] += 1
@@ -254,17 +257,24 @@ def main(argv=None):
     ap.add_argument("--ik-iters", type=int, default=300)
     ap.add_argument("--ik-press", action="store_true", help="IK for the pressed posture instead of the hover posture")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--planner", default="plan", help="plan (rm75-plan) or plan2 (rm75-plan2)")
     a = ap.parse_args(argv)
+    global a_planner
+    a_planner = a.planner
     if a.ik_w is not None:
         patch_ik(a.ik_w, a.ik_iters, a.ik_press)
     c = json.loads(a.song) if a.song else json.load(open(a.clips))["clips"][a.clip]
     name = (c.get("name") or f"clip{a.clip}") + a.tag
     g = E.make_seg_env([c], seed=0)
-    pl = P.Planner(g)
+    if a.planner == "plan2":
+        import plan2 as Q
+        pl = Q.Planner2(g); builder = Q.build
+    else:
+        pl = P.Planner(g); builder = P.build
     kg = pl.ph.bind(pl.task.piano._key_geoms)
     pl.half_w = kg.size[:, 1].copy()
     pl.key_front = kg.xpos[:, 0] + kg.size[:, 0]
-    tgt, info = P.build(pl)
+    tgt, info = builder(pl)
     notes = features(note_list(pl, info))
     geom_check(pl, tgt, notes)
     rows, summ = [], []
