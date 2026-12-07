@@ -317,6 +317,7 @@ class Experts:
         optional: score (N, 11, 88) targets from the score/MIDI; if absent it is taken from what was played:
                   score[t, k] = ach[t + k] (zero past the episode end).
       Kinematic data needs --disc-kin (D must not look at actions they do not have).
+    A dir's posture.tsv, if present, removes its wrong-posture takes (see expert_files).
     """
 
     def __init__(self, files, L, device):
@@ -395,6 +396,26 @@ def evaluate(agent, venv, n_clips):
     return f[:n_clips]
 
 
+def expert_files(dirs):
+    """All .npz in the given dirs, minus takes a dir's posture.tsv (file, posture, posture_kind, f1; tab-separated)
+    marks posture_kind == 错误 (deliberately wrong posture: must not serve as expert demos)."""
+    files = []
+    for dd in dirs:
+        fs = sorted(Path(dd).glob("*.npz")); pt = Path(dd) / "posture.tsv"
+        if pt.exists():
+            rows = list(csv.DictReader(open(pt, encoding="utf-8"), delimiter="\t"))
+            assert rows and "file" in rows[0] and "posture_kind" in rows[0], f"{pt}: needs columns file, posture_kind"
+            kind = {Path(r["file"]).stem: r["posture_kind"].strip() for r in rows}
+            unlisted = [f.name for f in fs if f.stem not in kind]
+            bad = [f for f in fs if kind.get(f.stem) == "错误"]
+            fs = [f for f in fs if kind.get(f.stem) != "错误"]
+            print(f"{dd}: posture.tsv drops {len(bad)} wrong-posture takes, keeps {len(fs)}"
+                  + (f" ({len(unlisted)} not listed, kept: {unlisted[:5]})" if unlisted else ""), flush=True)
+        files += fs
+    assert files, f"no expert files in {dirs}"
+    return files
+
+
 # ----------------------------------------------------------------------------------------------- main
 def main(argv=None):
     a = build_args(argv)
@@ -402,7 +423,7 @@ def main(argv=None):
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     json.dump(vars(a), open(out / "config.json", "w"), indent=1)
     clips = json.load(open(a.clips))["clips"]
-    efiles = sorted(f for dd in a.experts.split(",") for f in Path(dd).glob("*.npz"))
+    efiles = expert_files(a.experts.split(","))
     eclips = [int(np.load(f)["clip"]) for f in efiles if "clip" in np.load(f).files]  # PIG clips the experts played
     if any("act" not in np.load(f).files for f in efiles):
         assert a.disc_kin, "kinematic expert files (no actions) need --disc-kin"
