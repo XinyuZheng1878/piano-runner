@@ -23,6 +23,16 @@ def jobs(root):
     return out
 
 
+def needs(video, out, min_age_s=1200, now=None):
+    """Keypoints wanted for this video: the upload looks finished (unchanged for min_age_s) and there is no output
+    yet, or the output is older than the video (made from a partly uploaded file)."""
+    now = time.time() if now is None else now
+    vt = os.path.getmtime(video)
+    if now - vt < min_age_s:
+        return False
+    return not os.path.exists(out) or os.path.getmtime(out) < vt
+
+
 def run_video(model, path, out):
     v = cv2.VideoCapture(path); n = int(v.get(7)) or 100000
     K = np.zeros((n, 133, 2), np.float32); S = np.zeros((n, 133), np.float32); i = 0
@@ -83,6 +93,7 @@ def main():
     ap.add_argument("--device", default="cuda"); ap.add_argument("--mode", default="performance")
     ap.add_argument("--limit", type=int, default=0); ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--reverse", action="store_true", help="work from the end of the list (a second machine can start from the other end)")
+    ap.add_argument("--min_age_min", type=float, default=20, help="skip videos changed in the last N minutes (still uploading)")
     a = ap.parse_args()
     import onnxruntime as _ort       # cap CPU threads of every session (OMP_NUM_THREADS does not limit onnxruntime)
     _IS = _ort.InferenceSession
@@ -116,7 +127,7 @@ def main():
     print(f"shard {a.shard}/{a.nshard}: {len(todo)} videos", flush=True)
     for f in todo:
         rel = os.path.relpath(f, a.root); out = os.path.join(a.out_root, os.path.splitext(rel)[0] + ".npz")
-        if os.path.exists(out) or not claim(out):
+        if not needs(f, out, a.min_age_min * 60) or not claim(out):
             continue
         t = time.time()
         try:
