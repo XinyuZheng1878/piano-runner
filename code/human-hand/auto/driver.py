@@ -40,7 +40,7 @@ def _gate(path):
     low_dark = min(dark) if dark else 0
     low_bright = min(bright) if bright else 0
     high_shift = max(shifts) if shifts else float("inf")
-    ok = low_dark >= .95 and low_bright >= .85 and high_shift <= 5
+    ok = low_dark >= .95 and low_bright >= .85       # camera moves between takes are handled per take (take_check)
     return ok, f"min_dark_ok={low_dark:.3f} min_bright_ok={low_bright:.3f} max_shift_px={high_shift:.3f}"
 
 
@@ -157,6 +157,12 @@ def cycle(data, kp, sim, shadow, calib_dir, python=sys.executable, workers=14, g
                     ok, detail = _gate(out)
                     if not ok: alerts.append(f"{s}: calib gate failed {detail}"); continue
                     os.makedirs(calib_dir, exist_ok=True); shutil.copy2(out, os.path.join(calib_dir, s + ".json"))
+                    # takes where a camera sat elsewhere: own calibration or camera dropped (<s>.takes.json for batch.py)
+                    cmd = [python, os.path.join(ROOT, "calib", "take_check.py"), data, s, os.path.join(calib_dir, s + ".json"),
+                           os.path.join(report, s + ".take_check.tsv"), "--workers", str(workers),
+                           "--overrides", os.path.join(calib_dir, s + ".takes.json")]
+                    rc = 0 if dry_run else runner(cmd, os.path.join(ROOT, "calib"), env); print(" ".join(cmd)); record(s, "take_check", rc)
+                    if rc: alerts.append(f"{s}: take_check returned {rc}")
                 elif step == "convert":
                     cmd = [python, os.path.join(ROOT, "recon", "batch.py"), "--data", data, "--kp", kp, "--out", sim, "--session", s, "--workers", str(workers), "--timeout", "5400", "--only-missing", "--calib_dir", calib_dir]
                     rc = 0 if dry_run else runner(cmd, os.path.join(ROOT, "recon"), env); print(" ".join(cmd)); record(s, step, rc)

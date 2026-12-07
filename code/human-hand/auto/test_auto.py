@@ -94,7 +94,7 @@ def test_full_cycle_parallel_and_idempotent(tmp_path, monkeypatch):
         return 0
     def many(jobs): batches.append(jobs); return [one(*job) for job in jobs]
     result = driver.cycle(d, k, s, sh, c, report=r, gpus=("3", "4"), sessions=["20261105"], runner=one, many_runner=many)
-    assert [x["step"] for x in result["actions"]] == ["kp", "kp", "calib", "convert", "report"]
+    assert [x["step"] for x in result["actions"]] == ["kp", "kp", "calib", "take_check", "convert", "report"]
     assert len(batches) == 1 and [j[2]["CUDA_VISIBLE_DEVICES"] for j in batches[0]] == ["3", "4"]
     assert (tmp_path / "SH" / "20261105" / "player__song.npz").exists()
     assert not driver.cycle(d, k, s, sh, c, report=r, gpus=("3", "4"), sessions=["20261105"], runner=one, many_runner=many)["actions"]

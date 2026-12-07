@@ -140,20 +140,41 @@ def _row(result):
     return values
 
 
+def load_overrides(calib_dir, session):
+    """<calib_dir>/<session>.takes.json (calib/take_check.py): {take id: {cam: calibration | null}} for takes where a
+    camera sat elsewhere than in the session calibration.  A calibration replaces the session one for that take;
+    null drops the camera for that take."""
+    p = os.path.join(calib_dir, f"{session}.takes.json")
+    return json.load(open(p))["takes"] if os.path.exists(p) else {}
+
+
+def write_take_calib(session_calib, ov, out_dir):
+    cal = json.loads(json.dumps(session_calib))
+    for c, v in ov.items():
+        if v is not None and c in cal["cams"]:
+            cal["cams"][c] = v
+    os.makedirs(out_dir, exist_ok=True); p = os.path.join(out_dir, "calib_take.json")
+    json.dump(cal, open(p, "w"), indent=1)
+    return p
+
+
 def run_batch(data_root, kp_root, out_root, session, workers=8, shard=0, nshard=1,
-              only_missing=False, timeout=1800, calib_dir=None):
+              only_missing=False, timeout=1800, calib_dir=None, redo_overrides=False):
     if not (0 <= shard < nshard):
         raise ValueError("shard must satisfy 0 <= shard < nshard")
     calib_dir = calib_dir or os.path.join(os.path.dirname(__file__), "..", "calib", "sessions")
     calib_path = os.path.join(calib_dir, f"{session}.json")
     with open(calib_path) as f:
-        calibrated = set(json.load(f)["cams"])
+        session_calib = json.load(f)
+    calibrated = set(session_calib["cams"])
+    overrides = load_overrides(calib_dir, session)
     results, jobs = [], []
     for number, (take_id, take_dir) in enumerate(discover(data_root, session)):
         if number % nshard != shard:
             continue
         out_dir = os.path.join(out_root, take_id)
-        if only_missing and os.path.exists(os.path.join(out_dir, "summary.json")) and os.path.exists(os.path.join(out_dir, "shadow.npz")) and os.path.exists(os.path.join(out_dir, "sim_data.npz")):
+        ov = overrides.get(take_id)
+        if only_missing and not (redo_overrides and ov) and os.path.exists(os.path.join(out_dir, "summary.json")) and os.path.exists(os.path.join(out_dir, "shadow.npz")) and os.path.exists(os.path.join(out_dir, "sim_data.npz")):
             results.append({"take id": take_id, "status": "skipped", "reason": "already complete"})
             continue
         mids = sorted(glob.glob(os.path.join(take_dir, "*.mid")))
@@ -161,9 +182,13 @@ def run_batch(data_root, kp_root, out_root, session, workers=8, shard=0, nshard=
             results.append(_skip(take_id, out_dir, "no .mid")); continue
         kp_dir = os.path.join(kp_root, take_id)
         cams = sorted(c for c in calibrated if os.path.exists(os.path.join(kp_dir, f"{c}.npz")))
+        take_calib = calib_path
+        if ov:
+            cams = [c for c in cams if ov.get(c, "keep") is not None]      # None: camera unusable in this take
+            take_calib = write_take_calib(session_calib, ov, out_dir)
         if len(cams) < 2:
             results.append(_skip(take_id, out_dir, "fewer than 2 calibrated cameras with kp")); continue
-        jobs.append((take_id, take_dir, kp_dir, out_dir, calib_path, cams, timeout))
+        jobs.append((take_id, take_dir, kp_dir, out_dir, take_calib, cams, timeout))
     if jobs:
         # fork makes the worker entrypoint import-free and lets tests replace the expensive stages.
         # Linux is the deployment target; macOS also supports fork for this CLI workload.
@@ -187,8 +212,9 @@ def main():
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshard", type=int, default=1)
     ap.add_argument("--only-missing", action="store_true"); ap.add_argument("--timeout", type=float, default=1800)
     ap.add_argument("--calib_dir", default=None, help="folder of <session>.json (default: calib/sessions in this repo)")
+    ap.add_argument("--redo_overrides", action="store_true", help="with --only-missing: redo takes listed in <session>.takes.json")
     a = ap.parse_args()
-    run_batch(a.data, a.kp, a.out, a.session, a.workers, a.shard, a.nshard, a.only_missing, a.timeout, a.calib_dir)
+    run_batch(a.data, a.kp, a.out, a.session, a.workers, a.shard, a.nshard, a.only_missing, a.timeout, a.calib_dir, a.redo_overrides)
 
 
 if __name__ == "__main__":
