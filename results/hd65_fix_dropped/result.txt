@@ -1,0 +1,44 @@
+non-ok takes before:
+20261125/未知_45.3秒 skipped fewer than 2 calibrated cameras with kp
+20261125/未知_50.6秒 skipped fewer than 2 calibrated cameras with kp
+20261125/未知_54.8秒 skipped fewer than 2 calibrated cameras with kp
+20261125/未知_59.9秒 skipped fewer than 2 calibrated cameras with kp
+20261202/车尔尼599_TIME_27S_TAKE_12 skipped fewer than 2 calibrated cameras with kp
+20261024 redo 0
+20261105 redo 0
+20261109 redo 0
+20261111 redo 0
+20261112 redo 0
+20261119 redo 0
+20261123 redo 0
+20261125 redo 4
+takes=118 ok=4 skipped=114 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 118 段，成功 118 段，失败 0 段。
+- 正常段：118 段，弹对率中位数 0.991，≥0.95 的 116 段，<0.90 的 1 段。
+20261126 redo 0
+20261202 redo 1
+takes=139 ok=1 skipped=138 failed=0 timeout=0
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: The DISPLAY environment variable is missing'
+  warnings.warn(message, GLFWError)
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+- 共 139 段，成功 139 段，失败 0 段。
+- 正常段：107 段，弹对率中位数 0.992，≥0.95 的 89 段，<0.90 的 8 段。
+20261203 redo 0
+non-ok takes after:
+medians:
+20261024 - 共 50 段，成功 50 段，失败 0 段。 - 正常段：50 段，弹对率中位数 0.981，≥0.95 的 28 段，<0.90 的 6 段。 
+20261105 - 共 104 段，成功 104 段，失败 0 段。 - 正常段：104 段，弹对率中位数 0.985，≥0.95 的 102 段，<0.90 的 0 段。 
+20261109 - 共 50 段，成功 50 段，失败 0 段。 - 正常段：50 段，弹对率中位数 0.996，≥0.95 的 48 段，<0.90 的 2 段。 
+20261111 - 共 92 段，成功 92 段，失败 0 段。 - 正常段：92 段，弹对率中位数 0.986，≥0.95 的 92 段，<0.90 的 0 段。 
+20261112 - 共 4 段，成功 4 段，失败 0 段。 - 正常段：4 段，弹对率中位数 0.904，≥0.95 的 0 段，<0.90 的 2 段。 
+20261119 - 共 128 段，成功 128 段，失败 0 段。 - 正常段：128 段，弹对率中位数 0.991，≥0.95 的 128 段，<0.90 的 0 段。 
+20261123 - 共 43 段，成功 43 段，失败 0 段。 - 正常段：43 段，弹对率中位数 0.991，≥0.95 的 40 段，<0.90 的 3 段。 
+20261125 - 共 118 段，成功 118 段，失败 0 段。 - 正常段：118 段，弹对率中位数 0.991，≥0.95 的 116 段，<0.90 的 1 段。 
+20261126 - 共 162 段，成功 162 段，失败 0 段。 - 正常段：162 段，弹对率中位数 0.986，≥0.95 的 155 段，<0.90 的 3 段。 
+20261202 - 共 139 段，成功 139 段，失败 0 段。 - 正常段：107 段，弹对率中位数 0.992，≥0.95 的 89 段，<0.90 的 8 段。 
+20261203 - 共 161 段，成功 161 段，失败 0 段。 - 正常段：161 段，弹对率中位数 0.980，≥0.95 的 151 段，<0.90 的 3 段。 
