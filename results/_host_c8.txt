@@ -1,16 +1,16 @@
-2026-12-07T23:53:34Z
- 23:53:34 up 104 days, 15:04,  0 users,  load average: 11.20, 13.01, 12.42
+2026-12-07T23:56:45Z
+ 23:56:45 up 104 days, 15:08,  0 users,  load average: 12.02, 12.66, 12.40
                total        used        free      shared  buff/cache   available
-Mem:            1007          98         399           0         509         902
+Mem:            1007          97         400           0         509         903
 gpfs_hdd         10T  6.5T  3.6T  65% /inspire/hdd/global_user/xuguangjun-253208580299
 128
-    542    20:45:45 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
-  10291    20:43:55 [python] <defunct>
- 529220       50:38 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
- 529221       50:38 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
- 529222       50:38 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
- 529223       50:38 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
- 529224       50:38 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
- 529225       50:38 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
- 529226       50:38 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
- 529227       50:38 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
+    542    20:48:56 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+  10291    20:47:06 [python] <defunct>
+ 529220       53:49 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
+ 529221       53:49 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
+ 529222       53:49 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
+ 529223       53:49 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
+ 529224       53:49 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
+ 529225       53:49 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
+ 529226       53:49 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
+ 529227       53:49 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py generate --run /inspire/hdd/global_use
