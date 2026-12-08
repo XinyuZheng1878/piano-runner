@@ -1,0 +1,114 @@
+{
+ "sessions": [
+  {
+   "session": "20261024",
+   "n_clean": 486,
+   "n_wrong": 0,
+   "clean_median": 0.534687340259552,
+   "wrong_median": null,
+   "sac_median": 10.240185737609863,
+   "auc_sac_vs_clean": 1.0
+  },
+  {
+   "session": "20261105",
+   "n_clean": 26,
+   "n_wrong": 641,
+   "clean_median": 0.5803873836994171,
+   "wrong_median": 0.5933817028999329,
+   "sac_median": 9.829005718231201,
+   "auc_sac_vs_clean": 1.0
+  },
+  {
+   "session": "20261109",
+   "n_clean": 21,
+   "n_wrong": 310,
+   "clean_median": 0.8149986267089844,
+   "wrong_median": 0.38823121786117554,
+   "sac_median": 9.80832290649414,
+   "auc_sac_vs_clean": 1.0
+  },
+  {
+   "session": "20261111",
+   "n_clean": 230,
+   "n_wrong": 400,
+   "clean_median": 0.4170190095901489,
+   "wrong_median": 0.5524914860725403,
+   "sac_median": 10.022975444793701,
+   "auc_sac_vs_clean": 1.0
+  },
+  {
+   "session": "20261112",
+   "n_clean": 81,
+   "n_wrong": 0,
+   "clean_median": 0.8015356659889221,
+   "wrong_median": null,
+   "sac_median": 9.869801044464111,
+   "auc_sac_vs_clean": 1.0
+  },
+  {
+   "session": "20261119",
+   "n_clean": 851,
+   "n_wrong": 0,
+   "clean_median": 0.4726354479789734,
+   "wrong_median": null,
+   "sac_median": 9.872669696807861,
+   "auc_sac_vs_clean": 1.0
+  },
+  {
+   "session": "20261123",
+   "n_clean": 265,
+   "n_wrong": 0,
+   "clean_median": 0.48912695050239563,
+   "wrong_median": null,
+   "sac_median": 9.952823638916016,
+   "auc_sac_vs_clean": 0.9943710691823899
+  },
+  {
+   "session": "20261125",
+   "n_clean": 787,
+   "n_wrong": 0,
+   "clean_median": 0.5072256922721863,
+   "wrong_median": null,
+   "sac_median": 9.942320823669434,
+   "auc_sac_vs_clean": 0.9981152054214316
+  },
+  {
+   "session": "20261126",
+   "n_clean": 1056,
+   "n_wrong": 0,
+   "clean_median": 0.4651588946580887,
+   "wrong_median": null,
+   "sac_median": 9.07276725769043,
+   "auc_sac_vs_clean": 1.0
+  },
+  {
+   "session": "20261202",
+   "n_clean": 506,
+   "n_wrong": 445,
+   "clean_median": 0.7570436596870422,
+   "wrong_median": 0.40707138180732727,
+   "sac_median": 9.82736587524414,
+   "auc_sac_vs_clean": 1.0
+  },
+  {
+   "session": "20261203",
+   "n_clean": 133,
+   "n_wrong": 877,
+   "clean_median": 0.7248214483261108,
+   "wrong_median": 0.7403663992881775,
+   "sac_median": 9.850101470947266,
+   "auc_sac_vs_clean": 1.0
+  }
+ ],
+ "pooled_auc_sac_vs_clean": 0.999312690161407,
+ "clean_median": 0.5008543431758881,
+ "sac_median": 9.850568771362305,
+ "wrong_median": 0.5922436118125916,
+ "every_session_sac_farther": true,
+ "passed": true,
+ "rule": "held-out clean human closer than SAC experts in every session, pooled AUC >= 0.9",
+ "win": 20,
+ "stride": 10,
+ "k": 5,
+ "n_ref": 20000
+}

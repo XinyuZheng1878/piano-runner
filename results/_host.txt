@@ -1,8 +1,12 @@
-2026-12-08T09:38:53Z
- 09:38:53 up 41 days, 23:16,  0 user,  load average: 3.91, 4.40, 4.46
+2026-12-08T09:40:06Z
+ 09:40:06 up 41 days, 23:17,  0 user,  load average: 3.73, 4.23, 4.39
                total        used        free      shared  buff/cache   available
-Mem:             503          75         100           0         329         427
+Mem:             503          77          99           0         329         425
 gpfs_hdd         10T  6.6T  3.5T  66% /inspire/hdd/global_user/xuguangjun-253208580299
 64
-    232  7-05:36:46 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
-2792030       00:05 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import torch; 
+    232  7-05:38:00 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+2797411       00:43 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore fb/track_human_rl
+2797733       00:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+2797734       00:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+2797735       00:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
+2797736       00:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multiproce
