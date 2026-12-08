@@ -1,0 +1,18 @@
+2026-12-08T09:13:41Z free cores 99.3
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261024: posture.tsv drops 0 wrong-posture takes, keeps 50
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261105: posture.tsv drops 100 wrong-posture takes, keeps 4
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261109: posture.tsv drops 48 wrong-posture takes, keeps 2
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261111: posture.tsv drops 59 wrong-posture takes, keeps 33
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261112: posture.tsv drops 0 wrong-posture takes, keeps 4
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261119: posture.tsv drops 0 wrong-posture takes, keeps 128
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261123: posture.tsv drops 0 wrong-posture takes, keeps 43
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261125: posture.tsv drops 0 wrong-posture takes, keeps 118
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261126: posture.tsv drops 0 wrong-posture takes, keeps 162
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261202: posture.tsv drops 70 wrong-posture takes, keeps 37
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261202_有误: posture.tsv drops 0 wrong-posture takes, keeps 32
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261203: posture.tsv drops 140 wrong-posture takes, keeps 21
+646 expert clips, train pool 374 clips, unseen eval 40 (pieces held out)
+experts: {'sac': 19680, 'human': 631479} windows, D human share 0.5, 417 wrong-posture takes dropped
+D features sac: q mean +0.424 sd 0.626, dq mean +0.034 sd 1.304, tip mean +0.218 sd 1.166, dtip mean -0.043 sd 1.310
+D features human: q mean +0.110 sd 0.167, dq mean +0.002 sd 0.329, tip mean +0.743 sd 1.374, dtip mean -0.001 sd 0.571
+{'steps': 14, 'min': 0.2, 'f1_seen': 0.0, 'f1_unseen': 0.0042, 'f1_train_track': 0.0} {'fb': nan, 'orth': nan, 'q_fb': nan, 'disc_loss': nan, 'disc_r': nan, 'key_r': nan} seen [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] unseen [0.065, 0.004, 0.003, 0.0, 0.0, 0.0, 0.0, 0.003, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.005, 0.0, 0.014, 0.022, 0.0, 0.0, 0.016, 0.0, 0.0, 0.0, 0.0, 0.0, 0
