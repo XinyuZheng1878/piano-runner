@@ -66,6 +66,7 @@ def build_args(argv=None):
     A("--tau-fb", type=float, default=0.01); A("--tau-critic", type=float, default=0.005)
     A("--pess-fb", type=float, default=0.0); A("--pess-actor", type=float, default=0.5); A("--pess-critic", type=float, default=0.5)
     A("--eval-every", type=int, default=500_000); A("--eval-unseen", type=int, default=10)
+    A("--eval-seen", type=int, default=12, help="seen-piece eval: the first N expert clips (in --experts order), so many planner demos do not swell eval")
     A("--eval-clips", default="", help="fixed held-out eval set (fb/make_eval_set.py json); its pieces are removed from the training pool")
     A("--eval-envs", type=int, default=14, help="eval workers (clips are played in turn)")
     A("--rollout-every", type=int, default=5_000_000, help="save the eval rollouts (hand state, keys) every this many steps")
@@ -636,7 +637,7 @@ def main(argv=None):
         unseen = [cand[i] for i in np.random.default_rng(0).choice(len(cand), min(a.eval_unseen, len(cand)), replace=False)]
     held = {c["file"] for c in unseen}
     pool = [c for c in clips if c["file"] not in held]
-    seen = [clips[i] for i in eclips]
+    seen = [clips[i] for i in dict.fromkeys(eclips)][:a.eval_seen]
     print(f"{len(efiles)} expert clips, train pool {len(pool)} clips, unseen eval {len(unseen)} (pieces held out)", flush=True)
 
     agent = Agent(a)
