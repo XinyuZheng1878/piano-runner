@@ -17,3 +17,26 @@ D features sac: q mean +0.424 sd 0.626, dq mean +0.034 sd 1.304, tip mean +0.218
 {'steps': 14, 'min': 0.3, 'f1_seen': 0.0, 'f1_unseen': 0.0042, 'f1_train_track': 0.0} {'fb': nan, 'orth': nan, 'q_fb': nan, 'disc_loss': nan, 'disc_r': nan, 'key_r': nan} seen [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] unseen [0.065, 0.004, 0.003, 0.0, 0.0, 0.0, 0.0, 0.003, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.005, 0.0, 0.014, 0.022, 0.0, 0.0, 0.016, 0.0, 0.0, 0.0, 0.0, 0.0, 0
 rc 0 2026-12-08T10:11:35Z
 == v1_gpubuf --buffer-device cuda 2026-12-08T10:11:35Z
+    self.d[key][idx.to(self.dev)] = torch.as_tensor(np.asarray(v)).reshape(k, -1).to(self.d[key].dtype).to(self.dev)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/torch/_tensor.py", line 1255, in __array__
+    return self.numpy()
+TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+rc 1 2026-12-08T10:11:54Z
+== v2_tf32 --buffer-device cuda --tf32 2026-12-08T10:11:54Z
+    self.d[key][idx.to(self.dev)] = torch.as_tensor(np.asarray(v)).reshape(k, -1).to(self.d[key].dtype).to(self.dev)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/torch/_tensor.py", line 1255, in __array__
+    return self.numpy()
+TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+rc 1 2026-12-08T10:12:12Z
+== v3_bf16 --buffer-device cuda --tf32 --amp bf16 2026-12-08T10:12:12Z
+    self.d[key][idx.to(self.dev)] = torch.as_tensor(np.asarray(v)).reshape(k, -1).to(self.d[key].dtype).to(self.dev)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/torch/_tensor.py", line 1255, in __array__
+    return self.numpy()
+TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+rc 1 2026-12-08T10:12:31Z
+== v4_compile --buffer-device cuda --tf32 --amp bf16 --compile 2026-12-08T10:12:31Z
+    self.d[key][idx.to(self.dev)] = torch.as_tensor(np.asarray(v)).reshape(k, -1).to(self.d[key].dtype).to(self.dev)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/torch/_tensor.py", line 1255, in __array__
+    return self.numpy()
+TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+rc 1 2026-12-08T10:13:32Z
