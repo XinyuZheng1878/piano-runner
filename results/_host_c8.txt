@@ -1,9 +1,8 @@
-2026-12-07T23:59:55Z
- 23:59:55 up 104 days, 15:11,  0 users,  load average: 6.75, 10.73, 11.74
+2026-12-08T00:03:07Z
+ 00:03:07 up 104 days, 15:14,  0 users,  load average: 2.04, 6.72, 9.99
                total        used        free      shared  buff/cache   available
-Mem:            1007          80         417           0         509         921
+Mem:            1007          79         418           0         509         922
 gpfs_hdd         10T  6.5T  3.6T  65% /inspire/hdd/global_user/xuguangjun-253208580299
 128
-    542    20:52:07 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
-  10291    20:50:17 [python] <defunct>
-1822973       00:09 python -u exps/lwm-supervised-coi/coi_stage2_timed/evaluate.py score-step --run /inspire/hdd/global_u
+    542    20:55:18 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allow-ro
+  10291    20:53:28 [python] <defunct>
