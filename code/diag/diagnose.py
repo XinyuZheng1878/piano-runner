@@ -61,6 +61,20 @@ def run(g, pl, tgt, mode):
     saved = (g.ARM_STEP, g.HAND_STEP)
     if mode == "nolim":
         g.ARM_STEP, g.HAND_STEP = 1e9, 1e9
+    orig_hook = task.before_substep
+    hands = (task.right_hand, task.left_hand)
+    base = [(g._env.physics.bind(h.actuators[:7]).gainprm[:, 0].copy(), g._env.physics.bind(h.actuators[:7]).biasprm[:, 2].copy()) for h in hands]
+
+    def hook(physics, action, rs):  # --kp-scale: stiffer arm servo (damping ratio kept); mode ideal: arm clamped to its targets
+        for h, (kp, kv) in zip(hands, base):
+            b = physics.bind(h.actuators[:7])
+            b.gainprm[:, 0] = kp * KP_SCALE; b.biasprm[:, 1] = -kp * KP_SCALE; b.biasprm[:, 2] = kv * np.sqrt(KP_SCALE)
+        orig_hook(physics, action, rs)
+        if mode == "ideal":
+            for h in hands:
+                physics.bind(h.joints[:7]).qpos = physics.bind(h.actuators[:7]).ctrl
+                physics.bind(h.joints[:7]).qvel = 0
+    task.before_substep = hook
     g.reset()
     L = dict(on=[], want=[], tips=[], cmd=[], depth=[])
     try:
@@ -80,6 +94,9 @@ def run(g, pl, tgt, mode):
                 break
     finally:
         g.ARM_STEP, g.HAND_STEP = saved
+        task.before_substep = orig_hook
+        for h, (kp, kv) in zip(hands, base):  # restore the stock arm gains
+            b = g._env.physics.bind(h.actuators[:7]); b.gainprm[:, 0] = kp; b.biasprm[:, 1] = -kp; b.biasprm[:, 2] = kv
     out = {k: np.array(v) if isinstance(v, list) else v for k, v in L.items()}
     # index logs like task._notes: reset already used the first frames (settle), pad them
     off = task._t_idx - len(L["on"]) if not L.get("physics_error") else 0
@@ -99,6 +116,7 @@ def fk_tip(pl, side, vec47, finger):
 
 
 a_planner = "plan"
+KP_SCALE = 1.0
 
 
 def analyse(pl, tgt, notes, L, mode):
@@ -258,10 +276,11 @@ def main(argv=None):
     ap.add_argument("--ik-press", action="store_true", help="IK for the pressed posture instead of the hover posture")
     ap.add_argument("--tag", default="")
     ap.add_argument("--planner", default="plan", help="plan (rm75-plan), plan2 (rm75-plan2) or plan3 (needs --targets)")
+    ap.add_argument("--kp-scale", type=float, default=1.0, help="multiply the arm servo stiffness (kv by its sqrt)")
     ap.add_argument("--targets", help="plan3: npz with the executed targets written by rm75-plan3/plan3.py")
     a = ap.parse_args(argv)
-    global a_planner
-    a_planner = a.planner
+    global a_planner, KP_SCALE
+    a_planner = a.planner; KP_SCALE = a.kp_scale
     if a.ik_w is not None:
         patch_ik(a.ik_w, a.ik_iters, a.ik_press)
     c = json.loads(a.song) if a.song else json.load(open(a.clips))["clips"][a.clip]
@@ -270,6 +289,10 @@ def main(argv=None):
     if a.planner == "plan2":
         import plan2 as Q
         pl = Q.Planner2(g); builder = Q.build
+    elif a.planner == "plan5":  # rm75-plan5 'fixed' (CONT+FEAS+HOLD defaults)
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "piano-runner/code/rm75-plan5"))
+        import plan5 as F
+        pl = F.Planner5(g); builder = F.build
     else:
         pl = P.Planner(g); builder = P.build
     kg = pl.ph.bind(pl.task.piano._key_geoms)
@@ -292,7 +315,9 @@ def main(argv=None):
         s["notes"] = len(r)
         print(name, json.dumps(s, ensure_ascii=False), flush=True)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    meta = dict(name=name, clip=c, notes_per_s=c.get("notes_per_s"))
+    meta = dict(name=name, clip=c, notes_per_s=c.get("notes_per_s"), kp_scale=KP_SCALE,
+                dropped={sd: info.get(sd + "_dropped") for sd in ("right", "left")},
+                infeasible={sd: info.get(sd + "_infeasible_moves") for sd in ("right", "left")})
     json.dump(dict(meta=meta, summary=summ, notes=rows), open(out / f"{name}.json", "w"), default=float)
 
 
