@@ -38,6 +38,8 @@ def build_args(argv=None):
     A = ap.add_argument
     A("--clips", required=True); A("--out", required=True)
     A("--experts", required=True, help="comma-separated dirs of expert .npz (SAC recordings and/or kinematic human data)")
+    A("--human-midi", default="", help="comma-separated dirs of human takes (Shadow npz + posture.tsv): their notes become extra practice pieces (rollouts only; D / experts unchanged)")
+    A("--human-frac", type=float, default=0.3, help="fraction of the rollout envs that play the human pieces (with --human-midi)")
     A("--disc-kin", action="store_true", help="discriminator sees only what kinematic (human) data has: no previous action, no sustain, keys as pressed / not pressed")
     A("--envs", type=int, default=64); A("--steps", type=int, default=30_000_000)
     A("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -416,6 +418,40 @@ def expert_files(dirs):
     return files
 
 
+def key_y():
+    """y of each key's centre in the sim (RoboPianist piano geometry; black keys within 0.5 mm)."""
+    blk = np.array([0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1])[np.arange(N_KEYS) % 12] == 1
+    y = -(52 * 0.0225 + 51 * 0.001) / 2 + 0.0225 / 2 + (np.cumsum(~blk) - 1) * 0.0235
+    return np.where(blk, y + 0.0235 / 2, y)
+
+
+def human_clips(dirs, min_notes=4, dt=0.05):
+    """Practice pieces from human recordings (Shadow-retargeted takes, see Experts' kinematic format): each 8 s
+    episode becomes a clip whose notes are the take's keys (runs of `ach` frames), each note's finger = the human
+    fingertip nearest to the key (in y) at its onset (obs fingertip order rh th..lf, lh th..lf = fingering 0..9).
+    Wrong-posture takes are dropped (posture.tsv). Only the notes are used: no human states or actions."""
+    ky = key_y(); clips = []
+    for f in expert_files(dirs):
+        d = np.load(f); ach = d["ach"] > 0.5; ep = d["ep"]; tips_y = d["obs"][:, 193:223].reshape(-1, 10, 3)[..., 1]
+        for e in np.unique(ep):
+            ix = np.where(ep == e)[0]; a = ach[ix]; m = len(ix)
+            on = a & ~np.r_[np.zeros((1, N_KEYS), bool), a[:-1]]     # onsets
+            notes = []
+            for t in range(m):
+                busy = set()
+                for k in np.where(on[t])[0]:
+                    end = t + 1
+                    while end < m and a[end, k] and not on[end, k]:
+                        end += 1
+                    order = np.argsort(np.abs(tips_y[ix[t]] - ky[k]))
+                    fg = next((int(i) for i in order if int(i) not in busy), -1); busy.add(fg)
+                    notes.append((k, t * dt + 1e-3, end * dt - 1e-3, fg))  # margins: the piano roll floors starts, ceils ends
+            if len(notes) >= min_notes:
+                clips.append(dict(file=f"human:{f.parent.name}/{f.stem}/{int(e)}", t0=0.0, t1=m * dt, n_notes=len(notes),
+                                  category="human", notes=np.array(notes, np.float32)))
+    return clips
+
+
 # ----------------------------------------------------------------------------------------------- main
 def main(argv=None):
     a = build_args(argv)
@@ -445,7 +481,11 @@ def main(argv=None):
     experts = Experts(efiles, a.seq, a.buffer_device)
     rb = Replay(a.buffer, a.z_dim, a.buffer_device)
     rng = np.random.default_rng(a.seed)
-    venv = VecPianoEnv([pool] * a.envs, seed=a.seed)
+    hum = human_clips(a.human_midi.split(",")) if a.human_midi else []
+    n_h = int(round(a.envs * a.human_frac)) if hum else 0
+    if hum:
+        print(f"human pieces: {len(hum)} clips, {sum(c['n_notes'] for c in hum)} notes, played by {n_h} of {a.envs} envs", flush=True)
+    venv = VecPianoEnv([pool] * (a.envs - n_h) + [hum] * n_h, seed=a.seed)
     ev = VecPianoEnv([[c] for c in seen + unseen], seed=10_000)
     st = venv.reset(); n = venv.n
     track = rng.random(n) < a.track_prob

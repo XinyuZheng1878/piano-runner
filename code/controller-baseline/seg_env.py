@@ -46,17 +46,28 @@ DEFAULT_WEIGHTS = dict(press=1.0, wrong_penalty=0.0, fingering=1.0, energy=1.0, 
 _PIECES = {}
 
 
-def _piece(fname):
+def _piece(fname, notes=None):
+    """notes: optional (n, 4) [key 0-87, start s, end s, finger 0-9 (rh 0-4, lh 5-9) or -1] - a piece that is not a
+    file (e.g. MIDI of a human recording); `fname` is then just its cache key."""
+    if fname not in _PIECES and notes is not None:
+        from note_seq.protobuf import music_pb2
+        seq = music_pb2.NoteSequence()
+        for k, t0, t1, f in np.asarray(notes, np.float64):
+            n = seq.notes.add(); n.pitch = int(k) + 21; n.velocity = 80
+            n.start_time = float(t0); n.end_time = float(t1); n.part = max(int(f), 0)
+        seq.total_time = float(np.max(np.asarray(notes)[:, 2])) if len(notes) else 0.0
+        _PIECES[fname] = midi_file.MidiFile(seq=seq)
     if fname not in _PIECES:
         # a PIG file name, or any piece name RoboPianist knows (e.g. "TwinkleTwinkleLittleStar")
         _PIECES[fname] = music.load(str(music._PIG_DIR / fname) if fname.endswith(".proto") else fname)
     return _PIECES[fname]
 
 
-def cut(fname, t0, t1, stretch=1.0):
+def cut(fname, t0, t1, stretch=1.0, notes=None):
     """Notes of `fname` starting in [t0, t1), shifted to start at 0 and cut at t1.
-    stretch > 1 plays the passage slower (every time is multiplied by it): slow practice."""
-    src = _piece(fname).seq
+    stretch > 1 plays the passage slower (every time is multiplied by it): slow practice.
+    notes: the piece's own notes when it is not a file (see _piece)."""
+    src = _piece(fname, notes).seq
     seq = copy.deepcopy(src); del seq.notes[:]; del seq.control_changes[:]
     for n in src.notes:
         if t0 <= n.start_time < t1:
@@ -87,13 +98,13 @@ class SegmentSampler:
         if self.sequential:  # evaluation: walk the list in order
             s = self.segments[self._i % len(self.segments)]; self._i += 1
             self.current = s
-            return cut(s["file"], s["t0"], s["t1"])
+            return cut(s["file"], s["t0"], s["t1"], notes=s.get("notes"))
         c = self.cats[random_state.choice(len(self.cats), p=self.p)]
         s = self.segments[self.by_cat[c][random_state.randint(len(self.by_cat[c]))]]
         self.current = s
         # practice aids (training only): start somewhere inside the passage; play it slower
         u = random_state.uniform(0.0, s["rand_start"]) if s.get("rand_start") else 0.0
-        return cut(s["file"], s["t0"] + u, s["t1"], s.get("stretch", 1.0))
+        return cut(s["file"], s["t0"] + u, s["t1"], s.get("stretch", 1.0), s.get("notes"))
 
 
 class SegmentTask(OmniPianoTask):
@@ -269,7 +280,7 @@ def make_seg_env(segments, seed=0, weights=None, category_weights=None, sampler=
 
     def build(_seed):
         task = SegmentTask(weights=weights, finger_ahead=finger_ahead, place_hands=place_hands, task_config=TaskVariantConfig(), robust_config=RobustConfig(),
-                           environment_noise_seed=None, midi=cut(s0["file"], s0["t0"], s0["t1"]),
+                           environment_noise_seed=None, midi=cut(s0["file"], s0["t0"], s0["t1"], notes=s0.get("notes")),
                            hand_specs=default_two_hand_specs(), trim_silence=False,
                            initial_buffer_time=lead, augmentations=[sampler], **task_kw)
         env = composer_utils.Environment(task=task, random_state=_seed, strip_singleton_obs_buffer_dim=True,
