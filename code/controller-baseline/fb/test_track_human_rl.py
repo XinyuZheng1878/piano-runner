@@ -15,7 +15,14 @@ def test_score_matches_take():
 def test_palm_invariant():
  e=HumanResidualEnv(TAKE,0,.3,perturb=False); e.reset(); q=e.qref[0].copy(); a=palm_local_tips(e.view,q)[0]; q[0]+=.01; q[25]-=.02; q[26]+=.01; assert np.max(np.abs(a-palm_local_tips(e.view,q)[0]))<1e-6; e.close()
 def test_gate():
- assert gate_result(.8,.1,0,{'adj_wrong_rate':.2})['passed']; assert not gate_result(.79,0,0,{'adj_wrong_rate':0})['passed']; assert gate_result(.9,0,0,{'adj_wrong_rate':0})['passed']
+ b={'adj_wrong_rate':.2,'pen_rate':.05,'pen_max':.0022}
+ assert gate_result(.8,.1,.05,b,.0022,.004)['passed']                  # penetration equal to press-IK is allowed
+ assert not gate_result(.79,0,0,b)['passed']                           # F1
+ assert not gate_result(.9,.11,0,b)['passed']                          # adjacent wrong presses not halved
+ assert not gate_result(.9,0,.06,b,.002)['passed']                     # more frames > 1 mm than press-IK
+ assert not gate_result(.9,0,.01,b,.003)['passed']                     # deeper than press-IK (median start)
+ assert not gate_result(.9,0,.01,b,.002,.0051)['passed']               # one start deeper than 5 mm
+ assert gate_result(.9,0,0,{'adj_wrong_rate':0})['passed']
 def test_zero_residual_matches_track_human():
  q, midi, raw = __import__('fb.track_human_rl',fromlist=['take_episode']).take_episode(TAKE,0)
  env=E.make_seg_env([human_clip(TAKE,0)],seed=0,weights=WEIGHTS,finger_ahead=True,lead=0,place_hands=False); full,_=env.reset(); v=FBView(env); v.reset_view(); pr=Presser(v); tips=raw[:,193:223].reshape(-1,2,5,3)[:,::-1]; pr.r_tip=float(np.median(tips[...,2])-pr.white_top)

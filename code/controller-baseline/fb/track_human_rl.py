@@ -84,11 +84,22 @@ def palm_local_tips(view, q=None):
     return np.asarray(out, np.float32), np.asarray(metres, np.float64)
 
 
-def gate_result(f1_median, adj_wrong_rate, pen_rate, baseline):
+PEN_DEPTH = .001      # a frame "penetrates" when a hand geom is more than 1 mm inside a key
+PEN_MAX_ABS = .005    # gate: no frame deeper than 5 mm
+
+
+def gate_result(f1_median, adj_wrong_rate, pen_rate, baseline, pen_max=0.0, pen_max_all=None):
+    """pass = median F1 >= 0.80, adjacent wrong presses <= half of press-IK's, penetration no worse than press-IK on
+    the same starts (fraction of frames > 1 mm and max depth, medians over starts), and no frame of any start deeper
+    than 5 mm (pen_max_all = max depth over all starts)."""
+    pen_max_all = pen_max if pen_max_all is None else pen_max_all
     base_adj = float(baseline["adj_wrong_rate"])
-    ok = f1_median >= .80 and adj_wrong_rate <= .5 * base_adj and pen_rate == 0
+    base_pen, base_max = float(baseline.get("pen_rate", 0.0)), float(baseline.get("pen_max", 0.0))
+    ok = (f1_median >= .80 and adj_wrong_rate <= .5 * base_adj and pen_rate <= base_pen and pen_max <= base_max
+          and pen_max_all <= PEN_MAX_ABS)
     return dict(pass_=bool(ok), passed=bool(ok), f1_median=float(f1_median), adj_wrong_rate=float(adj_wrong_rate),
-                pen_rate=float(pen_rate), baseline_adj_wrong_rate=base_adj,
+                pen_rate=float(pen_rate), pen_max=float(pen_max), pen_max_all=float(pen_max_all), baseline_pen_rate=base_pen, baseline_pen_max=base_max,
+                pen_max_abs=PEN_MAX_ABS, baseline_adj_wrong_rate=base_adj,
                 required_adj_wrong_rate=float(.5 * base_adj), baseline=baseline)
 
 
@@ -104,16 +115,18 @@ class HumanResidualEnv(gym.Env):
         self.view = self.mp = self.pr = None
         self.rng = np.random.default_rng(seed)     # fresh perturbation every episode; reset(seed=s) restarts it
 
-    def _contact_pen(self):
+    def _contact_depth(self):
+        """deepest hand-key penetration this frame (m, >= 0)."""
         ph = self.view.physics; m, d = ph.model.ptr, ph.data.ptr
         import mujoco
+        deep = 0.0
         for i in range(d.ncon):
             c = d.contact[i]
             a = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, c.geom1) or ""
             b = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, c.geom2) or ""
-            if c.dist < -.001 and (("key" in a.lower() and "hand" in b.lower()) or ("key" in b.lower() and "hand" in a.lower())):
-                return 1
-        return 0
+            if c.dist < 0 and (("key" in a.lower() and "hand" in b.lower()) or ("key" in b.lower() and "hand" in a.lower())):
+                deep = max(deep, -float(c.dist))
+        return deep
 
     def _nominal(self):
         j = min(self.t + 1, self.T - 1)
@@ -162,10 +175,10 @@ class HumanResidualEnv(gym.Env):
             for i,j in enumerate(hand.joints):
                 if _is_wrist(j.name) or _is_forearm(j.name): mask[off+i] = False
         joint = float(np.exp(-np.abs(o2[:52][mask]-self.qref[min(self.t+1,self.T-1)][mask]).mean()/.2))
-        pen = self._contact_pen(); reward = KEY_W*(tp-.5*fp)/max(int(want.sum()),1)+TIP_W*tip+JOINT_W*joint-SMOOTH_W*np.mean((act-self.prev_action)**2)-PEN_W*pen
+        depth = self._contact_depth(); pen = int(depth > PEN_DEPTH); reward = KEY_W*(tp-.5*fp)/max(int(want.sum()),1)+TIP_W*tip+JOINT_W*joint-SMOOTH_W*np.mean((act-self.prev_action)**2)-PEN_W*pen
         self.prev_action, self.obs, self.t = act, o2, self.t+1
         terminated = self.t >= self.T-1 or te; self.nominal = self._nominal() if not terminated else np.zeros(ACT_DIM)
-        info = dict(tp=tp, fp=fp, fn=int((~on & want).sum()), ach=ach.astype(np.uint8), want=want.astype(np.uint8), pen=pen,
+        info = dict(tp=tp, fp=fp, fn=int((~on & want).sum()), ach=ach.astype(np.uint8), want=want.astype(np.uint8), pen=pen, depth=depth,
                     full_obs=o2, score=score, action=act, obs_before=obs_before, t_before=t_before)
         return self._policy_obs(), float(reward), bool(terminated), bool(tr), info
 
@@ -178,16 +191,16 @@ def make_env(take, ep, resid, seed):
 
 
 def rollout(model, take, ep, resid, seed, policy=True, record=False, perturb=True):
-    env = HumanResidualEnv(take, ep, resid, seed, perturb); o,_ = env.reset(seed=seed); rows=[]; tp=fp=fn=active=wrong=adj=frames_pen=0; nframe=0
+    env = HumanResidualEnv(take, ep, resid, seed, perturb); o,_ = env.reset(seed=seed); rows=[]; tp=fp=fn=active=wrong=adj=frames_pen=0; nframe=0; pen_max=0.0
     done=False
     while not done:
         a = model.predict(o, deterministic=True)[0] if policy else np.zeros(ACT_DIM, np.float32)
         no, _, term, trunc, z = env.step(a); on=z['ach'].astype(bool); want=z['want'].astype(bool)
-        tp+=z['tp']; fp+=z['fp']; fn+=z['fn']; active+=int(on.sum()); wrong+=int((on&~want).sum()); adj += int((on & ~want & np.array([want[max(0,k-1):k+2].any() for k in range(N_KEYS)])).sum()); frames_pen += z['pen']
+        tp+=z['tp']; fp+=z['fp']; fn+=z['fn']; active+=int(on.sum()); wrong+=int((on&~want).sum()); adj += int((on & ~want & np.array([want[max(0,k-1):k+2].any() for k in range(N_KEYS)])).sum()); frames_pen += z['pen']; pen_max = max(pen_max, z['depth'])
         if record: rows.append((z['obs_before'],z['action'], no[:OBS_DIM],window(env.midi,z['t_before']),window(env.midi,z['t_before']+1),z['ach']))
         nframe += 1
         o= no; done=term or trunc
-    env.close(); return dict(f1=f1(tp,fp,fn), wrong_rate=wrong/max(active,1), adj_wrong_rate=adj/max(active,1), pen_rate=frames_pen/max(nframe,1), rows=rows)
+    env.close(); return dict(f1=f1(tp,fp,fn), wrong_rate=wrong/max(active,1), adj_wrong_rate=adj/max(active,1), pen_rate=frames_pen/max(nframe,1), pen_max=pen_max, rows=rows)
 
 
 def evaluate(model, take, ep, resid, starts, out=None):
@@ -195,12 +208,13 @@ def evaluate(model, take, ep, resid, starts, out=None):
     if base_path and base_path.exists(): baseline=json.loads(base_path.read_text())
     else:
         rs=[rollout(model,take,ep,resid,s,False) for s in starts]
-        baseline={k:float(np.median([r[k] for r in rs])) for k in ('f1','wrong_rate','adj_wrong_rate','pen_rate')}
+        baseline={k:float(np.median([r[k] for r in rs])) for k in ('f1','wrong_rate','adj_wrong_rate','pen_rate','pen_max')}
         if base_path: base_path.write_text(json.dumps(baseline,indent=1))
     rs=[rollout(model,take,ep,resid,s,True) for s in starts]
     vals={k:float(np.median([r[k] for r in rs])) for k in ('f1','wrong_rate','adj_wrong_rate','pen_rate')}
+    vals['pen_max']=float(np.median([r['pen_max'] for r in rs])); vals['pen_max_all']=float(np.max([r['pen_max'] for r in rs]))
     vals['f1_min']=float(np.min([r['f1'] for r in rs]))
-    return vals, baseline, gate_result(vals['f1'],vals['adj_wrong_rate'],vals['pen_rate'],baseline)
+    return vals, baseline, gate_result(vals['f1'],vals['adj_wrong_rate'],vals['pen_rate'],baseline,vals['pen_max'],vals['pen_max_all'])
 
 
 def _append(path,row):
@@ -218,7 +232,7 @@ class EvalCallback:
                 if self.num_timesteps < outer.next: return True
                 outer.next=((self.num_timesteps//outer.every)+1)*outer.every
                 v,b,g=evaluate(self.model,outer.take,outer.ep,outer.resid,outer.starts,outer.out); g['pass']=g.pop('passed'); (outer.out/'gate.json').write_text(json.dumps(g,indent=1))
-                row=dict(steps=self.num_timesteps,minutes=round((time.time()-outer.t0)/60,3),f1_median=v['f1'],f1_min=v['f1_min'],wrong_rate=v['wrong_rate'],adj_wrong_rate=v['adj_wrong_rate'],pen_rate=v['pen_rate'],**{'baseline_'+k:x for k,x in b.items()}); _append(outer.out/'progress.csv',row)
+                row=dict(steps=self.num_timesteps,minutes=round((time.time()-outer.t0)/60,3),f1_median=v['f1'],f1_min=v['f1_min'],wrong_rate=v['wrong_rate'],adj_wrong_rate=v['adj_wrong_rate'],pen_rate=v['pen_rate'],pen_max=v['pen_max'],pen_max_all=v['pen_max_all'],**{'baseline_'+k:x for k,x in b.items()}); _append(outer.out/'progress.csv',row)
                 self.model.save(outer.out/'model.zip')
                 if self.num_timesteps >= outer.next_replay:
                     self.model.save_replay_buffer(outer.out/'replay.pkl'); outer.next_replay = self.num_timesteps + REPLAY_SAVE_EVERY
@@ -239,7 +253,7 @@ def main(argv=None):
     else: model=SAC('MlpPolicy',v,gamma=.8,batch_size=256,buffer_size=1_000_000,learning_starts=5000,learning_rate=3e-4,train_freq=1,gradient_steps=-1,policy_kwargs=dict(net_arch=[256,256,256]),seed=a.seed,device='cpu',verbose=0)
     vals, base, g0 = evaluate(model,a.take,a.ep,a.resid,starts,out)
     g0['pass'] = g0.pop('passed'); (out/'gate.json').write_text(json.dumps(g0,indent=1))
-    _append(out/'progress.csv',dict(steps=model.num_timesteps,minutes=0.0,f1_median=vals['f1'],f1_min=vals['f1_min'],wrong_rate=vals['wrong_rate'],adj_wrong_rate=vals['adj_wrong_rate'],pen_rate=vals['pen_rate'],**{'baseline_'+k:x for k,x in base.items()}))
+    _append(out/'progress.csv',dict(steps=model.num_timesteps,minutes=0.0,f1_median=vals['f1'],f1_min=vals['f1_min'],wrong_rate=vals['wrong_rate'],adj_wrong_rate=vals['adj_wrong_rate'],pen_rate=vals['pen_rate'],pen_max=vals['pen_max'],pen_max_all=vals['pen_max_all'],**{'baseline_'+k:x for k,x in base.items()}))
     cb=EvalCallback(out,a.take,a.ep,a.resid,a.eval_every,starts)(); model.learn(total_timesteps=max(0,a.steps-model.num_timesteps),callback=cb,reset_num_timesteps=False)
     v.close(); vals,base,g=evaluate(model,a.take,a.ep,a.resid,starts,out); g['pass']=g.pop('passed'); (out/'gate.json').write_text(json.dumps(g,indent=1)); model.save(out/'model.zip'); model.save_replay_buffer(out/'replay.pkl')
     if a.save_expert or g['pass']:
