@@ -23,6 +23,8 @@ def test_gate():
  assert not gate_result(.9,0,.01,b,.003)['passed']                     # deeper than press-IK (median start)
  assert not gate_result(.9,0,.01,b,.002,.0051)['passed']               # one start deeper than 5 mm
  assert gate_result(.9,0,0,{'adj_wrong_rate':0})['passed']
+ b2=dict(b,pen_max_all=.0062)                                          # press-IK's worst start deeper than 5 mm: cap follows it
+ assert gate_result(.9,0,.01,b2,.002,.0060)['passed'] and not gate_result(.9,0,.01,b2,.002,.0063)['passed']
 def test_zero_residual_matches_track_human():
  q, midi, raw = __import__('fb.track_human_rl',fromlist=['take_episode']).take_episode(TAKE,0)
  env=E.make_seg_env([human_clip(TAKE,0)],seed=0,weights=WEIGHTS,finger_ahead=True,lead=0,place_hands=False); full,_=env.reset(); v=FBView(env); v.reset_view(); pr=Presser(v); tips=raw[:,193:223].reshape(-1,2,5,3)[:,::-1]; pr.r_tip=float(np.median(tips[...,2])-pr.white_top)

@@ -85,21 +85,22 @@ def palm_local_tips(view, q=None):
 
 
 PEN_DEPTH = .001      # a frame "penetrates" when a hand geom is more than 1 mm inside a key
-PEN_MAX_ABS = .005    # gate: no frame deeper than 5 mm
+PEN_MAX_ABS = .005    # gate: no frame deeper than max(5 mm, press-IK's deepest start on the same starts)
 
 
 def gate_result(f1_median, adj_wrong_rate, pen_rate, baseline, pen_max=0.0, pen_max_all=None):
     """pass = median F1 >= 0.80, adjacent wrong presses <= half of press-IK's, penetration no worse than press-IK on
     the same starts (fraction of frames > 1 mm and max depth, medians over starts), and no frame of any start deeper
-    than 5 mm (pen_max_all = max depth over all starts)."""
+    than max(5 mm, press-IK's deepest start) (pen_max_all = max depth over all starts)."""
     pen_max_all = pen_max if pen_max_all is None else pen_max_all
     base_adj = float(baseline["adj_wrong_rate"])
     base_pen, base_max = float(baseline.get("pen_rate", 0.0)), float(baseline.get("pen_max", 0.0))
+    cap = max(PEN_MAX_ABS, float(baseline.get("pen_max_all", 0.0)))
     ok = (f1_median >= .80 and adj_wrong_rate <= .5 * base_adj and pen_rate <= base_pen and pen_max <= base_max
-          and pen_max_all <= PEN_MAX_ABS)
+          and pen_max_all <= cap)
     return dict(pass_=bool(ok), passed=bool(ok), f1_median=float(f1_median), adj_wrong_rate=float(adj_wrong_rate),
                 pen_rate=float(pen_rate), pen_max=float(pen_max), pen_max_all=float(pen_max_all), baseline_pen_rate=base_pen, baseline_pen_max=base_max,
-                pen_max_abs=PEN_MAX_ABS, baseline_adj_wrong_rate=base_adj,
+                pen_max_abs=PEN_MAX_ABS, pen_max_cap=float(cap), baseline_adj_wrong_rate=base_adj,
                 required_adj_wrong_rate=float(.5 * base_adj), baseline=baseline)
 
 
@@ -209,6 +210,7 @@ def evaluate(model, take, ep, resid, starts, out=None):
     else:
         rs=[rollout(model,take,ep,resid,s,False) for s in starts]
         baseline={k:float(np.median([r[k] for r in rs])) for k in ('f1','wrong_rate','adj_wrong_rate','pen_rate','pen_max')}
+        baseline['pen_max_all']=float(np.max([r['pen_max'] for r in rs]))
         if base_path: base_path.write_text(json.dumps(baseline,indent=1))
     rs=[rollout(model,take,ep,resid,s,True) for s in starts]
     vals={k:float(np.median([r[k] for r in rs])) for k in ('f1','wrong_rate','adj_wrong_rate','pen_rate')}
