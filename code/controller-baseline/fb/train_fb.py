@@ -354,7 +354,8 @@ class Replay:
     def add(self, **kw):
         k = len(kw["obs"]); idx = (torch.arange(k) + self.i) % self.cap
         for key, v in kw.items():
-            self.d[key][idx.to(self.dev)] = torch.as_tensor(np.asarray(v)).reshape(k, -1).to(self.d[key].dtype).to(self.dev)
+            v = v if torch.is_tensor(v) else torch.as_tensor(np.asarray(v))   # z may already be a (GPU) tensor
+            self.d[key][idx.to(self.dev)] = v.reshape(k, -1).to(self.dev, self.d[key].dtype)
         self.i = (self.i + k) % self.cap; self.n = min(self.n + k, self.cap)
 
     def sample(self, b, dev):

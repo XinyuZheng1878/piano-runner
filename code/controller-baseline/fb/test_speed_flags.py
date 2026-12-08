@@ -43,3 +43,11 @@ def test_compile_matches():
     for x, y in zip(l0, l2):
         for k in x:
             assert abs(x[k] - y[k]) <= 1e-3 * abs(x[k]) + 1e-4, (k, x[k], y[k])
+
+
+def test_replay_add_accepts_tensors():
+    rb = T.Replay(16, 8, "cpu"); n = 4
+    rb.add(obs=np.zeros((n, OBS_DIM), np.float32), next_obs=np.zeros((n, OBS_DIM), np.float32), action=np.zeros((n, T.ACT_DIM)),
+           ach=np.zeros((n, N_KEYS)), score=np.zeros((n, LOOK, N_KEYS)), next_score=np.zeros((n, LOOK, N_KEYS)),
+           z=torch.ones(n, 8), term=np.zeros((n, 1)), trk=np.ones((n, 1)))
+    assert rb.n == n and float(rb.d["z"][:n].sum()) == n * 8
