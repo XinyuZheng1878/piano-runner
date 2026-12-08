@@ -42,6 +42,7 @@ def build_args(argv=None):
     A("--human-frac", type=float, default=0.3, help="fraction of the rollout envs that play the human pieces (with --human-midi)")
     A("--disc-relative", action="store_true", help="D sees only hand shape: finger joints, their change, palm-frame fingertips (fb/hand_fk.py); no keys, wrist, forearm, actions")
     A("--human-balance", type=float, default=-1.0, help="fraction of D's expert samples from human (action-free) files; <0 = uniform over all expert frames")
+    A("--d-exclude", default="", help="comma-separated expert dirs (subset of --experts) used only as action transitions in FB batches, never as D expert samples")
     A("--disc-kin", action="store_true", help="discriminator sees only what kinematic (human) data has: no previous action, no sustain, keys as pressed / not pressed")
     A("--envs", type=int, default=64); A("--steps", type=int, default=30_000_000)
     A("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -381,7 +382,8 @@ class Experts:
     A dir's posture.tsv, if present, removes its wrong-posture takes (see expert_files).
     """
 
-    def __init__(self, files, L, device, human_balance=-1.0):
+    def __init__(self, files, L, device, human_balance=-1.0, d_skip_dirs=()):
+        d_skip = {Path(x).resolve() for x in d_skip_dirs}
         O, A, S, starts, src = [], [], [], [], []; off = 0; self.audit = []
         T = {k: [] for k in ("idx", "next_obs", "next_score", "act")}
         for f in files:
@@ -409,11 +411,14 @@ class Experts:
                 T["idx"].append(off + np.arange(n)); T["next_obs"].append(d["next_obs"].astype(np.float32))
                 T["next_score"].append(ns.astype(np.uint8)); T["act"].append(d["act"].astype(np.float32))
             human = "act" not in d.files; n0 = len(starts)
-            for e in np.unique(ep):
+            d_only = Path(f).resolve().parent in d_skip   # --d-exclude: action transitions only, never a D expert sample
+            assert not (d_only and human), f"{f}: --d-exclude needs action-labelled files"
+            for e in ([] if d_only else np.unique(ep)):
                 ix = np.where(ep == e)[0]
                 starts += list(off + ix[: max(0, len(ix) - L + 1)])  # windows that stay inside the episode
             src += [int(human)] * (len(starts) - n0)
-            self.audit.append(dict(file=str(f), source="human" if human else "sac", frames=int(n), windows=len(starts) - n0))
+            self.audit.append(dict(file=str(f), source="human" if human else ("act_only" if d_only else "sac"), frames=int(n),
+                                   windows=len(starts) - n0))
             off += n
         t = lambda x, dt: torch.as_tensor(np.concatenate(x)).to(dt).to(device)
         self.obs, self.ach, self.score = t(O, torch.float32), t(A, torch.float32), t(S, torch.uint8)
@@ -646,13 +651,13 @@ def main(argv=None):
         print("resumed at", t0)
     else:
         t0 = 0
-    experts = Experts(efiles, a.seq, a.buffer_device, a.human_balance)
+    experts = Experts(efiles, a.seq, a.buffer_device, a.human_balance, [x for x in a.d_exclude.split(",") if x])
     json.dump(dict(kept=experts.audit, dropped_wrong_posture=dropped, source_windows=experts.source_windows,
                    human_balance=a.human_balance if experts.pools is not None else None), open(out / "experts.json", "w"), indent=1)
     print(f"experts: {experts.source_windows} windows, D human share "
           f"{a.human_balance if experts.pools is not None else 'uniform'}, {len(dropped)} wrong-posture takes dropped", flush=True)
     if a.disc_relative:  # D input check: finite, and scale of each feature block per expert source
-        src = np.array([0 if x["source"] == "sac" else 1 for x in experts.audit for _ in range(x["frames"])])
+        src = np.array([{"sac": 0, "human": 1}.get(x["source"], 2) for x in experts.audit for _ in range(x["frames"])])
         rs = np.random.default_rng(0); blocks = dict(q=slice(0, 22), dq=slice(22, 44), tip=slice(44, 59), dtip=slice(59, 74))
         for sv, name in ((0, "sac"), (1, "human")):
             ix = np.where(src == sv)[0]

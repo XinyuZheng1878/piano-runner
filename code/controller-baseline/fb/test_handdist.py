@@ -34,3 +34,10 @@ def test_check_and_score(tmp_path):
                          tmp_path / "s.json")
     assert res["a"][5000000]["human_dist"] < res["b"][5000000]["human_dist"]
     assert res["paired"][5000000]["human_dist"]["diff"] < 0 and json.loads((tmp_path / "s.json").read_text())
+
+
+def test_score_experts(tmp_path):
+    hum, ex, z = _dirs(tmp_path)
+    handdist.check(hum, [ex], tmp_path / "c.json", tmp_path / "ref.npz")
+    r = handdist.score_experts(tmp_path / "ref.npz", {"sac": [ex], "human": [hum[0]]}, tmp_path / "e.json")
+    assert r["sac"]["all_median"] > r["human"]["all_median"] and r["sac"]["n_episodes"] >= 1

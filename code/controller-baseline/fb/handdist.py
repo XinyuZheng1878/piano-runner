@@ -172,13 +172,36 @@ def score(ref_path, runs, out):
     return res
 
 
+def score_experts(ref_path, groups, out):
+    """groups: {name: [dir, ...]} of expert .npz (record_expert / record_planner / human) -> per episode distance
+    (overall, posture, motion) and per group medians."""
+    ref, fk, res = load_reference(ref_path), HandFK.from_env(), {}
+    for name, dirs in groups.items():
+        rows = []
+        for d in dirs:
+            for p in sorted(Path(d).glob("*.npz")):
+                z = np.load(p)
+                for e, w in zip(np.unique(z["ep"]), episode_windows(fk, z["obs"], z["ep"])):
+                    rows.append(dict(file=p.name, ep=int(e), **{b: ref.clip_score(w, b) for b in BLOCKS}))
+        res[name] = dict(n_episodes=len(rows), **{f"{b}_median": float(np.median([r[b] for r in rows])) for b in BLOCKS},
+                         **{f"{b}_q25_q75": [float(np.quantile([r[b] for r in rows], q)) for q in (.25, .75)] for b in BLOCKS},
+                         episodes=rows)
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "episodes"} for k, v in res.items()}, indent=1))
+    return res
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--human", required=True); c.add_argument("--experts", required=True)
     c.add_argument("--out", required=True); c.add_argument("--model")
     s = sub.add_parser("score"); s.add_argument("--ref", required=True); s.add_argument("--out", required=True)
     s.add_argument("--run", action="append", required=True, help="name=rollout.npz,rollout.npz,...")
+    e = sub.add_parser("experts"); e.add_argument("--ref", required=True); e.add_argument("--out", required=True)
+    e.add_argument("--group", action="append", required=True, help="name=dir,dir,...")
     a = ap.parse_args(argv)
+    if a.cmd == "experts":
+        score_experts(a.ref, {g.split("=", 1)[0]: g.split("=", 1)[1].split(",") for g in a.group}, a.out); return
     if a.cmd == "check":
         r = check([Path(x) for x in a.human.split(",") if x], [Path(x) for x in a.experts.split(",") if x], a.out, a.model)
         print(json.dumps({k: v for k, v in r.items() if k != "sessions"}, ensure_ascii=False, indent=1))
