@@ -71,7 +71,10 @@ def build_args(argv=None):
     A("--rollout-every", type=int, default=5_000_000, help="save the eval rollouts (hand state, keys) every this many steps")
     A("--profile-every", type=int, default=100_000, help="write a wall-time breakdown to profile.csv every this many steps")
     A("--save-every", type=int, default=1_000_000); A("--seed", type=int, default=0)
-    A("--torch-threads", type=int, default=8); A("--compile", action="store_true")
+    A("--torch-threads", type=int, default=8)
+    A("--compile", action="store_true", help="torch.compile the F / B / actor / critic forwards (not D: its gradient penalty needs double backward)")
+    A("--amp", default="none", choices=["none", "bf16"], help="bf16 autocast inside the network forwards; losses, FK, solves stay fp32")
+    A("--tf32", action="store_true", help="allow TF32 for fp32 matmuls on CUDA")
     return ap.parse_args(argv)
 
 
@@ -122,6 +125,33 @@ class Agent:
         self.off = 1 - torch.eye(n, device=dev); self.off_sum = self.off.sum()
         w = torch.tensor([a.lam ** k for k in range(a.seq)], device=dev)
         self.win_w = w / w.sum()
+        self._speed()
+
+    def _speed(self):
+        """--amp / --compile: patch the forwards in place (state_dict keys unchanged). Every patched forward returns
+        fp32, so all loss arithmetic stays fp32."""
+        a = self.a
+        if a.amp == "none" and not a.compile:
+            return
+        dt = "cuda" if str(a.device).startswith("cuda") else "cpu"
+
+        def wrap(obj, name, comp):
+            fn = getattr(obj, name)
+            if comp:
+                fn = torch.compile(fn, dynamic=False)
+            if a.amp == "bf16":
+                inner = fn
+
+                def fn(*x, **k):
+                    with torch.autocast(dt, dtype=torch.bfloat16):
+                        out = inner(*x, **k)
+                    return out.float()
+            setattr(obj, name, fn)
+        for m in (self.F, self.B, self.Q, self.QA, self.Ft, self.Bt, self.Qt, self.QAt):
+            wrap(m, "forward", a.compile)
+        for m in (self.pi.embed_z, self.pi.embed_s, self.pi.policy):
+            wrap(m, "forward", a.compile)
+        wrap(self.D, "compute_logits", False)
 
     def d_norm(self, f, update=False):
         """--disc-relative D input: running-normalised hand-shape features (fb/hand_fk.py)."""
@@ -306,6 +336,7 @@ class Agent:
         for k, v in sd.items():
             getattr(self, k).load_state_dict(v)
         if "Bt" not in sd:  # old checkpoints: targets start from the loaded nets
+            assert self.a.amp == "none" and not self.a.compile, "old checkpoint + --amp/--compile: targets would share patched forwards"
             self.Bt, self.Ft, self.Qt, self.QAt = (copy.deepcopy(x) for x in (self.B, self.F, self.Q, self.QA))
 
 
@@ -586,6 +617,8 @@ def human_clips(dirs, min_notes=4):
 def main(argv=None):
     a = build_args(argv)
     torch.manual_seed(a.seed); np.random.seed(a.seed); torch.set_num_threads(a.torch_threads)
+    if a.tf32:
+        torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     json.dump(vars(a), open(out / "config.json", "w"), indent=1)
     clips = json.load(open(a.clips))["clips"]
