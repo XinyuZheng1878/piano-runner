@@ -24,6 +24,12 @@ from fb.hand_fk import HandFK
 from fb.handlike import _windows, load_human, motion_metrics
 
 WIN, STRIDE, K, N_REF = 20, 10, 5, 20000
+# window columns (mean block then std block of the 148 per-frame features; per hand q 0:22, dq 22:44, tip 44:59, dtip 59:74)
+_F = [(h * 74 + lo, h * 74 + hi) for h in range(2) for lo, hi in ((0, 22), (44, 59))]          # posture: q, palm tips
+_M = [(h * 74 + lo, h * 74 + hi) for h in range(2) for lo, hi in ((22, 44), (59, 74))]         # motion: dq, tip change
+BLOCKS = {"all": None,
+          "posture": np.concatenate([np.arange(o + lo, o + hi) for o in (0, 148) for lo, hi in _F]),
+          "motion": np.concatenate([np.arange(o + lo, o + hi) for o in (0, 148) for lo, hi in _M])}
 
 
 def episode_windows(fk, obs, ep, win=WIN, stride=STRIDE):
@@ -45,18 +51,21 @@ class Reference:
             x = x[np.random.default_rng(seed).choice(len(x), n_ref, replace=False)]
         self.x = torch.as_tensor((x - self.mean) / self.std, dtype=torch.float32)
 
-    def dist(self, w, k=K):
-        """windows (n, d) -> (n,) mean distance to the k nearest reference windows / sqrt(d)."""
+    def dist(self, w, k=K, cols=None):
+        """windows (n, d) -> (n,) mean distance to the k nearest reference windows / sqrt(d), on columns cols."""
         z = torch.as_tensor((np.asarray(w, np.float64) - self.mean) / self.std, dtype=torch.float32)
         z = torch.nan_to_num(z, nan=0.0, posinf=50.0, neginf=-50.0)
+        x = self.x
+        if cols is not None:
+            c = torch.as_tensor(cols); z, x = z[:, c], x[:, c]
         out = []
         for i in range(0, len(z), 2000):
-            d = torch.cdist(z[i:i + 2000], self.x)
+            d = torch.cdist(z[i:i + 2000], x)
             out.append(d.topk(k, largest=False).values.mean(1))
         return (torch.cat(out) / np.sqrt(z.shape[1])).numpy()
 
-    def clip_score(self, w):
-        return float(np.median(self.dist(w)))
+    def clip_score(self, w, block="all"):
+        return float(np.median(self.dist(w, cols=BLOCKS[block])))
 
 
 def _session(path):
@@ -89,20 +98,26 @@ def check(human_dirs, expert_dirs, out, model_out=None):
         for p in sorted(Path(d).glob("*.npz")):
             z = np.load(p); sac += episode_windows(fk, z["obs"], z["ep"])
     sessions = sorted({s for s, l, _ in rows if l == 0})
-    report, all_h, all_s, all_wrong = [], [], [], []
+    report = []; pool = {b: ([], [], []) for b in BLOCKS}
     for s in sessions:
-        ref = Reference(np.concatenate([w for ss, l, w in rows if l == 0 and ss != s]))
-        h = [ref.clip_score(w) for ss, l, w in rows if l == 0 and ss == s]
-        wr = [ref.clip_score(w) for ss, l, w in rows if l == 1 and ss == s]
-        r = [ref.clip_score(w) for w in sac]
-        report.append(dict(session=s, n_clean=len(h), n_wrong=len(wr), clean_median=float(np.median(h)),
-                           wrong_median=float(np.median(wr)) if wr else None, sac_median=float(np.median(r)),
-                           auc_sac_vs_clean=_auc(h, r)))
-        all_h += h; all_s += r; all_wrong += wr
+        ref = Reference(np.concatenate([w for ss, l, w in rows if l == 0 and ss != s])); row = dict(session=s)
+        for b in BLOCKS:
+            h = [ref.clip_score(w, b) for ss, l, w in rows if l == 0 and ss == s]
+            wr = [ref.clip_score(w, b) for ss, l, w in rows if l == 1 and ss == s]
+            r = [ref.clip_score(w, b) for w in sac]
+            sfx = "" if b == "all" else "_" + b
+            row.update({"n_clean": len(h), "n_wrong": len(wr), "clean_median" + sfx: float(np.median(h)),
+                        "wrong_median" + sfx: float(np.median(wr)) if wr else None, "sac_median" + sfx: float(np.median(r)),
+                        "auc_sac_vs_clean" + sfx: _auc(h, r)})
+            pool[b][0].extend(h); pool[b][1].extend(r); pool[b][2].extend(wr)
+        report.append(row)
     ok = all(x["sac_median"] > x["clean_median"] for x in report)
-    pooled = _auc(all_h, all_s)
-    res = dict(sessions=report, pooled_auc_sac_vs_clean=pooled, clean_median=float(np.median(all_h)),
-               sac_median=float(np.median(all_s)), wrong_median=float(np.median(all_wrong)) if all_wrong else None,
+    pooled = _auc(pool["all"][0], pool["all"][1])
+    blocks = {b: dict(pooled_auc_sac_vs_clean=_auc(h, r), clean_median=float(np.median(h)), sac_median=float(np.median(r)),
+                      wrong_median=float(np.median(wr)) if wr else None, auc_wrong_vs_clean=_auc(h, wr) if wr else None)
+              for b, (h, r, wr) in pool.items()}
+    res = dict(sessions=report, pooled_auc_sac_vs_clean=pooled, blocks=blocks, clean_median=blocks["all"]["clean_median"],
+               sac_median=blocks["all"]["sac_median"], wrong_median=blocks["all"]["wrong_median"],
                every_session_sac_farther=ok, passed=bool(ok and pooled >= .9),
                rule="held-out clean human closer than SAC experts in every session, pooled AUC >= 0.9",
                win=WIN, stride=STRIDE, k=K, n_ref=N_REF)
@@ -126,11 +141,12 @@ def score_rollout(ref, fk, path):
         w = episode_windows(fk, obs, np.zeros(len(obs), int))[0]
         wr, ar, jerk = motion_metrics(obs, ach, want)
         out.append(dict(clip=i, file=str(name), split="seen" if i < n_seen else "unseen",
-                        human_dist=ref.clip_score(w), wrong_rate=wr, adj_wrong_rate=ar, jerk=jerk))
+                        human_dist=ref.clip_score(w), human_dist_posture=ref.clip_score(w, "posture"),
+                        human_dist_motion=ref.clip_score(w, "motion"), wrong_rate=wr, adj_wrong_rate=ar, jerk=jerk))
     return out
 
 
-KEYS = ("human_dist", "wrong_rate", "adj_wrong_rate", "jerk")
+KEYS = ("human_dist", "human_dist_posture", "human_dist_motion", "wrong_rate", "adj_wrong_rate", "jerk")
 
 
 def score(ref_path, runs, out):
@@ -165,7 +181,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "check":
         r = check([Path(x) for x in a.human.split(",") if x], [Path(x) for x in a.experts.split(",") if x], a.out, a.model)
-        print(json.dumps({k: v for k, v in r.items() if k != "sessions"}, ensure_ascii=False))
+        print(json.dumps({k: v for k, v in r.items() if k != "sessions"}, ensure_ascii=False, indent=1))
         for x in r["sessions"]:
             print(x)
     else:
