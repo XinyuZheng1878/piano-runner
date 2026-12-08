@@ -257,7 +257,8 @@ def main(argv=None):
     ap.add_argument("--ik-iters", type=int, default=300)
     ap.add_argument("--ik-press", action="store_true", help="IK for the pressed posture instead of the hover posture")
     ap.add_argument("--tag", default="")
-    ap.add_argument("--planner", default="plan", help="plan (rm75-plan) or plan2 (rm75-plan2)")
+    ap.add_argument("--planner", default="plan", help="plan (rm75-plan), plan2 (rm75-plan2) or plan3 (needs --targets)")
+    ap.add_argument("--targets", help="plan3: npz with the executed targets written by rm75-plan3/plan3.py")
     a = ap.parse_args(argv)
     global a_planner
     a_planner = a.planner
@@ -275,6 +276,8 @@ def main(argv=None):
     pl.half_w = kg.size[:, 1].copy()
     pl.key_front = kg.xpos[:, 0] + kg.size[:, 0]
     tgt, info = builder(pl)
+    if a.planner == "plan3":  # same note/finger assignment as plan; the joint commands come from the sim-in-the-loop search
+        tgt = np.load(a.targets)["targets"]
     notes = features(note_list(pl, info))
     geom_check(pl, tgt, notes)
     rows, summ = [], []
