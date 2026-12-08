@@ -1,202 +1,202 @@
-2026-12-08T16:43:45Z
- 16:43:45 up 54 days,  8:40,  0 users,  load average: 24.77, 26.03, 26.64
+2026-12-08T16:46:57Z
+ 16:46:57 up 54 days,  8:43,  0 users,  load average: 24.17, 25.22, 26.19
                total        used        free      shared  buff/cache   available
-Mem:            1007         287          73          47         646         666
+Mem:            1007         286          73          47         646         667
 gpfs_hdd         10T  6.6T  3.5T  66% /inspire/hdd/global_user/xuguangjun-253208580299
 128
-    533    13:07:47 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allo
- 210411    04:38:02 python -u exps/lwm-supervised-coi/coi_stage2_timed/train.py --config /inspire/hdd/global_user/xug
- 225265    04:37:46 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python /inspi
- 232148    04:37:33 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -m tor
- 235491    04:37:31 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 235493    04:37:31 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 235497    04:37:31 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 235500    04:37:31 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 235502    04:37:31 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 235505    04:37:31 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 235508    04:37:31 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 235512    04:37:31 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316033    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316034    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316035    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316036    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316038    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316039    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316040    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316042    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316062    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316063    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316064    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316065    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316066    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316067    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316068    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316076    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316094    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316114    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316115    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316116    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316119    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316121    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316122    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316125    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316128    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316149    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316150    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316151    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316153    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316154    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316156    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316163    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316166    04:35:50 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316183    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316184    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316185    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316186    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316187    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316190    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316199    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316201    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316211    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316212    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316213    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316214    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316215    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316217    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316229    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316235    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316244    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316245    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316246    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316247    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316248    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316249    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316269    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316278    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316285    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316286    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316287    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316288    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316292    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316343    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 316365    04:35:49 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
- 622290    07:30:03 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys
- 622326    07:30:03 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys
- 640920    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640921    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640925    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640929    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640930    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640934    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640935    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640936    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640940    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640941    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640945    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640946    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640950    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640951    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640955    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640956    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640960    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640961    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640963    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640966    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640967    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640969    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640972    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640973    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640977    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640978    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640982    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640983    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 640987    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641018    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641019    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641021    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641024    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641026    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641029    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641031    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641038    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641042    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641043    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641047    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641049    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641052    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641053    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641057    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641058    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641060    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641063    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641064    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641066    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641069    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641072    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641074    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641075    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641077    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641080    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641081    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641083    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
- 641086    07:29:27 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1546102    07:08:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys
-1546108    07:08:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys
-1552359    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552360    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552361    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552362    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552363    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552364    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552365    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552366    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552367    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552368    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552369    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552370    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552371    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552372    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552373    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552374    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552375    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552376    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552377    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552378    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552379    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552380    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552381    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552382    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552383    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552384    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552385    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552386    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552387    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552388    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552389    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552390    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552391    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552392    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552393    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552394    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552395    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552396    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552397    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552398    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552399    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552400    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552401    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552402    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552403    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552404    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552405    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552406    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552407    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552408    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552409    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552410    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552411    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552412    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552413    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552414    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552415    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
-1552416    07:08:25 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+    533    13:11:00 /etc/inspire/bin/python /etc/inspire/bin/jupyter-lab --no-browser --ip=0.0.0.0 --port=8088 --allo
+ 210411    04:41:15 python -u exps/lwm-supervised-coi/coi_stage2_timed/train.py --config /inspire/hdd/global_user/xug
+ 225265    04:40:59 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python /inspi
+ 232148    04:40:46 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -m tor
+ 235491    04:40:44 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 235493    04:40:44 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 235497    04:40:44 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 235500    04:40:44 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 235502    04:40:44 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 235505    04:40:44 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 235508    04:40:44 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 235512    04:40:44 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316033    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316034    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316035    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316036    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316038    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316039    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316040    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316042    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316062    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316063    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316064    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316065    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316066    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316067    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316068    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316076    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316094    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316114    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316115    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316116    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316119    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316121    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316122    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316125    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316128    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316149    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316150    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316151    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316153    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316154    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316156    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316163    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316166    04:39:03 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316183    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316184    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316185    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316186    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316187    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316190    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316199    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316201    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316211    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316212    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316213    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316214    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316215    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316217    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316229    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316235    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316244    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316245    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316246    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316247    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316248    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316249    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316269    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316278    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316285    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316286    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316287    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316288    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316292    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316343    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 316365    04:39:02 /inspire/hdd/global_user/xuguangjun-253208580299/miniconda3/envs/pianocoi-swift/bin/python -u /in
+ 622290    07:33:16 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys
+ 622326    07:33:16 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys
+ 640920    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640921    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640925    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640929    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640930    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640934    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640935    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640936    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640940    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640941    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640945    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640946    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640950    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640951    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640955    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640956    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640960    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640961    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640963    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640966    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640967    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640969    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640972    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640973    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640977    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640978    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640982    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640983    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 640987    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641018    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641019    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641021    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641024    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641026    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641029    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641031    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641038    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641042    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641043    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641047    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641049    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641052    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641053    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641057    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641058    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641060    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641063    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641064    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641066    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641069    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641072    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641074    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641075    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641077    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641080    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641081    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641083    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+ 641086    07:32:40 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1546102    07:11:53 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys
+1546108    07:11:53 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -W ignore -c import sys
+1552359    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552360    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552361    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552362    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552363    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552364    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552365    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552366    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552367    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552368    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552369    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552370    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552371    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552372    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552373    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552374    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552375    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552376    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552377    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552378    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552379    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552380    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552381    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552382    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552383    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552384    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552385    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552386    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552387    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552388    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552389    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552390    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552391    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552392    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552393    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552394    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552395    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552396    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552397    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552398    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552399    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552400    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552401    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552402    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552403    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552404    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552405    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552406    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552407    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552408    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552409    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552410    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552411    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552412    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552413    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552414    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552415    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
+1552416    07:11:38 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/bin/python -Wignore -c from multip
