@@ -28,3 +28,8 @@ D features sac: q mean +0.424 sd 0.626, dq mean +0.034 sd 1.304, tip mean +0.218
 {'steps': 14, 'min': 0.3, 'f1_seen': 0.0, 'f1_unseen': 0.0058, 'f1_train_track': 0.0} {'fb': nan, 'orth': nan, 'q_fb': nan, 'disc_loss': nan, 'disc_r': nan, 'key_r': nan} seen [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] unseen [0.065, 0.004, 0.003, 0.0, 0.0, 0.0, 0.0, 0.003, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.005, 0.0, 0.026, 0.027, 0.0, 0.0, 0.016, 0.0, 0.0, 0.0, 0.0, 0.0, 0
 rc 0 2026-12-08T11:40:28Z
 == v4_compile --buffer-device cuda --tf32 --amp bf16 --compile 2026-12-08T11:40:28Z
+W1208 11:42:53.763000 3210238 torch/_dynamo/convert_frame.py:2008] [1/8]    function: 'inner' (/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/torch/_dynamo/external_utils.py:67)
+W1208 11:42:53.763000 3210238 torch/_dynamo/convert_frame.py:2008] [1/8]    last reason: 1/7: tensor 'fn.__self__._modules['0']._parameters['weight']' size mismatch at index 1. expected 444, actual 1024. Guard failed on a parameter, consider using torch._dynamo.config.force_parameter_static_shapes = False to allow dynamism on parameters.
+W1208 11:42:53.763000 3210238 torch/_dynamo/convert_frame.py:2008] [1/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1208 11:42:53.763000 3210238 torch/_dynamo/convert_frame.py:2008] [1/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+rc 0 2026-12-08T12:13:17Z
