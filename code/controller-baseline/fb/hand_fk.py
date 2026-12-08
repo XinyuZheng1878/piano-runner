@@ -71,21 +71,67 @@ def _rest_pos(m, b, palm):
     return p
 
 
-def _axis_rot(axis, ang):
-    """batched Rodrigues: axis (3,), ang (n,) -> (n, 3, 3)."""
-    a = torch.as_tensor(axis, dtype=ang.dtype, device=ang.device)
-    K = torch.zeros(3, 3, dtype=ang.dtype, device=ang.device)
-    K[0, 1], K[0, 2], K[1, 0], K[1, 2], K[2, 0], K[2, 1] = -a[2], a[1], a[2], -a[0], -a[1], a[0]
-    s, c = torch.sin(ang)[:, None, None], torch.cos(ang)[:, None, None]
-    return torch.eye(3, dtype=ang.dtype, device=ang.device) + s * K + (1 - c) * (K @ K)
-
-
 class HandFK:
-    """palm-frame fingertips of both hands from finger joints, batched (torch)."""
+    """palm-frame fingertips of both hands from finger joints, batched (torch). The 10 finger chains are padded to one
+    length and stepped together (a padded step has no joint and zero offset), constants live on the device."""
 
     def __init__(self, physics, hands_lh_rh, device="cpu"):
         self.h = [hand_chains(physics, h) for h in hands_lh_rh]
         self.device = device
+        chains = [c for H in self.h for c in H["chains"]]                     # 10 = lh th..lf, rh th..lf
+        L = max(len(c) for c in chains); n = len(chains)
+        pos, rot, axis, jx = np.zeros((n, L, 3)), np.tile(np.eye(3), (n, L, 1, 1)), np.zeros((n, L, 3)), np.zeros((n, L), int)
+        has = np.zeros((n, L))
+        for c, ch in enumerate(chains):
+            h = c // 5
+            for l, (p_, R_, ax, ji) in enumerate(ch):
+                pos[c, l], rot[c, l] = p_, R_
+                if ax is not None:
+                    axis[c, l], jx[c, l], has[c, l] = ax, 22 * h + ji, 1.0
+        tip = np.array([t for H in self.h for t in H["tips"]]); pw = np.repeat([H["palm_width"] for H in self.h], 5)
+        f = lambda x: torch.as_tensor(x, dtype=torch.float64, device=device)
+        self.c = dict(pos=f(pos), rot=f(rot), axis=f(axis), jx=torch.as_tensor(jx, device=device), has=f(has), tip=f(tip),
+                      pw=f(pw), L=L)
+        a = self.c["axis"]; K = torch.zeros(n, L, 3, 3, dtype=torch.float64, device=device)
+        K[..., 0, 1], K[..., 0, 2], K[..., 1, 0] = -a[..., 2], a[..., 1], a[..., 2]
+        K[..., 1, 2], K[..., 2, 0], K[..., 2, 1] = -a[..., 0], -a[..., 1], a[..., 0]
+        self.c["K"], self.c["K2"] = K, K @ K
+        self._cast = {}
+
+    def tips_all(self, q44):
+        """q44 (n, 44) finger joints [lh 22 | rh 22] -> (n, 10, 3) fingertips (lh th..lf, rh th..lf) in their palm
+        frame / palm width."""
+        c = self.c; n = q44.shape[0]; dt = q44.dtype
+        if dt not in self._cast:                                               # constants per dtype, made once
+            self._cast[dt] = {k: (v.to(dt) if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in c.items()}
+        cc = self._cast[dt]
+        ang = q44[:, cc["jx"]] * cc["has"]                                     # (n, 10, L)
+        p = torch.zeros(n, 10, 3, dtype=dt, device=q44.device)
+        R = torch.eye(3, dtype=dt, device=q44.device).expand(n, 10, 3, 3)
+        for l in range(c["L"]):
+            p = p + (R @ cc["pos"][:, l, :, None]).squeeze(-1)
+            s, co = torch.sin(ang[:, :, l])[..., None, None], torch.cos(ang[:, :, l])[..., None, None]
+            Rj = torch.eye(3, dtype=dt, device=q44.device) + s * cc["K"][:, l] + (1 - co) * cc["K2"][:, l]
+            R = R @ cc["rot"][:, l] @ Rj
+        return (p + (R @ cc["tip"][:, :, None]).squeeze(-1)) / cc["pw"][:, None]
+
+    def tips(self, qf, h):
+        """qf (n, 22) finger joints of hand h (0 = lh, 1 = rh) -> (n, 5, 3)."""
+        q = torch.zeros(qf.shape[0], 44, dtype=qf.dtype, device=qf.device); q[:, 22 * h:22 * h + 22] = qf
+        return self.tips_all(q)[:, 5 * h:5 * h + 5]
+
+    def features(self, obs):
+        """obs (n, >=104) raw FB obs -> (n, N_FEAT): per hand [finger q 22, finger dq*10 22, palm tips 15,
+        palm tip change *10 15], lh then rh."""
+        obs = torch.as_tensor(obs, dtype=torch.float32, device=self.device); n = obs.shape[0]
+        q = torch.cat([obs[:, 2:24], obs[:, 28:50]], 1); dq = torch.cat([obs[:, 54:76], obs[:, 80:102]], 1)
+        t2 = self.tips_all(torch.cat([q, q - dq / 10.0]))
+        t, tp = t2[:n], t2[n:]; dt = (t - tp) * 10.0
+        f = []
+        for h in range(2):
+            f += [q[:, 22 * h:22 * h + 22], dq[:, 22 * h:22 * h + 22], t[:, 5 * h:5 * h + 5].reshape(n, 15),
+                  dt[:, 5 * h:5 * h + 5].reshape(n, 15)]
+        return torch.cat(f, 1)
 
     @classmethod
     def from_env(cls, device="cpu"):
@@ -98,31 +144,6 @@ class HandFK:
         out = cls(v.physics, [v.task.hands[1], v.task.hands[0]], device)
         env.close() if hasattr(env, "close") else None
         return out
-
-    def tips(self, qf, h):
-        """qf (n, 22) finger joints of hand h (0 = lh, 1 = rh) -> (n, 5, 3) fingertips in the palm frame / palm width."""
-        H = self.h[h]; n = qf.shape[0]; out = []
-        for chain, tip in zip(H["chains"], H["tips"]):
-            p = torch.zeros(n, 3, dtype=qf.dtype, device=qf.device)
-            R = torch.eye(3, dtype=qf.dtype, device=qf.device).expand(n, 3, 3)
-            for pos, rot, axis, ji in chain:
-                p = p + R @ torch.as_tensor(pos, dtype=qf.dtype, device=qf.device)
-                R = R @ torch.as_tensor(rot, dtype=qf.dtype, device=qf.device)
-                if axis is not None:
-                    R = R @ _axis_rot(axis, qf[:, ji])
-            out.append(p + R @ torch.as_tensor(tip, dtype=qf.dtype, device=qf.device))
-        return torch.stack(out, 1) / H["palm_width"]
-
-    def features(self, obs):
-        """obs (n, >=104) raw FB obs -> (n, N_FEAT): per hand [finger q 22, finger dq*10 22, palm tips 15,
-        palm tip change *10 15], lh then rh."""
-        obs = torch.as_tensor(obs, dtype=torch.float32, device=self.device)
-        f = []
-        for h in range(2):
-            q = obs[:, 26 * h:26 * h + 26][:, FINGER]; dq = obs[:, 52 + 26 * h:52 + 26 * h + 26][:, FINGER]
-            t = self.tips(q, h); tp = self.tips(q - dq / 10.0, h)
-            f += [q, dq, t.reshape(-1, 15), ((t - tp) * 10.0).reshape(-1, 15)]
-        return torch.cat(f, 1)
 
     @staticmethod
     def names():

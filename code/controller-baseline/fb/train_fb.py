@@ -123,9 +123,8 @@ class Agent:
         w = torch.tensor([a.lam ** k for k in range(a.seq)], device=dev)
         self.win_w = w / w.sum()
 
-    def d_feat(self, raw, update=False):
-        """--disc-relative D input from raw obs rows (running-normalised hand-shape features)."""
-        f = self.fk.features(raw)
+    def d_norm(self, f, update=False):
+        """--disc-relative D input: running-normalised hand-shape features (fb/hand_fk.py)."""
         if update:
             self.dnorm.train(); self.dnorm(f)
         self.dnorm.eval()
@@ -205,9 +204,10 @@ class Agent:
             j = torch.randint(0, eobs.shape[0], (n_online,), device=obs.device)
             ezz = ez[j]
             if self.fk is not None:
-                with torch.no_grad():
-                    self.d_feat(torch.cat([eb["obs"][j], tb["obs"][:n_online]]), update=True)
-                    eo, on_o = self.d_feat(eb["obs"][j]), self.d_feat(tb["obs"][:n_online])
+                with torch.no_grad():   # one FK pass per update: expert rows, then the whole transition batch
+                    fa = self.fk.features(torch.cat([eb["obs"][j], tb["obs"]])); fe, ft = fa[:n_online], fa[n_online:]
+                    self.d_norm(torch.cat([fe, ft[:n_online]]), update=True)
+                    eo, on_o = self.d_norm(fe), self.d_norm(ft[:n_online])
             else:
                 eo, on_o = self.d_in(eobs[j]), self.d_in(on_o)
             el = self.D.compute_logits(eo, ezz); ul = self.D.compute_logits(on_o, on_z)
@@ -259,7 +259,7 @@ class Agent:
         # discriminator critic
         if a.reg > 0:
             with torch.no_grad():
-                s = torch.sigmoid(self.D.compute_logits(self.d_feat(tb["obs"]) if self.fk is not None else self.d_in(obs), z)).clamp(1e-7, 1 - 1e-7)
+                s = torch.sigmoid(self.D.compute_logits(self.d_norm(ft) if self.fk is not None else self.d_in(obs), z)).clamp(1e-7, 1 - 1e-7)
                 r = s.log() - (1 - s).log()
                 nv = self.unc(self.Qt(nobs, z, na), a.pess_critic)
                 tq = r + disc * nv
