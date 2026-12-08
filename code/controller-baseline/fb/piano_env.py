@@ -84,6 +84,9 @@ def _worker(conn, clips, seed):
             conn.send(out)
         elif cmd == "reset":
             cur = reset(); conn.send(dict(obs=cur[0], ach=cur[1], score=cur[2], full=cur[3]))
+        elif cmd == "set_eval":  # play these clips in order, from the first, at each following reset
+            env.sampler.segments = list(arg); env.sampler.sequential = True; env.sampler._i = 0
+            conn.send(True)
         elif cmd == "set_clips":
             env.sampler.segments = arg if hasattr(env.sampler, "segments") else None
             conn.send(True)
@@ -108,6 +111,12 @@ class VecPianoEnv:
             c.send(("reset", None))
         outs = [c.recv() for c in self.conns]
         return {k: np.stack([o[k] for o in outs]) for k in ("obs", "ach", "score", "full")}
+
+    def set_eval(self, lists):
+        """lists: one clip list per env; from the next reset each env plays its list in order."""
+        for c, l in zip(self.conns, lists):
+            c.send(("set_eval", l))
+        return [c.recv() for c in self.conns]
 
     def step(self, actions):
         for c, a in zip(self.conns, actions):

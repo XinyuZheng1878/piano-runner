@@ -15,7 +15,7 @@ usage: PYTHONPATH=omnipiano-setup:controller-baseline python controller-baseline
           --clips controller-baseline/out/clips.json --experts <dir of record_expert npz> --out runs/fb1 \
           [--envs 64] [--steps 30000000] [--device cuda]
 """
-import argparse, copy, csv, json, math, time
+import argparse, copy, csv, json, math, shutil, time
 from pathlib import Path
 import numpy as np
 import torch
@@ -40,6 +40,8 @@ def build_args(argv=None):
     A("--experts", required=True, help="comma-separated dirs of expert .npz (SAC recordings and/or kinematic human data)")
     A("--human-midi", default="", help="comma-separated dirs of human takes (Shadow npz + posture.tsv): their notes become extra practice pieces (rollouts only; D / experts unchanged)")
     A("--human-frac", type=float, default=0.3, help="fraction of the rollout envs that play the human pieces (with --human-midi)")
+    A("--disc-relative", action="store_true", help="D sees only hand shape: finger joints, their change, palm-frame fingertips (fb/hand_fk.py); no keys, wrist, forearm, actions")
+    A("--human-balance", type=float, default=-1.0, help="fraction of D's expert samples from human (action-free) files; <0 = uniform over all expert frames")
     A("--disc-kin", action="store_true", help="discriminator sees only what kinematic (human) data has: no previous action, no sustain, keys as pressed / not pressed")
     A("--envs", type=int, default=64); A("--steps", type=int, default=30_000_000)
     A("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -64,6 +66,10 @@ def build_args(argv=None):
     A("--tau-fb", type=float, default=0.01); A("--tau-critic", type=float, default=0.005)
     A("--pess-fb", type=float, default=0.0); A("--pess-actor", type=float, default=0.5); A("--pess-critic", type=float, default=0.5)
     A("--eval-every", type=int, default=500_000); A("--eval-unseen", type=int, default=10)
+    A("--eval-clips", default="", help="fixed held-out eval set (fb/make_eval_set.py json); its pieces are removed from the training pool")
+    A("--eval-envs", type=int, default=14, help="eval workers (clips are played in turn)")
+    A("--rollout-every", type=int, default=5_000_000, help="save the eval rollouts (hand state, keys) every this many steps")
+    A("--profile-every", type=int, default=100_000, help="write a wall-time breakdown to profile.csv every this many steps")
     A("--save-every", type=int, default=1_000_000); A("--seed", type=int, default=0)
     A("--torch-threads", type=int, default=8); A("--compile", action="store_true")
     return ap.parse_args(argv)
@@ -92,7 +98,14 @@ class Agent:
         blk = [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1]
         mx = torch.tensor([math.atan(0.008 / 0.09) if blk[k % 12] else math.atan(0.01 / 0.15) for k in range(N_KEYS)])
         self.key_thr = (1 - 0.00872665 / mx - 1e-5).to(dev)
-        self.D = nets.build_discriminator(int(dsel.sum()), d, cfg_ns(hidden_dim=1024, hidden_layers=3)).to(dev)
+        # --disc-relative: D sees only hand shape, independent of where the hand is (fb/hand_fk.py): finger joints,
+        # their change, palm-frame fingertips / palm width and their change. No keys, score, wrist, forearm, actions.
+        self.fk = None; d_dim = int(dsel.sum())
+        if a.disc_relative:
+            from fb.hand_fk import HandFK, N_FEAT
+            self.fk = HandFK.from_env(dev); d_dim = N_FEAT
+            self.dnorm = torch.nn.BatchNorm1d(N_FEAT, affine=False, momentum=0.01).to(dev)
+        self.D = nets.build_discriminator(d_dim, d, cfg_ns(hidden_dim=1024, hidden_layers=3)).to(dev)
         self.QA = nets.build_forward(IN, d, ACT_DIM, fcfg, output_dim=1).to(dev)
         for m in (self.B, self.F, self.pi, self.Q, self.D, self.QA):
             m.apply(nets.weight_init)
@@ -109,6 +122,14 @@ class Agent:
         self.off = 1 - torch.eye(n, device=dev); self.off_sum = self.off.sum()
         w = torch.tensor([a.lam ** k for k in range(a.seq)], device=dev)
         self.win_w = w / w.sum()
+
+    def d_feat(self, raw, update=False):
+        """--disc-relative D input from raw obs rows (running-normalised hand-shape features)."""
+        f = self.fk.features(raw)
+        if update:
+            self.dnorm.train(); self.dnorm(f)
+        self.dnorm.eval()
+        return self.dnorm(f).clamp(-10, 10)
 
     def d_in(self, x):
         """discriminator input from a network input row (see dsel)."""
@@ -182,8 +203,13 @@ class Agent:
         if a.reg > 0:
             on_o, on_z = obs[:n_online], z_roll[:n_online]
             j = torch.randint(0, eobs.shape[0], (n_online,), device=obs.device)
-            eo, ezz = eobs[j], ez[j]
-            eo, on_o = self.d_in(eo), self.d_in(on_o)
+            ezz = ez[j]
+            if self.fk is not None:
+                with torch.no_grad():
+                    self.d_feat(torch.cat([eb["obs"][j], tb["obs"][:n_online]]), update=True)
+                    eo, on_o = self.d_feat(eb["obs"][j]), self.d_feat(tb["obs"][:n_online])
+            else:
+                eo, on_o = self.d_in(eobs[j]), self.d_in(on_o)
             el = self.D.compute_logits(eo, ezz); ul = self.D.compute_logits(on_o, on_z)
             dl = (-Fn.logsigmoid(el) + Fn.softplus(ul)).mean()
             al = torch.rand(n_online, 1, device=obs.device)
@@ -233,7 +259,7 @@ class Agent:
         # discriminator critic
         if a.reg > 0:
             with torch.no_grad():
-                s = torch.sigmoid(self.D.compute_logits(self.d_in(obs), z)).clamp(1e-7, 1 - 1e-7)
+                s = torch.sigmoid(self.D.compute_logits(self.d_feat(tb["obs"]) if self.fk is not None else self.d_in(obs), z)).clamp(1e-7, 1 - 1e-7)
                 r = s.log() - (1 - s).log()
                 nv = self.unc(self.Qt(nobs, z, na), a.pess_critic)
                 tq = r + disc * nv
@@ -273,7 +299,8 @@ class Agent:
         return m
 
     def state_dict(self):
-        return {k: getattr(self, k).state_dict() for k in ("B", "F", "pi", "Q", "D", "QA", "norm", "Bt", "Ft", "Qt", "QAt")}
+        ks = ("B", "F", "pi", "Q", "D", "QA", "norm", "Bt", "Ft", "Qt", "QAt") + (("dnorm",) if self.fk is not None else ())
+        return {k: getattr(self, k).state_dict() for k in ks}
 
     def load_state_dict(self, sd):
         for k, v in sd.items():
@@ -322,8 +349,8 @@ class Experts:
     A dir's posture.tsv, if present, removes its wrong-posture takes (see expert_files).
     """
 
-    def __init__(self, files, L, device):
-        O, A, S, starts = [], [], [], []; off = 0
+    def __init__(self, files, L, device, human_balance=-1.0):
+        O, A, S, starts, src = [], [], [], [], []; off = 0; self.audit = []
         T = {k: [] for k in ("idx", "next_obs", "next_score", "act")}
         for f in files:
             d = np.load(f); ep = d["ep"]; n = len(ep)
@@ -349,13 +376,23 @@ class Experts:
                     ns[last, :-1] = sc[last, 1:]; ns[last, -1] = 0  # episode end: the window just moves on
                 T["idx"].append(off + np.arange(n)); T["next_obs"].append(d["next_obs"].astype(np.float32))
                 T["next_score"].append(ns.astype(np.uint8)); T["act"].append(d["act"].astype(np.float32))
+            human = "act" not in d.files; n0 = len(starts)
             for e in np.unique(ep):
                 ix = np.where(ep == e)[0]
                 starts += list(off + ix[: max(0, len(ix) - L + 1)])  # windows that stay inside the episode
+            src += [int(human)] * (len(starts) - n0)
+            self.audit.append(dict(file=str(f), source="human" if human else "sac", frames=int(n), windows=len(starts) - n0))
             off += n
         t = lambda x, dt: torch.as_tensor(np.concatenate(x)).to(dt).to(device)
         self.obs, self.ach, self.score = t(O, torch.float32), t(A, torch.float32), t(S, torch.uint8)
         self.starts = torch.as_tensor(np.array(starts)).to(device); self.L = L
+        src = np.array(src)
+        # source-balanced D sampling: a fixed share of expert windows from human files, the rest from SAC files
+        self.pools = None
+        if human_balance >= 0 and 0 < src.sum() < len(src):
+            self.pools = (torch.as_tensor(np.array(starts)[src == 0]).to(device), torch.as_tensor(np.array(starts)[src == 1]).to(device))
+            self.n_h = lambda b: int(round(b * human_balance))
+        self.source_windows = dict(sac=int((src == 0).sum()), human=int((src == 1).sum()))
         self.has_tr = len(T["idx"]) > 0
         if self.has_tr:
             self.tr_idx = t(T["idx"], torch.long); self.next_obs = t(T["next_obs"], torch.float32)
@@ -372,33 +409,110 @@ class Experts:
     def sample(self, b, dev):
         """b expert states, each with the keys the expert reached over the next L steps (future window, like
         the tracking intent built from the score at that state)."""
-        s = self.starts[torch.randint(0, len(self.starts), (b,), device=self.starts.device)]
+        if self.pools is None:
+            s = self.starts[torch.randint(0, len(self.starts), (b,), device=self.starts.device)]
+        else:
+            nh = self.n_h(b); ps, ph = self.pools
+            s = torch.cat([ps[torch.randint(0, len(ps), (b - nh,), device=ps.device)],
+                           ph[torch.randint(0, len(ph), (nh,), device=ph.device)]])
         idx = s[:, None] + torch.arange(self.L, device=s.device)[None]
         return dict(obs=self.obs[s].to(dev), score=self.score[s].to(dev).float(), ach=self.ach[idx].to(dev))
 
 
 # ----------------------------------------------------------------------------------------------- eval
-def evaluate(agent, venv, n_clips):
-    """Each env holds one clip; play it once with the tracking z, deterministic actor. Returns per-clip F1."""
-    st = venv.reset(); done = np.zeros(venv.n, bool); cnt = np.zeros((venv.n, 3))
-    while not done.all():
+def evaluate(agent, venv, clips, keep=False):
+    """Play every clip once with its tracking z, deterministic actor; the eval envs take the clips in turn.
+    Returns per-clip F1 (clips order) and, with keep, per-clip rollouts (hand obs cols 0:104, keys reached, target)."""
+    n = venv.n; lists = [list(range(i, len(clips), n)) for i in range(n)]
+    venv.set_eval([[clips[k] for k in l] for l in lists]); st = venv.reset()
+    k = [0] * n; cnt = np.zeros((len(clips), 3)); roll = {c: dict(obs=[], ach=[], want=[]) for c in range(len(clips))}
+    while any(k[i] < len(lists[i]) for i in range(n)):
         z = agent.track_z(st["score"])
         acts = agent.act(st["obs"], st["score"], z, mean=True)
         outs = venv.step(acts)
         for i, o in enumerate(outs):
-            if not done[i]:
-                cnt[i] += o["stats"]
+            if k[i] >= len(lists[i]):
+                continue
+            c = lists[i][k[i]]; cnt[c] += o["stats"]
+            if keep:
+                roll[c]["obs"].append(st["obs"][i][:104].astype(np.float16)); roll[c]["ach"].append(o["ach"] > 0.5)
+                roll[c]["want"].append(st["score"][i][0] > 0.5)
             if o["done"]:
-                done[i] = True
+                k[i] += 1
         st = dict(obs=np.stack([o.get("reset_obs", o["obs"]) for o in outs]),
                   score=np.stack([o.get("reset_score", o["score"]) for o in outs]))
     f = []
     for tp, fp, fn in cnt:
         p, r = tp / max(tp + fp, 1), tp / max(tp + fn, 1); f.append(2 * p * r / max(p + r, 1e-9))
-    return f[:n_clips]
+    return np.array(f), (roll if keep else None)
 
 
-def expert_files(dirs):
+def boot_ci(x, n=2000, seed=0):
+    """95% bootstrap interval of the mean over segments."""
+    x = np.asarray(x, float)
+    if len(x) == 0:
+        return float("nan"), float("nan")
+    m = x[np.random.default_rng(seed).integers(0, len(x), (n, len(x)))].mean(1)
+    return float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
+
+
+class Profile:
+    """wall time split into exclusive parts (env step / reset / IPC, replay add + sample / H2D, update (CUDA-synced),
+    eval, other) plus CPU-quota use and GPU utilisation, one row per --profile-every steps."""
+
+    def __init__(self, path, dev):
+        self.f = open(path, "a", newline=""); self.w = csv.writer(self.f); self.dev = dev
+        if self.f.tell() == 0:
+            self.w.writerow(["steps", "wall_s", "env_s", "replay_s", "update_s", "eval_s", "other_s", "transitions",
+                             "updates", "updates_per_transition", "cpu_cores_used", "cpu_quota_cores", "cpu_quota_use",
+                             "gpu_util_mean", "gpu_mem_gb"])
+        self.reset(); self.quota = self._quota()
+
+    def reset(self):
+        self.t = dict(env=0.0, replay=0.0, update=0.0, eval=0.0); self.trans = 0; self.upd = 0; self.gu = []
+        self.w0 = time.time(); self.cpu0 = self._cpu()
+
+    @staticmethod
+    def _cpu():
+        try:
+            for l in open("/sys/fs/cgroup/cpu.stat"):
+                if l.startswith("usage_usec"):
+                    return int(l.split()[1]) / 1e6
+        except OSError:
+            pass
+        return float("nan")
+
+    @staticmethod
+    def _quota():
+        try:
+            q, p = open("/sys/fs/cgroup/cpu.max").read().split()
+            return float("nan") if q == "max" else int(q) / int(p)
+        except (OSError, ValueError):
+            return float("nan")
+
+    def sync(self):
+        if self.dev.startswith("cuda"):
+            torch.cuda.synchronize()
+
+    def gpu(self):
+        if self.dev.startswith("cuda"):
+            try:
+                self.gu.append(torch.cuda.utilization())
+            except Exception:
+                pass
+
+    def row(self, steps):
+        wall = time.time() - self.w0; cpu = (self._cpu() - self.cpu0) / max(wall, 1e-9)
+        other = wall - sum(self.t.values())
+        mem = torch.cuda.max_memory_allocated() / 2 ** 30 if self.dev.startswith("cuda") else 0.0
+        self.w.writerow([steps, round(wall, 1)] + [round(self.t[k], 1) for k in ("env", "replay", "update", "eval")]
+                        + [round(other, 1), self.trans, self.upd, round(self.upd / max(self.trans, 1), 4), round(cpu, 1),
+                           round(self.quota, 1), round(cpu / self.quota, 3) if self.quota == self.quota else "nan",
+                           round(float(np.mean(self.gu)), 1) if self.gu else "nan", round(mem, 2)])
+        self.f.flush(); self.reset()
+
+
+def expert_files(dirs, dropped=None):
     """All .npz in the given dirs, minus takes a dir's posture.tsv (file, posture, posture_kind, f1; tab-separated)
     marks posture_kind == 错误 (deliberately wrong posture: must not serve as expert demos)."""
     files = []
@@ -411,6 +525,8 @@ def expert_files(dirs):
             unlisted = [f.name for f in fs if f.stem not in kind]
             bad = [f for f in fs if kind.get(f.stem) == "错误"]
             fs = [f for f in fs if kind.get(f.stem) != "错误"]
+            if dropped is not None:
+                dropped += [str(f) for f in bad]
             print(f"{dd}: posture.tsv drops {len(bad)} wrong-posture takes, keeps {len(fs)}"
                   + (f" ({len(unlisted)} not listed, kept: {unlisted[:5]})" if unlisted else ""), flush=True)
         files += fs
@@ -425,30 +541,44 @@ def key_y():
     return np.where(blk, y + 0.0235 / 2, y)
 
 
-def human_clips(dirs, min_notes=4, dt=0.05):
+def episode_notes(ach, tips_y, dt=0.05):
+    """one episode: ach (m, 88) keys sounding per frame, tips_y (m, 10) fingertip y (fingering order rh th..lf,
+    lh th..lf) -> (n, 4) notes [key, start s, end s, finger 0-9]; finger = fingertip nearest the key at onset."""
+    ky = key_y(); a = ach > 0.5; m = len(a)
+    on = a & ~np.r_[np.zeros((1, N_KEYS), bool), a[:-1]]
+    notes = []
+    for t in range(m):
+        busy = set()
+        for k in np.where(on[t])[0]:
+            end = t + 1
+            while end < m and a[end, k] and not on[end, k]:
+                end += 1
+            order = np.argsort(np.abs(tips_y[t] - ky[k]))
+            fg = next((int(i) for i in order if int(i) not in busy), -1); busy.add(fg)
+            notes.append((k, t * dt + 1e-3, end * dt - 1e-3, fg))  # margins: the piano roll floors starts, ceils ends
+    return np.array(notes, np.float32).reshape(-1, 4)
+
+
+def human_clip(f, e, d=None):
+    """clip dict (seg_env format, notes inline) for episode e of human take file f (Shadow npz)."""
+    d = np.load(f) if d is None else d; ix = np.where(d["ep"] == e)[0]
+    notes = episode_notes(d["ach"][ix], d["obs"][ix, 193:223].reshape(-1, 10, 3)[..., 1])
+    return dict(file=f"human:{Path(f).parent.name}/{Path(f).stem}/{int(e)}", t0=0.0, t1=len(ix) * 0.05,
+                n_notes=len(notes), category="human", notes=notes)
+
+
+def human_clips(dirs, min_notes=4):
     """Practice pieces from human recordings (Shadow-retargeted takes, see Experts' kinematic format): each 8 s
     episode becomes a clip whose notes are the take's keys (runs of `ach` frames), each note's finger = the human
     fingertip nearest to the key (in y) at its onset (obs fingertip order rh th..lf, lh th..lf = fingering 0..9).
     Wrong-posture takes are dropped (posture.tsv). Only the notes are used: no human states or actions."""
-    ky = key_y(); clips = []
+    clips = []
     for f in expert_files(dirs):
-        d = np.load(f); ach = d["ach"] > 0.5; ep = d["ep"]; tips_y = d["obs"][:, 193:223].reshape(-1, 10, 3)[..., 1]
-        for e in np.unique(ep):
-            ix = np.where(ep == e)[0]; a = ach[ix]; m = len(ix)
-            on = a & ~np.r_[np.zeros((1, N_KEYS), bool), a[:-1]]     # onsets
-            notes = []
-            for t in range(m):
-                busy = set()
-                for k in np.where(on[t])[0]:
-                    end = t + 1
-                    while end < m and a[end, k] and not on[end, k]:
-                        end += 1
-                    order = np.argsort(np.abs(tips_y[ix[t]] - ky[k]))
-                    fg = next((int(i) for i in order if int(i) not in busy), -1); busy.add(fg)
-                    notes.append((k, t * dt + 1e-3, end * dt - 1e-3, fg))  # margins: the piano roll floors starts, ceils ends
-            if len(notes) >= min_notes:
-                clips.append(dict(file=f"human:{f.parent.name}/{f.stem}/{int(e)}", t0=0.0, t1=m * dt, n_notes=len(notes),
-                                  category="human", notes=np.array(notes, np.float32)))
+        d = np.load(f)
+        for e in np.unique(d["ep"]):
+            c = human_clip(f, e, d)
+            if c["n_notes"] >= min_notes:
+                clips.append(c)
     return clips
 
 
@@ -459,14 +589,18 @@ def main(argv=None):
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     json.dump(vars(a), open(out / "config.json", "w"), indent=1)
     clips = json.load(open(a.clips))["clips"]
-    efiles = expert_files(a.experts.split(","))
+    dropped = []; efiles = expert_files(a.experts.split(","), dropped)
     eclips = [int(np.load(f)["clip"]) for f in efiles if "clip" in np.load(f).files]  # PIG clips the experts played
     if any("act" not in np.load(f).files for f in efiles):
         assert a.disc_kin, "kinematic expert files (no actions) need --disc-kin"
-    # unseen eval = same rule as train_bc.py: pieces no specialist used, rng(0)
     used = {clips[i]["file"] for i in eclips}
-    cand = [c for c in clips if c["file"] not in used]
-    unseen = [cand[i] for i in np.random.default_rng(0).choice(len(cand), min(a.eval_unseen, len(cand)), replace=False)]
+    if a.eval_clips:  # fixed held-out set, one segment per source piece (fb/make_eval_set.py)
+        es = json.load(open(a.eval_clips)); unseen = es["clips"]
+        assert not used & {c["file"] for c in unseen}, "eval pieces overlap the experts' pieces"
+        shutil.copy(a.eval_clips, out / "eval_clips.json")
+    else:  # unseen eval = same rule as train_bc.py: pieces no specialist used, rng(0)
+        cand = [c for c in clips if c["file"] not in used]
+        unseen = [cand[i] for i in np.random.default_rng(0).choice(len(cand), min(a.eval_unseen, len(cand)), replace=False)]
     held = {c["file"] for c in unseen}
     pool = [c for c in clips if c["file"] not in held]
     seen = [clips[i] for i in eclips]
@@ -478,7 +612,23 @@ def main(argv=None):
         print("resumed at", t0)
     else:
         t0 = 0
-    experts = Experts(efiles, a.seq, a.buffer_device)
+    experts = Experts(efiles, a.seq, a.buffer_device, a.human_balance)
+    json.dump(dict(kept=experts.audit, dropped_wrong_posture=dropped, source_windows=experts.source_windows,
+                   human_balance=a.human_balance if experts.pools is not None else None), open(out / "experts.json", "w"), indent=1)
+    print(f"experts: {experts.source_windows} windows, D human share "
+          f"{a.human_balance if experts.pools is not None else 'uniform'}, {len(dropped)} wrong-posture takes dropped", flush=True)
+    if a.disc_relative:  # D input check: finite, and scale of each feature block per expert source
+        src = np.array([0 if x["source"] == "sac" else 1 for x in experts.audit for _ in range(x["frames"])])
+        rs = np.random.default_rng(0); blocks = dict(q=slice(0, 22), dq=slice(22, 44), tip=slice(44, 59), dtip=slice(59, 74))
+        for sv, name in ((0, "sac"), (1, "human")):
+            ix = np.where(src == sv)[0]
+            if len(ix) == 0:
+                continue
+            f = agent.fk.features(experts.obs[torch.as_tensor(rs.choice(ix, min(1000, len(ix)), replace=False))].to(a.device)).cpu()
+            assert torch.isfinite(f).all(), f"non-finite D features ({name})"
+            print(f"D features {name}: " + ", ".join(f"{b} mean {float(f[:, [sl.start + 74 * h + i for h in range(2) for i in range(sl.stop - sl.start)]].mean()):+.3f} "
+                                                     f"sd {float(f[:, [sl.start + 74 * h + i for h in range(2) for i in range(sl.stop - sl.start)]].std()):.3f}"
+                                                     for b, sl in blocks.items()), flush=True)
     rb = Replay(a.buffer, a.z_dim, a.buffer_device)
     rng = np.random.default_rng(a.seed)
     hum = human_clips(a.human_midi.split(",")) if a.human_midi else []
@@ -486,14 +636,20 @@ def main(argv=None):
     if hum:
         print(f"human pieces: {len(hum)} clips, {sum(c['n_notes'] for c in hum)} notes, played by {n_h} of {a.envs} envs", flush=True)
     venv = VecPianoEnv([pool] * (a.envs - n_h) + [hum] * n_h, seed=a.seed)
-    ev = VecPianoEnv([[c] for c in seen + unseen], seed=10_000)
+    ev = VecPianoEnv([[c] for c in (seen + unseen)[:a.eval_envs]], seed=10_000)
+    ev_clips = seen + unseen; ns = len(seen)
+    pf = Profile(out / "profile.csv", a.device); next_prof = (t0 // a.profile_every + 1) * a.profile_every
+    efile = open(out / "eval_f1.csv", "a", newline=""); ew = csv.writer(efile)
+    if efile.tell() == 0:
+        ew.writerow(["steps", "group", "clip", "file", "t0", "f1"])
     st = venv.reset(); n = venv.n
     track = rng.random(n) < a.track_prob
     zfree = agent.sample_z(n); zage = np.zeros(n, int)
     upd_every = a.update_every * n; n_upd = max(1, int(round(a.utd * upd_every)))
     logf = open(out / "progress.csv", "a", newline=""); log = csv.writer(logf)
     if t0 == 0:
-        log.writerow(["steps", "minutes", "f1_seen", "f1_unseen", "train_f1_track", "fb", "orth", "q_fb", "disc_loss", "disc_r", "key_r"])
+        log.writerow(["steps", "minutes", "f1_seen", "f1_unseen", "train_f1_track", "fb", "orth", "q_fb", "disc_loss", "disc_r", "key_r",
+                      "f1_unseen_lo", "f1_unseen_hi", "n_unseen"])
     start = time.time(); t = t0; mets = []; tr_cnt = np.zeros(3)
     next_eval = (t0 // a.eval_every + 1) * a.eval_every if t0 else 0; next_save = t0 + a.save_every
     while t < a.steps:
@@ -514,11 +670,12 @@ def main(argv=None):
             acts = rng.uniform(-1, 1, (n, ACT_DIM)).astype(np.float32)
         else:
             acts = agent.act(st["obs"], st["score"], z, mean=False)
-        outs = venv.step(acts)
+        tq = time.time(); outs = venv.step(acts); pf.t["env"] += time.time() - tq; tq = time.time()
         rb.add(obs=st["obs"], next_obs=np.stack([o["obs"] for o in outs]), action=acts,
                ach=np.stack([o["ach"] for o in outs]), score=st["score"].reshape(n, -1),
                next_score=np.stack([o["score"] for o in outs]).reshape(n, -1),
                z=z.cpu().numpy() if rb.dev == "cpu" else z, term=np.array([[o["terminated"]] for o in outs], np.float32), trk=track.astype(np.float32)[:, None].copy())
+        pf.t["replay"] += time.time() - tq; pf.trans += n
         for i, o in enumerate(outs):
             if track[i]:
                 tr_cnt += o["stats"]
@@ -530,23 +687,41 @@ def main(argv=None):
         t += n
         if t - t0 >= a.seed_steps and (t // n) % a.update_every == 0:
             for _ in range(n_upd):
+                pf.sync(); tq = time.time()
                 k = int(a.batch * a.mix_expert) if experts.has_tr else 0
                 tb = rb.sample(a.batch - k, a.device)
                 if k:
                     ex = experts.transitions(k, a.device, agent)
                     tb = {key: torch.cat([tb[key], ex[key]]) for key in tb}
-                mets.append(agent.update(tb, experts.sample(a.batch, a.device), a.batch - k))
+                eb = experts.sample(a.batch, a.device)
+                pf.sync(); pf.t["replay"] += time.time() - tq; tq = time.time()
+                mets.append(agent.update(tb, eb, a.batch - k))
+                pf.gpu(); pf.sync(); pf.t["update"] += time.time() - tq; pf.upd += 1
         if t >= next_eval:
-            f = evaluate(agent, ev, len(seen) + len(unseen))
-            fs, fu = float(np.mean(f[:len(seen)])), float(np.mean(f[len(seen):]))
+            tq = time.time()
+            keep = t // a.rollout_every > (next_eval - a.eval_every) // a.rollout_every or t >= a.steps
+            f, roll = evaluate(agent, ev, ev_clips, keep)
+            fs, fu = float(np.mean(f[:ns])) if ns else float("nan"), float(np.mean(f[ns:]))
+            lo, hi = boot_ci(f[ns:])
+            for ci, (c, x) in enumerate(zip(ev_clips, f)):
+                ew.writerow([t, "seen" if ci < ns else "unseen", ci, c["file"], c["t0"], round(float(x), 4)])
+            efile.flush()
+            if roll is not None:
+                (out / "rollouts").mkdir(exist_ok=True)
+                np.savez_compressed(out / "rollouts" / f"eval_{t}.npz", **{f"{g}_{ci}": np.array(roll[ci][g]) for ci in roll
+                                                                          for g in ("obs", "ach", "want")},
+                                    files=np.array([c["file"] for c in ev_clips]), n_seen=ns)
             tp, fp, fn = tr_cnt; p, r = tp / max(tp + fp, 1), tp / max(tp + fn, 1); ftr = 2 * p * r / max(p + r, 1e-9)
             mm = {k: float(torch.stack([x[k] for x in mets if k in x]).mean()) if any(k in x for x in mets) else float("nan")
                   for k in ("fb", "orth", "q_fb", "disc_loss", "disc_r", "key_r")}
-            row = [t, round((time.time() - start) / 60, 1), round(fs, 4), round(fu, 4), round(float(ftr), 4)] + [round(mm[k], 4) for k in mm]
+            row = [t, round((time.time() - start) / 60, 1), round(fs, 4), round(fu, 4), round(float(ftr), 4)] + [round(mm[k], 4) for k in mm] \
+                + [round(lo, 4), round(hi, 4), len(f) - ns]
             log.writerow(row); logf.flush()
             print(dict(zip(["steps", "min", "f1_seen", "f1_unseen", "f1_train_track"], row[:5])), mm,
-                  "seen", [round(float(x), 3) for x in f[:len(seen)]], "unseen", [round(float(x), 3) for x in f[len(seen):]], flush=True)
-            mets = []; tr_cnt[:] = 0; next_eval += a.eval_every
+                  "seen", [round(float(x), 3) for x in f[:ns]], "unseen", [round(float(x), 3) for x in f[ns:]], flush=True)
+            mets = []; tr_cnt[:] = 0; next_eval += a.eval_every; pf.t["eval"] += time.time() - tq
+        if t >= next_prof:
+            pf.row(t); next_prof += a.profile_every
         if t >= next_save or t >= a.steps:
             torch.save(dict(agent=agent.state_dict(), steps=t), out / "ckpt.pt"); next_save += a.save_every
     venv.close(); ev.close()
