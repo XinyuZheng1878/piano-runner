@@ -128,12 +128,13 @@ colcon build --packages-select rm_ros_interfaces rm_driver rm_l20_driver
 1. 盒子要和机械臂在同一网段（192.168.1.x）：
    - 如果第 1 步已经能 ping 通 192.168.1.19，用盒子在这个网段的地址作为 `udp_ip`；
    - 如果 ping 不通，告诉操作员需要用网线把盒子接到机械臂所在的交换机，并给这个网口配一个 192.168.1.x 的地址（比如 192.168.1.100）。按安全规则第 5 条先征得同意。
-2. 启动右臂驱动。只启动驱动本身，不启动 MoveIt / RViz：
+2. 启动右臂驱动。只启动驱动本身，不启动 MoveIt / RViz。参数要全部用 `-p` 写在命令里：带命名空间时 `rm_75_config.yaml` 里的参数不生效，端口会退回默认的 8081，导致一直连不上：
 
    ```bash
    ros2 run rm_driver rm_driver --ros-args -r __ns:=/right_arm \
-     --params-file $(ros2 pkg prefix rm_driver)/share/rm_driver/config/rm_75_config.yaml \
-     -p arm_ip:=192.168.1.19 -p udp_ip:=<盒子在 192.168.1.x 的地址> -p udp_port:=8090 \
+     -p arm_ip:=192.168.1.19 -p tcp_port:=8080 -p arm_type:=RM_75 -p arm_dof:=7 \
+     -p udp_ip:=<盒子在 192.168.1.x 的地址> -p udp_port:=8090 -p udp_cycle:=5 \
+     -p udp_joint_speed_state:=true -p trajectory_mode:=0 -p radio:=0 \
      -p "arm_joints:=[right_joint1,right_joint2,right_joint3,right_joint4,right_joint5,right_joint6,right_joint7]"
    ```
 

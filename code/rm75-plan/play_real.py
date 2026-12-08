@@ -16,6 +16,8 @@ Safety (defaults are the safe ones):
   * the arm must already be near the first row (<= --max-start rad per joint) and is ramped there over --ramp s;
   * tracking error above --max-err rad, a missing joint_states, or Ctrl-C stops the arm stream (the controller
     holds the last point) and sends the hands back to their start pose.
+Joint 1 of the right arm is offset by +90 deg (--j1-offset): the real right base is turned 90 deg vs the sim.
+Joint 7 of the right arm is offset by -28 deg (--j7-offset): the real hand is mounted rolled ~28 deg vs the sim.
 Only the sides that move in the file are commanded (right-hand pieces leave the left arm and hand alone).
 
   python3 play_real.py ode_best.csv                 # dry run
@@ -27,6 +29,8 @@ import numpy as np
 ARM = {"right": slice(0, 7), "left": slice(27, 34)}
 HAND = {"right": slice(7, 27), "left": slice(34, 54)}
 DT = 0.05
+J1_OFFSET_DEG = {"right": 90.0, "left": 0.0}  # real joint 1 = file joint 1 + this (real right base is turned 90 deg vs the sim)
+J7_OFFSET_DEG = {"right": -28.0, "left": 0.0}  # real joint 7 = file joint 7 + this (real hand is mounted rolled vs the sim)
 
 
 def load(path):
@@ -43,6 +47,8 @@ def prepare(C, a):
     if a.side != "auto":
         sides = [a.side] if a.side != "both" else ["right", "left"]
     for s in sides:
+        C[:, ARM[s].start] += np.radians(a.j1_offset if a.j1_offset is not None else J1_OFFSET_DEG[s])
+        C[:, ARM[s].start + 6] += np.radians(a.j7_offset if a.j7_offset is not None else J7_OFFSET_DEG[s])
         C[:, ARM[s].start + 1] += a.lift
         if a.no_press:
             C[:, HAND[s]] = C[0, HAND[s]]
@@ -51,7 +57,9 @@ def prepare(C, a):
 
 def report(C, sides, a):
     dur = (len(C) - 1) * DT * a.slow
-    print(f"rows {len(C)}  playback {dur:.1f} s (x{a.slow} slower)  sides {sides}  lift {a.lift} rad  no_press {a.no_press}")
+    print(f"rows {len(C)}  playback {dur:.1f} s (x{a.slow} slower)  sides {sides}  lift {a.lift} rad  no_press {a.no_press}"
+          f"  joint1 offset {[a.j1_offset if a.j1_offset is not None else J1_OFFSET_DEG[s] for s in sides]} deg"
+          f"  joint7 offset {[a.j7_offset if a.j7_offset is not None else J7_OFFSET_DEG[s] for s in sides]} deg")
     for s in sides:
         arm, hand = C[:, ARM[s]], C[:, HAND[s]]
         v = np.abs(np.diff(arm, axis=0)).max(0) / (DT * a.slow)
@@ -70,6 +78,9 @@ def main():
     ap.add_argument("--side", default="auto", choices=["auto", "right", "left", "both"])
     ap.add_argument("--slow", type=float, default=4.0); ap.add_argument("--lift", type=float, default=0.08)
     ap.add_argument("--no-press", action="store_true")
+    ap.add_argument("--j1-offset", type=float, default=None, help="degrees added to arm joint 1 (default: right 90, left 0)")
+    ap.add_argument("--log", default="auto", help="CSV of commanded vs measured arm joints per control tick ('auto' = play_log_<file>_<time>.csv, 'none' = off)")
+    ap.add_argument("--j7-offset", type=float, default=None, help="degrees added to arm joint 7 (default: right -28, left 0)")
     ap.add_argument("--ramp", type=float, default=5.0); ap.add_argument("--max-start", type=float, default=0.3)
     ap.add_argument("--max-err", type=float, default=0.2); ap.add_argument("--rate", type=float, default=100.0)
     ap.add_argument("--written-topic", default="", help="L20 driver ~/command_written topic for write gating, e.g. /l20_dual_rs485_driver/right/command_written")
@@ -117,7 +128,25 @@ def main():
         while time.monotonic() < end:
             rclpy.spin_once(node, timeout_sec=0.002)
 
+    LOG = []
+    log_path = None if a.log == "none" else (a.log if a.log != "auto" else
+               f"play_log_{a.file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}_{time.strftime('%Y%m%d_%H%M%S')}.csv")
+
+    def log(phase, row, s, cmd, hand_row):
+        if log_path and node.q[s] is not None:
+            LOG.append([time.monotonic(), phase, row, s, *np.round(cmd, 5), *np.round(node.q[s], 5), *np.round(hand_row)])
+
+    def save_log():
+        if log_path and LOG:
+            with open(log_path, "w", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(["t", "phase", "row", "side"] + [f"cmd_j{j}" for j in range(1, 8)] + [f"meas_j{j}" for j in range(1, 8)]
+                           + [f"hand_cmd{c}" for c in range(20)])
+                w.writerows(LOG)
+            print(f"log: {log_path} ({len(LOG)} rows; joint 1/7 include the real-robot offsets)")
+
     def stop(reason):
+        save_log()
         print("STOP:", reason)
         for s in sides:
             node.pending = False; node.hand(s, C[0, HAND[s]])
@@ -140,6 +169,7 @@ def main():
         for i in range(1, n + 1):
             for s in sides:
                 node.arm(s, q0[s] + (C[0, ARM[s]] - q0[s]) * i / n)
+                log("ramp", 0, s, q0[s] + (C[0, ARM[s]] - q0[s]) * i / n, C[0, HAND[s]])
             spin(1.0 / a.rate)
         spin(1.0)
         # playback
@@ -153,6 +183,7 @@ def main():
             for s in sides:
                 cmd = C[i, ARM[s]] * (1 - f) + C[i + 1, ARM[s]] * f
                 node.arm(s, cmd)
+                log("play", i, s, cmd, C[i, HAND[s]])
                 if time.monotonic() - node.q_t[s] > 0.5:
                     stop(f"{s} joint_states stale")
                 lag = C[max(i - 2, 0), ARM[s]]  # the arm may trail the stream by a few rows
