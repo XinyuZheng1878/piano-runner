@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/snap/fb98_graph_check/controller-baseline/fb/graph_update.py", line 35, in __init__
+    self.metrics = agent.update(self.tb, self.eb, n_online, self.noise)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/snap/fb98_graph_check/controller-baseline/fb/train_fb.py", line 253, in update
+    obs = self.inp(tb["obs"], score, update=True); nobs = self.inp(tb["next_obs"], nscore, update=True)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/snap/fb98_graph_check/controller-baseline/fb/train_fb.py", line 225, in inp
+    o = self.normalize(torch.as_tensor(obs, dtype=torch.float32, device=self.a.device), update)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/snap/fb98_graph_check/controller-baseline/fb/train_fb.py", line 215, in normalize
+    xc = x[:, self.cont]
+torch.AcceleratorError: CUDA error: operation not permitted when stream is capturing
+Search for `cudaErrorStreamCaptureUnsupported' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Returning 900 (CUDA_ERROR_STREAM_CAPTURE_UNSUPPORTED) from cuStreamSynchronize
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/snap/fb98_graph_check/controller-baseline/fb/test_graph_update.py", line 66, in test_cuda_graph_matches_eager_and_reports_speed
+    sg = GraphedUpdate(small, stb, seb, small.a.batch)
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/snap/fb98_graph_check/controller-baseline/fb/graph_update.py", line 34, in __init__
+    with torch.cuda.graph(self.graph):
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/torch/cuda/graphs.py", line 1210, in __exit__
+    self.cuda_graph.capture_end()
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/torch/cuda/graphs.py", line 649, in capture_end
+    self.capture_end_pre()
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/env2/lib/python3.10/site-packages/torch/cuda/graphs.py", line 630, in capture_end_pre
+    super().capture_end_pre()
+torch.AcceleratorError: CUDA error: operation failed due to a previous error during capture
+Search for `cudaErrorStreamCaptureInvalidated' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
