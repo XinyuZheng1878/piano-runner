@@ -142,4 +142,4 @@ if __name__ == "__main__":
     cfg = json.loads(args[1]) if len(args) > 1 else {}
     for c in args[0].split(","):
         ctl = getattr(importlib.import_module(mod), cls)(**cfg)
-        print(json.dumps(dict(clip=int(c), nps=clips[int(c)]["notes_per_s"], **run(clips[int(c)], ctl))), flush=True)
+        r_ = run(clips[int(c)], ctl); print(json.dumps(dict(clip=int(c), nps=clips[int(c)]["notes_per_s"], loc=getattr(ctl, "loc_info", None), **r_)), flush=True)
