@@ -1,0 +1,21 @@
+-rw-r--r-- 1 root root 242426923 Dec  9 03:29 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb82_rrel_s0/ckpt.pt
+6500004,1009.9,0.4112,0.2804,0.453,103.0157,1121.601,819.5929,0.0386,-5.1199,nan,0.2536,0.307,40
+7000000,1095.2,0.4289,0.2998,0.4551,99.719,1102.6869,837.9211,0.0384,-5.1487,nan,0.2716,0.3289,40
+2026-12-09T05:56:14Z free cores 19.9
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261024: posture.tsv drops 0 wrong-posture takes, keeps 50
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261105: posture.tsv drops 100 wrong-posture takes, keeps 4
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261109: posture.tsv drops 48 wrong-posture takes, keeps 2
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261111: posture.tsv drops 59 wrong-posture takes, keeps 33
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261112: posture.tsv drops 0 wrong-posture takes, keeps 4
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261119: posture.tsv drops 0 wrong-posture takes, keeps 128
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261123: posture.tsv drops 0 wrong-posture takes, keeps 43
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261125: posture.tsv drops 0 wrong-posture takes, keeps 118
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261126: posture.tsv drops 0 wrong-posture takes, keeps 162
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261202: posture.tsv drops 70 wrong-posture takes, keeps 37
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261202_有误: posture.tsv drops 0 wrong-posture takes, keeps 32
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/human/shadow/20261203: posture.tsv drops 140 wrong-posture takes, keeps 21
+646 expert clips, train pool 374 clips, unseen eval 40 (pieces held out)
+resumed at 7000000
+experts: {'sac': 19680, 'human': 631479} windows, D human share 0.5, 417 wrong-posture takes dropped
+D features sac: q mean +0.424 sd 0.626, dq mean +0.034 sd 1.304, tip mean +0.218 sd 1.166, dtip mean -0.043 sd 1.310
+D features human: q mean +0.110 sd 0.167, dq mean +0.002 sd 0.329, tip mean +0.743 sd 1.374, dtip mean -0.001 sd 0.571
