@@ -8,7 +8,12 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(1, str(HERE.parent / "rm75-plan7")); sys.path.insert(0, str(HERE.parents[2] / "diag"))
+import os
 import plan8 as S8, diagnose as D, rm75_env as E
+if os.environ.get("P8_THUMB_SWAP") == "1":  # thumb channels 5/10 swapped (joint0 <- ch5, joint1 <- ch10), as the MJCF ranges suggest
+    from robopianist.models.hands import rm75_l20_mapping as _M
+    _M.JOINT_MAP[0], _M.JOINT_MAP[1] = 5, 10
+    S8.S.THUMB_POSE.update({"right": {5: 51, 0: 204, 11: 230, 10: 204}, "left": {5: 26, 0: 204, 11: 255, 10: 204}})
 
 def lag(v):
     return {f: (int(v[0]) if f == 0 else int(v[1])) for f in range(5)}

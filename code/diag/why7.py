@@ -9,10 +9,15 @@ sys.path.insert(0, str(HERE.parent / "rm75-plan7")); sys.path.insert(0, str(HERE
 import plan7 as S, diagnose as D, rm75_env as E
 
 ap = argparse.ArgumentParser(); ap.add_argument("--clip", type=int); ap.add_argument("--modes", default="ideal,x30")
-ap.add_argument("--out", default="diag/out_why7"); a = ap.parse_args()
+ap.add_argument("--out", default="diag/out_why7"); ap.add_argument("--plan8", type=int, default=0); a = ap.parse_args()
 S.THUMB, S.ASSIGN, S.MOVE, S.PRESS_LAG, S.WAIT_ARRIVE = 1, "phrase", "liftfit", 1, 1
+if a.plan8:  # plan8 best (all_c01)
+    sys.path.insert(0, str(HERE.parent / "rm75-plan8")); import plan8 as S8
+    S8.CUT, S8.PROFILE, S8.LAG = 1, "trap", {0: 1, 1: 2, 2: 2, 3: 2, 4: 2}; S.F.CONT_W = 0.01
+    S.build = S8.build; S.PRESS_LAG = 1
 c = json.load(open(Path(E.__file__).parent / "out" / "clips.json"))["clips"][a.clip]
 g = E.make_seg_env([c], seed=0); pl = S.Planner7(g); tgt, info = S.build(pl)
+PRESS_LAG = max(S8.LAG.values()) if a.plan8 else S.PRESS_LAG
 T = len(tgt); K = len(pl.key_y)
 # who should play each wanted (t, key): note record + side
 owner = {}
@@ -44,7 +49,7 @@ for m in a.modes.split(","):
             si = 0 if s == "right" else 1
             if not ok:
                 cz = "dropped(no finger)"
-            elif t < n["t0"] + S.PRESS_LAG + 1:
+            elif t < n["t0"] + PRESS_LAG + 1:
                 cz = "onset(first frames)"
             elif t >= n["t1"] - S.Q.RELEASE_EARLY:
                 cz = "release_early"
