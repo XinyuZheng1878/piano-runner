@@ -1,0 +1,23 @@
+2026-12-09T03:06:30Z free cores 88.5
+12 expert clips, train pool 374 clips, unseen eval 40 (pieces held out)
+experts: {'sac': 19680, 'human': 0} windows, D human share uniform, 0 wrong-posture takes dropped
+D features sac: q mean +0.424 sd 0.626, dq mean +0.034 sd 1.304, tip mean +0.218 sd 1.166, dtip mean -0.043 sd 1.310
+[W1209 03:07:49.557543222 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 176160768 bytes (free: 216727552, total: 50866487296).
+[W1209 03:07:49.559393299 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 176160768 bytes (free: 225116160, total: 50866487296).
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uv_python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uv_python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/uv_python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "controller-baseline/fb/train_fb.py", line 771, in <module>
+    main()
+  File "controller-baseline/fb/train_fb.py", line 672, in main
+    rb = Replay(a.buffer, a.z_dim, a.buffer_device)
+  File "controller-baseline/fb/train_fb.py", line 352, in __init__
+    self.d = {k: torch.zeros(cap, dim or z_dim, dtype=t, device=device) for k, (dim, t) in self.SPEC.items()}
+  File "controller-baseline/fb/train_fb.py", line 352, in <dictcomp>
+    self.d = {k: torch.zeros(cap, dim or z_dim, dtype=t, device=device) for k, (dim, t) in self.SPEC.items()}
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 168.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 214.69 MiB is free. Process 235502 has 41.96 GiB memory in use. Including non-PyTorch memory, this process has 5.15 GiB memory in use. Of the allocated memory 4.66 GiB is allocated by PyTorch, and 32.13 MiB is reserved by PyTorch but unallocated. If reserved but unallocated me
