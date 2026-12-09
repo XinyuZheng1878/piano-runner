@@ -76,6 +76,7 @@ def build_args(argv=None):
     A("--torch-threads", type=int, default=8)
     A("--compile", action="store_true", help="torch.compile the F / B / actor / critic forwards (not D: its gradient penalty needs double backward)")
     A("--amp", default="none", choices=["none", "bf16"], help="bf16 autocast inside the network forwards; losses, FK, solves stay fp32")
+    A("--graph", action="store_true", help="capture fixed-shape gradient updates in one CUDA graph (CUDA, fp32 only)")
     A("--tf32", action="store_true", help="allow TF32 for fp32 matmuls on CUDA")
     return ap.parse_args(argv)
 
@@ -120,13 +121,18 @@ class Agent:
         self.cont = cont.to(dev)
         self.norm = torch.nn.BatchNorm1d(int(cont.sum()), affine=False, momentum=0.01).to(dev)
         self.Bt, self.Ft, self.Qt, self.QAt = (copy.deepcopy(x) for x in (self.B, self.F, self.Q, self.QA))
-        self.opt = dict(F=torch.optim.Adam(self.F.parameters(), lr=a.lr_f), B=torch.optim.Adam(self.B.parameters(), lr=a.lr_b),
-                        pi=torch.optim.Adam(self.pi.parameters(), lr=a.lr_actor), Q=torch.optim.Adam(self.Q.parameters(), lr=a.lr_critic),
-                        D=torch.optim.Adam(self.D.parameters(), lr=a.lr_disc), QA=torch.optim.Adam(self.QA.parameters(), lr=a.lr_critic))
+        cap = bool(getattr(a, "graph", False))
+        self.opt = dict(F=torch.optim.Adam(self.F.parameters(), lr=a.lr_f, capturable=cap), B=torch.optim.Adam(self.B.parameters(), lr=a.lr_b, capturable=cap),
+                        pi=torch.optim.Adam(self.pi.parameters(), lr=a.lr_actor, capturable=cap), Q=torch.optim.Adam(self.Q.parameters(), lr=a.lr_critic, capturable=cap),
+                        D=torch.optim.Adam(self.D.parameters(), lr=a.lr_disc, capturable=cap), QA=torch.optim.Adam(self.QA.parameters(), lr=a.lr_critic, capturable=cap))
         n = a.batch
         self.off = 1 - torch.eye(n, device=dev); self.off_sum = self.off.sum()
         w = torch.tensor([a.lam ** k for k in range(a.seq)], device=dev)
         self.win_w = w / w.sum()
+        self.z_ratios = torch.tensor([a.ratio_goal, a.ratio_expert, a.ratio_score,
+                                      max(0.0, 1 - a.ratio_goal - a.ratio_expert - a.ratio_score)], device=dev)
+        # multinomial normalizes its weights; retain that behavior even for user-supplied ratios summing above one.
+        self.z_cum = (self.z_ratios / self.z_ratios.sum()).cumsum(0)
         self._speed()
 
     def _speed(self):
@@ -155,6 +161,15 @@ class Agent:
             wrap(m, "forward", a.compile)
         wrap(self.D, "compute_logits", False)
 
+    def set_capturable_adam(self):
+        """Make existing Adam state graph-safe (used before the first graph capture)."""
+        for opt in self.opt.values():
+            for group in opt.param_groups:
+                group["capturable"] = True
+            for p, state in opt.state.items():
+                if "step" in state and torch.is_tensor(state["step"]):
+                    state["step"] = state["step"].to(p.device)
+
     def d_norm(self, f, update=False):
         """--disc-relative D input: running-normalised hand-shape features (fb/hand_fk.py)."""
         if update:
@@ -172,8 +187,21 @@ class Agent:
     def project(self, z):
         return math.sqrt(z.shape[-1]) * Fn.normalize(z, dim=-1)
 
-    def sample_z(self, n):
-        return self.project(torch.randn(n, self.a.z_dim, device=self.a.device))
+    def sample_z(self, n, eps=None):
+        return self.project(torch.randn(n, self.a.z_dim, device=self.a.device) if eps is None else eps)
+
+    def draw_noise(self, n, n_online):
+        """All stochastic inputs consumed by one fixed-shape update."""
+        d, dev = self.a.z_dim, self.a.device
+        out = dict(z=torch.randn(n, d, device=dev), src=torch.rand(n, 1, device=dev),
+                   perm=torch.rand(n, device=dev).argsort(), ez=torch.randint(0, n, (n,), device=dev),
+                   rel=torch.rand(n, 1, device=dev), na=torch.randn(n, ACT_DIM, device=dev),
+                   pa=torch.randn(n, ACT_DIM, device=dev))
+        if self.a.reg > 0:
+            out.update(j=torch.randint(0, n, (n_online,), device=dev), al=torch.rand(n_online, 1, device=dev))
+        if self.a.aux > 0:
+            out["nax"] = torch.randn(n, ACT_DIM, device=dev)
+        return out
 
     @torch.no_grad()
     def track_z(self, score):
@@ -215,10 +243,12 @@ class Agent:
         return m - pen * d
 
     # --- one gradient update
-    def update(self, tb, eb, n_online):
+    def update(self, tb, eb, n_online, noise=None):
         """tb: transitions (first n_online from the replay, the rest expert transitions); eb: expert states with
         the window of keys the expert reached from there on (future window, same timing as the tracking z)."""
         a = self.a
+        if noise is None:
+            noise = self.draw_noise(tb["obs"].shape[0], n_online)
         score, nscore = tb["score"], tb["next_score"]
         obs = self.inp(tb["obs"], score, update=True); nobs = self.inp(tb["next_obs"], nscore, update=True)
         act, nach = tb["action"], tb["ach"]
@@ -233,7 +263,7 @@ class Agent:
         # discriminator: expert (obs, z_expert) vs online replay only (expert transitions mixed into tb are not negatives)
         if a.reg > 0:
             on_o, on_z = obs[:n_online], z_roll[:n_online]
-            j = torch.randint(0, eobs.shape[0], (n_online,), device=obs.device)
+            j = noise["j"].remainder(eobs.shape[0])
             ezz = ez[j]
             if self.fk is not None:
                 with torch.no_grad():   # one FK pass per update: expert rows, then the whole transition batch
@@ -244,7 +274,7 @@ class Agent:
                 eo, on_o = self.d_in(eobs[j]), self.d_in(on_o)
             el = self.D.compute_logits(eo, ezz); ul = self.D.compute_logits(on_o, on_z)
             dl = (-Fn.logsigmoid(el) + Fn.softplus(ul)).mean()
-            al = torch.rand(n_online, 1, device=obs.device)
+            al = noise["al"]
             xi = (al * eo + (1 - al) * on_o).requires_grad_(True); zi = (al * ezz + (1 - al) * on_z).requires_grad_(True)
             g = autograd.grad(self.D.compute_logits(xi, zi).sum(), [xi, zi], create_graph=True)
             gp = ((torch.cat(g, 1).norm(2, dim=1) - 1) ** 2).mean()
@@ -253,20 +283,18 @@ class Agent:
         # z for this batch: goal / expert window / own score window / random, relabel a fraction
         with torch.no_grad():
             n = obs.shape[0]
-            z = self.sample_z(n)
-            src = torch.multinomial(torch.tensor([a.ratio_goal, a.ratio_expert, a.ratio_score,
-                                                  max(0.0, 1 - a.ratio_goal - a.ratio_expert - a.ratio_score)],
-                                                 device=obs.device), n, replacement=True)[:, None]
-            zg = self.project(self.B(nach[torch.randperm(n, device=obs.device)]))
+            z = self.sample_z(n, noise["z"])
+            src = (noise["src"] >= self.z_cum).sum(1, keepdim=True)
+            zg = self.project(self.B(nach[noise["perm"]]))
             zs = self.track_z(score)
-            z = torch.where(src == 0, zg, z); z = torch.where(src == 1, ez[torch.randint(0, ez.shape[0], (n,), device=obs.device)], z)
+            z = torch.where(src == 0, zg, z); z = torch.where(src == 1, ez[noise["ez"].remainder(ez.shape[0])], z)
             z = torch.where(src == 2, zs, z)
-            rel = torch.rand(n, 1, device=obs.device) < a.relabel
+            rel = noise["rel"] < a.relabel
             z = torch.where(rel, z, z_roll)
             on_score = torch.where(rel, src == 2, tb["trk"] > 0.5).float()  # z = tracking z of this score
         # FB
         with torch.no_grad():
-            na = self.pi(nobs, z, a.actor_std).sample(clip=a.stddev_clip)
+            na = self.pi(nobs, z, a.actor_std).sample(clip=a.stddev_clip, eps=noise["na"])
             tF = self.Ft(nobs, z, na); tB = self.Bt(nach)
             tM = self.unc(torch.matmul(tF, tB.T), a.pess_fb)
         Fs = self.F(obs, z, act); Bm = self.B(nach)
@@ -281,7 +309,7 @@ class Agent:
                 nq = self.unc((tF * z).sum(-1), a.pess_fb)
                 # binary key goals repeat a lot (e.g. silence): cov can be near singular -> ridge + solve
                 cov = Bm.T @ Bm / Bm.shape[0] + 1e-2 * torch.eye(Bm.shape[1], device=Bm.device)
-                ir = (torch.linalg.solve(cov, Bm.T).T * z).sum(-1)
+                ir = (torch.linalg.solve_ex(cov, Bm.T, check_errors=False)[0].T * z).sum(-1)
                 tq = ir + disc.squeeze(-1) * nq
             q = 0.5 * Fs.shape[0] * Fn.mse_loss((Fs * z).sum(-1), tq.expand(Fs.shape[0], -1))
             loss = loss + a.q_loss * q
@@ -305,7 +333,7 @@ class Agent:
                 want = score[:, 0]; on = nach
                 rk = ((on * want).sum(-1) - (on * (1 - want)).sum(-1) - ((1 - on) * want).sum(-1)) / want.sum(-1).clamp(min=1)
                 zn = self.track_z(nscore)  # the tracking intent moves on with the score
-                nax = self.pi(nobs, zn, a.actor_std).sample(clip=a.stddev_clip)
+                nax = self.pi(nobs, zn, a.actor_std).sample(clip=a.stddev_clip, eps=noise["nax"])
                 nva = self.unc(self.QAt(nobs, zn, nax), a.pess_critic)
                 tqa = rk[:, None] + disc * nva
             QAs = self.QA(obs, z, act)
@@ -314,7 +342,7 @@ class Agent:
             self.opt["QA"].zero_grad(set_to_none=True); qal.backward(); self.opt["QA"].step()
             m["key_r"] = (rk[:, None] * on_score).sum() / on_score.sum().clamp(min=1)
         # actor
-        pa = self.pi(obs, z, a.actor_std).sample(clip=a.stddev_clip)
+        pa = self.pi(obs, z, a.actor_std).sample(clip=a.stddev_clip, eps=noise["pa"])
         qfb = self.unc((self.F(obs, z, pa) * z).sum(-1), a.pess_actor)
         al = -qfb.mean()
         if a.reg > 0:
@@ -623,6 +651,9 @@ def human_clips(dirs, min_notes=4):
 # ----------------------------------------------------------------------------------------------- main
 def main(argv=None):
     a = build_args(argv)
+    if a.graph:
+        assert str(a.device).startswith("cuda") and torch.cuda.is_available(), "--graph requires a CUDA device"
+        assert a.amp == "none" and not a.compile, "--graph cannot be combined with --amp or --compile"
     torch.manual_seed(a.seed); np.random.seed(a.seed); torch.set_num_threads(a.torch_threads)
     if a.tf32:
         torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
@@ -690,7 +721,7 @@ def main(argv=None):
     if t0 == 0:
         log.writerow(["steps", "minutes", "f1_seen", "f1_unseen", "train_f1_track", "fb", "orth", "q_fb", "disc_loss", "disc_r", "key_r",
                       "f1_unseen_lo", "f1_unseen_hi", "n_unseen"])
-    start = time.time(); t = t0; mets = []; tr_cnt = np.zeros(3)
+    start = time.time(); t = t0; mets = []; tr_cnt = np.zeros(3); gupdate = None
     next_eval = (t0 // a.eval_every + 1) * a.eval_every if t0 else 0; next_save = t0 + a.save_every
     while t < a.steps:
         # intents for this step
@@ -735,7 +766,10 @@ def main(argv=None):
                     tb = {key: torch.cat([tb[key], ex[key]]) for key in tb}
                 eb = experts.sample(a.batch, a.device)
                 pf.sync(); pf.t["replay"] += time.time() - tq; tq = time.time()
-                mets.append(agent.update(tb, eb, a.batch - k))
+                if a.graph and gupdate is None:
+                    from fb.graph_update import GraphedUpdate
+                    gupdate = GraphedUpdate(agent, tb, eb, a.batch - k)
+                mets.append(gupdate(tb, eb) if gupdate is not None else agent.update(tb, eb, a.batch - k))
                 pf.gpu(); pf.sync(); pf.t["update"] += time.time() - tq; pf.upd += 1
         if t >= next_eval:
             tq = time.time()

@@ -483,10 +483,14 @@ class TruncatedNormal(pyd.Normal):
         x = x - x.detach() + clamped_x.detach()
         return x
 
-    def sample(self, clip=None, sample_shape=torch.Size()) -> torch.Tensor:  # type: ignore
+    def sample(self, clip=None, sample_shape=torch.Size(), eps=None) -> torch.Tensor:  # type: ignore
         shape = self._extended_shape(sample_shape)
-        eps = _standard_normal(shape, dtype=self.loc.dtype, device=self.loc.device)
-        eps *= self.scale
+        if eps is None:
+            eps = _standard_normal(shape, dtype=self.loc.dtype, device=self.loc.device)
+        else:
+            assert tuple(eps.shape) == tuple(shape), (eps.shape, shape)
+        # Do not mutate caller-owned noise: CUDA-graph replay keeps it in a static buffer.
+        eps = eps * self.scale
         if clip is not None:
             eps = torch.clamp(eps, -clip, clip)
         x = self.loc + eps
