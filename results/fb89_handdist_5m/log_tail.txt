@@ -1,0 +1,39 @@
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb82_rrel_s0/rollouts/:
+total 3585
+drwxr-xr-x 2 root root    4096 Dec  8 21:49 .
+drwxr-xr-x 3 root root    4096 Dec  8 11:00 ..
+-rw-r--r-- 1 root root 1779840 Dec  8 09:14 eval_14.npz
+-rw-r--r-- 1 root root 1823042 Dec  8 21:49 eval_5000002.npz
+
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb83_rrel_s1/rollouts/:
+total 3585
+drwxr-xr-x 2 root root    4096 Dec  8 22:00 .
+drwxr-xr-x 3 root root    4096 Dec  8 11:01 ..
+-rw-r--r-- 1 root root 1766503 Dec  8 09:14 eval_14.npz
+-rw-r--r-- 1 root root 1822866 Dec  8 22:00 eval_5000002.npz
+
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb84_rsac_s0/rollouts/:
+total 3585
+drwxr-xr-x 2 root root    4096 Dec  8 22:26 .
+drwxr-xr-x 3 root root    4096 Dec  8 11:23 ..
+-rw-r--r-- 1 root root 1779840 Dec  8 09:35 eval_14.npz
+-rw-r--r-- 1 root root 1816420 Dec  8 22:26 eval_5000002.npz
+
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb85_rsac_s1/rollouts/:
+total 3585
+drwxr-xr-x 2 root root    4096 Dec  8 22:29 .
+drwxr-xr-x 3 root root    4096 Dec  8 11:24 ..
+-rw-r--r-- 1 root root 1766503 Dec  8 09:35 eval_14.npz
+-rw-r--r-- 1 root root 1816946 Dec  8 22:29 eval_5000002.npz
+s0 14 rrel {'human_dist': 6.646, 'human_dist_posture': 8.906, 'human_dist_motion': 1.222, 'wrong_rate': 0.946, 'adj_wrong_rate': 0.107, 'jerk': 170.733}
+s0 14 rsac {'human_dist': 6.646, 'human_dist_posture': 8.906, 'human_dist_motion': 1.222, 'wrong_rate': 0.946, 'adj_wrong_rate': 0.107, 'jerk': 170.733}
+s0 14 diff {'human_dist': (0.0, [0.0, 0.0]), 'human_dist_posture': (0.0, [0.0, 0.0]), 'human_dist_motion': (0.0, [0.0, 0.0]), 'wrong_rate': (0.0, [0.0, 0.0]), 'adj_wrong_rate': (0.0, [0.0, 0.0]), 'jerk': (0.0, [0.0, 0.0])}
+s0 5000002 rrel {'human_dist': 7.034, 'human_dist_posture': 7.337, 'human_dist_motion': 5.94, 'wrong_rate': 0.66, 'adj_wrong_rate': 0.227, 'jerk': 733.087}
+s0 5000002 rsac {'human_dist': 9.804, 'human_dist_posture': 10.904, 'human_dist_motion': 7.735, 'wrong_rate': 0.639, 'adj_wrong_rate': 0.195, 'jerk': 1037.47}
+s0 5000002 diff {'human_dist': (-2.77, [-3.439, -2.106]), 'human_dist_posture': (-3.567, [-4.305, -2.825]), 'human_dist_motion': (-1.795, [-2.395, -1.19]), 'wrong_rate': (0.022, [-0.007, 0.05]), 'adj_wrong_rate': (0.032, [0.008, 0.055]), 'jerk': (-304.383, [-385.638, -218.309])}
+s1 14 rrel {'human_dist': 5.437, 'human_dist_posture': 7.168, 'human_dist_motion': 1.232, 'wrong_rate': 0.15, 'adj_wrong_rate': 0.0, 'jerk': 189.693}
+s1 14 rsac {'human_dist': 5.437, 'human_dist_posture': 7.168, 'human_dist_motion': 1.232, 'wrong_rate': 0.15, 'adj_wrong_rate': 0.0, 'jerk': 189.693}
+s1 14 diff {'human_dist': (0.0, [0.0, 0.0]), 'human_dist_posture': (0.0, [0.0, 0.0]), 'human_dist_motion': (0.0, [0.0, 0.0]), 'wrong_rate': (0.0, [0.0, 0.0]), 'adj_wrong_rate': (0.0, [0.0, 0.0]), 'jerk': (0.0, [0.0, 0.0])}
+s1 5000002 rrel {'human_dist': 7.633, 'human_dist_posture': 8.087, 'human_dist_motion': 6.316, 'wrong_rate': 0.678, 'adj_wrong_rate': 0.221, 'jerk': 837.079}
+s1 5000002 rsac {'human_dist': 9.787, 'human_dist_posture': 10.987, 'human_dist_motion': 7.588, 'wrong_rate': 0.626, 'adj_wrong_rate': 0.178, 'jerk': 1027.156}
+s1 5000002 diff {'human_dist': (-2.154, [-2.81, -1.57]), 'human_dist_posture': (-2.9, [-3.621, -2.231]), 'human_dist_motion': (-1.272, [-1.882, -0.768]), 'wrong_rate': (0.053, [0.03, 0.076]), 'adj_wrong_rate': (0.044, [0.02, 0.067]), 'jerk': (-190.077, [-275.351, -111.913])}
