@@ -99,7 +99,7 @@ class Agent:
         dsel = torch.ones(IN, dtype=torch.bool)
         if a.disc_kin:
             dsel[OBS_DIM - ACT_DIM:OBS_DIM] = False; dsel[192] = False
-        self.dsel = dsel.to(dev)
+        self.dsel = dsel.to(dev); self.dsel_i = dsel.nonzero().squeeze(1).to(dev)   # index form: no host sync (CUDA graphs)
         # piano activation rule: key within 0.5 deg of full travel -> normalised state >= 1 - 0.5deg / max angle
         blk = [0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1]
         mx = torch.tensor([math.atan(0.008 / 0.09) if blk[k % 12] else math.atan(0.01 / 0.15) for k in range(N_KEYS)])
@@ -118,7 +118,7 @@ class Agent:
         # running normalisation of the continuous inputs only: key state / sustain (cols 104..192) are 0..1 and
         # rarely active, so dividing by their tiny std would make huge spikes; score frames are binary as well
         cont = torch.ones(OBS_DIM, dtype=torch.bool); cont[104:193] = False
-        self.cont = cont.to(dev)
+        self.cont = cont.to(dev); self.cont_i = cont.nonzero().squeeze(1).to(dev)
         self.norm = torch.nn.BatchNorm1d(int(cont.sum()), affine=False, momentum=0.01).to(dev)
         self.Bt, self.Ft, self.Qt, self.QAt = (copy.deepcopy(x) for x in (self.B, self.F, self.Q, self.QA))
         cap = bool(getattr(a, "graph", False))
@@ -181,7 +181,7 @@ class Agent:
         """discriminator input from a network input row (see dsel)."""
         if self.a.disc_kin:
             x = x.clone(); x[:, 104:192] = (x[:, 104:192] >= self.key_thr).float()
-        return x[:, self.dsel]
+        return x[:, self.dsel_i]
 
     # --- z helpers
     def project(self, z):
@@ -212,12 +212,12 @@ class Agent:
 
     def normalize(self, x, update=False):
         """x: (n, OBS_DIM) raw obs -> normalised continuous part, raw key part."""
-        xc = x[:, self.cont]
+        xc = x[:, self.cont_i]
         if update:
             self.norm.train(); self.norm(xc)
         self.norm.eval()
         with torch.no_grad():
-            out = x.clone(); out[:, self.cont] = self.norm(xc).clamp(-10, 10)
+            out = x.clone(); out[:, self.cont_i] = self.norm(xc).clamp(-10, 10)
             return out
 
     def inp(self, obs, score, update=False):
