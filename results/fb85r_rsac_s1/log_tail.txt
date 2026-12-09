@@ -1,0 +1,8 @@
+-rw-r--r-- 1 root root 242426923 Dec  9 01:21 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb85_rsac_s1/ckpt.pt
+6000008,946.1,0.4776,0.3331,0.4644,86.2868,944.6835,845.5109,0.0342,-5.6608,nan,0.3058,0.36,40
+6500004,1032.2,0.4725,0.3382,0.4731,82.7305,938.6667,869.4682,0.0337,-5.6908,nan,0.3099,0.3662,40
+2026-12-09T07:02:27Z free cores 109.7
+12 expert clips, train pool 374 clips, unseen eval 40 (pieces held out)
+resumed at 6000008
+experts: {'sac': 19680, 'human': 0} windows, D human share uniform, 0 wrong-posture takes dropped
+D features sac: q mean +0.424 sd 0.626, dq mean +0.034 sd 1.304, tip mean +0.218 sd 1.166, dtip mean -0.043 sd 1.310
