@@ -7,7 +7,8 @@ A clip is kept only if its clean episode reaches F1 >= --min-f1; of a kept clip,
 are written. Every clip tried gets a row in <out>/summary_<shard>.tsv.
 
 usage: python fb/record_planner.py --clips out/clips.json --exclude-pieces out/eval_clips.json --out <dir> \
-           [--shard 0 --shards 16] [--episodes 2] [--noise 0.1] [--min-f1 0.7]
+           [--shard 0 --shards 16] [--episodes 2] [--noise 0.1] [--min-f1 0.7] [--planner phrase3:Phrase3]
+--planner module:Class picks the controller (default phrase:PhrasePlanner); it is built with no arguments (its recorded defaults).
 """
 import argparse, json, time
 from pathlib import Path
@@ -34,8 +35,9 @@ def play(env, view, ctl, sigma, rng):
     return rec, 2 * p * rc / max(p + rc, 1e-9)
 
 
-def record_clip(c, ci, episodes, noise, min_f1, seed):
-    from phrase import PhrasePlanner
+def record_clip(c, ci, episodes, noise, min_f1, seed, planner="phrase:PhrasePlanner"):
+    import importlib
+    mod, cls = planner.split(":"); PhrasePlanner = getattr(importlib.import_module(mod), cls)
     env = E.make_seg_env([c], seed=seed, weights=WEIGHTS, finger_ahead=True); view = FBView(env)
     ctl = PhrasePlanner(); rng = np.random.default_rng(seed + ci); eps, f1s = [], []
     for ep in range(episodes):
@@ -56,6 +58,7 @@ def main(argv=None):
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--shards", type=int, default=1)
     ap.add_argument("--episodes", type=int, default=2); ap.add_argument("--noise", type=float, default=0.1)
     ap.add_argument("--min-f1", type=float, default=0.7); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--planner", default="phrase:PhrasePlanner", help="module:Class of the controller (shadow-plan)")
     a = ap.parse_args(argv)
     clips = json.load(open(a.clips))["clips"]
     held = {c["file"] for c in json.load(open(a.exclude_pieces))["clips"]} if a.exclude_pieces else set()
@@ -69,7 +72,7 @@ def main(argv=None):
             continue
         t0 = time.time()
         try:
-            eps, f1s = record_clip(clips[ci], ci, a.episodes, a.noise, a.min_f1, a.seed)
+            eps, f1s = record_clip(clips[ci], ci, a.episodes, a.noise, a.min_f1, a.seed, a.planner)
         except Exception as e:  # one bad clip must not stop the shard
             summ.write(f"{ci}\t{clips[ci]['file']}\terror\t{type(e).__name__}: {e}\n"); summ.flush(); continue
         if eps:
