@@ -14,7 +14,7 @@ solution's velocity to the rail, so even a single kick is absorbed into the redu
   jint      integral on joint error, lateral joints only (J4 spread, THJ5, WRJ2): +0.008 (noisy: 0.471-0.486 over
             gains 0.3-1.0); on flexion joints it presses neighbours (more wrong notes)
   tried, worse or no gain (off): trunc (release a held note when the next one is out of span), finger_lead
-            (velocity feed-forward on finger joints), hover_gate, DP refingering
+            (velocity feed-forward on finger joints), hover_gate, prio (sounding note first when one hand spans far: 0.456-0.463), DP refingering
             (phrase2.py)
   hover_gate (off by default; tried: worse) a hover target out of reach of the planned rail becomes idle
 """
@@ -24,7 +24,8 @@ from ik_nominal import IDLE_Z, IKNominal
 
 DEFAULT = dict(PH_DEFAULT, look=0, lead=0.05, release_early=-0.05, hover_gate=False, hover_reach=0.03, ik_iters=80, rail_obs=True, rail_obs_gain=0.3, ki=0.0,
                trunc=False, trunc_reach=0.03, trunc_gap=0.05,
-               finger_lead=0.0, jint=0.6, jint_max=0.1, jint_lateral=True)
+               finger_lead=0.0, jint=0.6, jint_max=0.1, jint_lateral=True,
+               prio=False, prio_near=0.06, prio_age=0.1, w_held=0.2, w_far=0.1)
 
 
 class _Truncate(IKNominal):
@@ -63,6 +64,31 @@ class Phrase3(PhrasePlanner, _Truncate):
         self.offs = []
         super().reset(gym_env)
         self.bias = [0.0, 0.0]; self.pred_x = [None, None]
+        self._onset = [None] * 10
+        # sounding-note priority: when targets of one hand are far apart, the newest press keeps full weight;
+        # older (held) presses and hovers far from it are down-weighted so the IK stops compromising
+        for side, h in enumerate(self.hands):
+            if getattr(h, "_solve_p3", None) is None:
+                h._solve_p3 = h.solve
+
+            def solve(targets, iters=None, h=h, side=side):
+                c = self.cfg
+                if c["prio"] and targets is not None and len(targets) == 5:
+                    on = [self._onset[side * 5 + g] for g in range(5)]
+                    if any(o is not None for o in on):
+                        g_new = max((g for g in range(5) if on[g] is not None), key=lambda g: on[g])
+                        y_new = targets[g_new][1][1]
+                        targets = list(targets)
+                        for g, tg in enumerate(targets):
+                            if g == g_new or tg is None or tg[0] != "pt" or abs(tg[1][1] - y_new) <= c["prio_near"]:
+                                continue
+                            if on[g] is not None:
+                                if on[g] < on[g_new] - c["prio_age"]:
+                                    targets[g] = (tg[0], tg[1], c["w_held"])
+                            else:
+                                targets[g] = (tg[0], tg[1], c["w_far"])
+                return h._solve_p3(targets, iters)
+            h.solve = solve
         # finger/wrist joints: velocity lead (servo lag) and an integral on joint error (constant offsets)
         cfg = self.cfg; d = self.ph.data
         for h in self.hands:
@@ -89,6 +115,8 @@ class Phrase3(PhrasePlanner, _Truncate):
     def _target(self, f, t):
         tg = super()._target(f, t)
         cfg = self.cfg
+        t0 = next((a for _, a, b in self.segs[f] if a - cfg["lead"] <= t < b - cfg["lead"] - cfg["release_early"]), None)
+        self._onset[f] = t0 if (tg is not None and tg[0] == "pt" and tg[2] == cfg["w_press"]) else None
         if not cfg["hover_gate"] or tg is None or tg[0] != "pt" or tg[2] != cfg["w_hover"] or not hasattr(self, "plan"):
             return tg
         side, g = divmod(f, 5)
