@@ -19,3 +19,4 @@ resumed at 7000000
 experts: {'sac': 19680, 'human': 631479} windows, D human share 0.5, 417 wrong-posture takes dropped
 D features sac: q mean +0.424 sd 0.626, dq mean +0.034 sd 1.304, tip mean +0.218 sd 1.166, dtip mean -0.043 sd 1.310
 D features human: q mean +0.110 sd 0.167, dq mean +0.002 sd 0.329, tip mean +0.743 sd 1.374, dtip mean -0.001 sd 0.571
+{'steps': 7500010, 'min': 32.4, 'f1_seen': 0.3919, 'f1_unseen': 0.2714, 'f1_train_track': 0.3931} {'fb': 84.04854583740234, 'orth': 3191.1806640625, 'q_fb': 942.8270874023438, 'disc_loss': 0.037632133811712265, 'disc_r': -5.301255226135254, 'key_r': nan} seen [0.335, 0.13, 0.332, 0.47, 0.668, 0.384, 0.346, 0.189, 0.479, 0.746, 0.161, 0.463] unseen [0.303, 0.339, 0.251, 0.315, 0.355, 0.209, 0.334, 
