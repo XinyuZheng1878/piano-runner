@@ -61,6 +61,7 @@ def build_args(argv=None):
     A("--ratio-goal", type=float, default=0.1); A("--ratio-expert", type=float, default=0.2)
     A("--ratio-score", type=float, default=0.5); A("--relabel", type=float, default=0.8)
     A("--mix-expert", type=float, default=0.1, help="fraction of each FB batch taken from the expert transitions")
+    A("--act-only-decay", type=float, default=0, help="warm start: the --d-exclude (act_only) share of the expert transitions starts at its frame share and falls linearly to 0 at this many env steps (0 = no decay, pooled sampling)")
     A("--track-prob", type=float, default=0.7, help="fraction of rollout episodes driven by the score's tracking z")
     A("--z-every", type=int, default=40, help="free episodes: steps between new z")
     A("--actor-std", type=float, default=0.2); A("--stddev-clip", type=float, default=0.3)
@@ -414,7 +415,7 @@ class Experts:
     def __init__(self, files, L, device, human_balance=-1.0, d_skip_dirs=()):
         d_skip = {Path(x).resolve() for x in d_skip_dirs}
         O, A, S, starts, src = [], [], [], [], []; off = 0; self.audit = []
-        T = {k: [] for k in ("idx", "next_obs", "next_score", "act")}
+        T = {k: [] for k in ("idx", "next_obs", "next_score", "act", "ao")}
         for f in files:
             d = np.load(f); ep = d["ep"]; n = len(ep)
             obs = d["obs"].astype(np.float32)
@@ -441,6 +442,8 @@ class Experts:
                 T["next_score"].append(ns.astype(np.uint8)); T["act"].append(d["act"].astype(np.float32))
             human = "act" not in d.files; n0 = len(starts)
             d_only = Path(f).resolve().parent in d_skip   # --d-exclude: action transitions only, never a D expert sample
+            if "act" in d.files:
+                T["ao"].append(np.full(n, d_only))
             assert not (d_only and human), f"{f}: --d-exclude needs action-labelled files"
             for e in ([] if d_only else np.unique(ep)):
                 ix = np.where(ep == e)[0]
@@ -463,10 +466,18 @@ class Experts:
         if self.has_tr:
             self.tr_idx = t(T["idx"], torch.long); self.next_obs = t(T["next_obs"], torch.float32)
             self.next_score = t(T["next_score"], torch.uint8); self.act = t(T["act"], torch.float32)
+            ao = np.concatenate(T["ao"]); self.ao_share = float(ao.mean())
+            dv = self.tr_idx.device; self.tr_pools = (torch.as_tensor(np.where(~ao)[0]).to(dv), torch.as_tensor(np.where(ao)[0]).to(dv))
 
-    def transitions(self, b, dev, agent):
-        """Expert transitions (action-labelled files only) in the replay format; z = the score's tracking intent."""
-        j = torch.randint(0, len(self.tr_idx), (b,), device=self.tr_idx.device); i = self.tr_idx[j]
+    def transitions(self, b, dev, agent, ao_frac=None):
+        """Expert transitions (action-labelled files only) in the replay format; z = the score's tracking intent.
+        ao_frac: share drawn from the act_only (--d-exclude) files, the rest from the other action-labelled files; None = pooled."""
+        if ao_frac is None or not (0 < self.ao_share < 1):
+            j = torch.randint(0, len(self.tr_idx), (b,), device=self.tr_idx.device)
+        else:
+            na = int(round(b * ao_frac)); ps, pa = self.tr_pools
+            j = torch.cat([ps[torch.randint(0, len(ps), (b - na,), device=ps.device)], pa[torch.randint(0, len(pa), (na,), device=pa.device)]])
+        i = self.tr_idx[j]
         sc = self.score[i].to(dev).float()
         return dict(obs=self.obs[i].to(dev), next_obs=self.next_obs[j].to(dev), action=self.act[j].to(dev),
                     ach=self.ach[i].to(dev), score=sc, next_score=self.next_score[j].to(dev).float(), z=agent.track_z(sc),
@@ -762,7 +773,8 @@ def main(argv=None):
                 k = int(a.batch * a.mix_expert) if experts.has_tr else 0
                 tb = rb.sample(a.batch - k, a.device)
                 if k:
-                    ex = experts.transitions(k, a.device, agent)
+                    aof = experts.ao_share * max(0.0, 1 - t / a.act_only_decay) if a.act_only_decay > 0 else None
+                    ex = experts.transitions(k, a.device, agent, aof)
                     tb = {key: torch.cat([tb[key], ex[key]]) for key in tb}
                 eb = experts.sample(a.batch, a.device)
                 pf.sync(); pf.t["replay"] += time.time() - tq; tq = time.time()
