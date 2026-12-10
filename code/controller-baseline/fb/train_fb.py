@@ -61,6 +61,7 @@ def build_args(argv=None):
     A("--ratio-goal", type=float, default=0.1); A("--ratio-expert", type=float, default=0.2)
     A("--ratio-score", type=float, default=0.5); A("--relabel", type=float, default=0.8)
     A("--mix-expert", type=float, default=0.1, help="fraction of each FB batch taken from the expert transitions")
+    A("--act-only-mix", type=float, default=0, help="separate batch share for the --d-exclude (act_only) transitions, on top of --mix-expert (which then draws only from the other action files); 0 = off (act_only rows come out of --mix-expert)")
     A("--act-only-decay", type=float, default=0, help="warm start: the --d-exclude (act_only) share of the expert transitions starts at its frame share and falls linearly to 0 at this many env steps (0 = no decay, pooled sampling)")
     A("--track-prob", type=float, default=0.7, help="fraction of rollout episodes driven by the score's tracking z")
     A("--z-every", type=int, default=40, help="free episodes: steps between new z")
@@ -496,6 +497,24 @@ class Experts:
         return dict(obs=self.obs[s].to(dev), score=self.score[s].to(dev).float(), ach=self.ach[idx].to(dev))
 
 
+def expert_batch(experts, batch, mix_expert, act_only_mix, t, act_only_decay, dev, agent):
+    """Draw expert transitions, with an optional fixed act_only share separate from SAC experts."""
+    if act_only_mix == 0:
+        k = int(batch * mix_expert) if experts.has_tr else 0
+        aof = experts.ao_share * max(0.0, 1 - t / act_only_decay) if act_only_decay > 0 else None
+        return (experts.transitions(k, dev, agent, aof) if k else None), k
+    assert act_only_decay == 0, "--act-only-mix requires --act-only-decay 0"
+    assert experts.has_tr and 0 < experts.ao_share < 1, "--act-only-mix requires both --d-exclude (act_only) and other action-labelled expert transitions"
+    ks, ka = int(batch * mix_expert), int(batch * act_only_mix)
+    sac = experts.transitions(ks, dev, agent, 0.0) if ks else None
+    act_only = experts.transitions(ka, dev, agent, 1.0) if ka else None
+    if sac is None:
+        return act_only, ka
+    if act_only is None:
+        return sac, ks
+    return {key: torch.cat([sac[key], act_only[key]]) for key in sac}, ks + ka
+
+
 # ----------------------------------------------------------------------------------------------- eval
 def evaluate(agent, venv, clips, keep=False):
     """Play every clip once with its tracking z, deterministic actor; the eval envs take the clips in turn.
@@ -770,18 +789,16 @@ def main(argv=None):
         if t - t0 >= a.seed_steps and (t // n) % a.update_every == 0:
             for _ in range(n_upd):
                 pf.sync(); tq = time.time()
-                k = int(a.batch * a.mix_expert) if experts.has_tr else 0
-                tb = rb.sample(a.batch - k, a.device)
-                if k:
-                    aof = experts.ao_share * max(0.0, 1 - t / a.act_only_decay) if a.act_only_decay > 0 else None
-                    ex = experts.transitions(k, a.device, agent, aof)
+                ex, k_total = expert_batch(experts, a.batch, a.mix_expert, a.act_only_mix, t, a.act_only_decay, a.device, agent)
+                tb = rb.sample(a.batch - k_total, a.device)
+                if ex is not None:
                     tb = {key: torch.cat([tb[key], ex[key]]) for key in tb}
                 eb = experts.sample(a.batch, a.device)
                 pf.sync(); pf.t["replay"] += time.time() - tq; tq = time.time()
                 if a.graph and gupdate is None:
                     from fb.graph_update import GraphedUpdate
-                    gupdate = GraphedUpdate(agent, tb, eb, a.batch - k)
-                mets.append(gupdate(tb, eb) if gupdate is not None else agent.update(tb, eb, a.batch - k))
+                    gupdate = GraphedUpdate(agent, tb, eb, a.batch - k_total)
+                mets.append(gupdate(tb, eb) if gupdate is not None else agent.update(tb, eb, a.batch - k_total))
                 pf.gpu(); pf.sync(); pf.t["update"] += time.time() - tq; pf.upd += 1
         if t >= next_eval:
             tq = time.time()
