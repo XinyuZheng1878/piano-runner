@@ -1,0 +1,53 @@
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb82_rrel_s0/rollouts/:
+eval_10000004.npz
+eval_14.npz
+eval_15000006.npz
+eval_20000008.npz
+eval_25000010.npz
+eval_5000002.npz
+
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb83_rrel_s1/rollouts/:
+eval_10000004.npz
+eval_14.npz
+eval_15000006.npz
+eval_5000002.npz
+
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb84_rsac_s0/rollouts/:
+eval_10000004.npz
+eval_14.npz
+eval_15000006.npz
+eval_20000008.npz
+eval_5000002.npz
+
+/inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb85_rsac_s1/rollouts/:
+eval_10000004.npz
+eval_14.npz
+eval_15000006.npz
+eval_5000002.npz
+s0 14 rrel {'human_dist': 6.646, 'human_dist_posture': 8.906, 'human_dist_motion': 1.222, 'wrong_rate': 0.946, 'adj_wrong_rate': 0.107, 'jerk': 170.733}
+s0 14 rsac {'human_dist': 6.646, 'human_dist_posture': 8.906, 'human_dist_motion': 1.222, 'wrong_rate': 0.946, 'adj_wrong_rate': 0.107, 'jerk': 170.733}
+s0 14 diff {'human_dist': (0.0, [0.0, 0.0]), 'human_dist_posture': (0.0, [0.0, 0.0]), 'human_dist_motion': (0.0, [0.0, 0.0]), 'wrong_rate': (0.0, [0.0, 0.0]), 'adj_wrong_rate': (0.0, [0.0, 0.0]), 'jerk': (0.0, [0.0, 0.0])}
+s0 5000002 rrel {'human_dist': 7.034, 'human_dist_posture': 7.337, 'human_dist_motion': 5.94, 'wrong_rate': 0.66, 'adj_wrong_rate': 0.227, 'jerk': 733.087}
+s0 5000002 rsac {'human_dist': 9.804, 'human_dist_posture': 10.904, 'human_dist_motion': 7.735, 'wrong_rate': 0.639, 'adj_wrong_rate': 0.195, 'jerk': 1037.47}
+s0 5000002 diff {'human_dist': (-2.77, [-3.439, -2.106]), 'human_dist_posture': (-3.567, [-4.305, -2.825]), 'human_dist_motion': (-1.795, [-2.395, -1.19]), 'wrong_rate': (0.022, [-0.007, 0.05]), 'adj_wrong_rate': (0.032, [0.008, 0.055]), 'jerk': (-304.383, [-385.638, -218.309])}
+s0 10000004 rrel {'human_dist': 7.184, 'human_dist_posture': 7.614, 'human_dist_motion': 6.024, 'wrong_rate': 0.629, 'adj_wrong_rate': 0.21, 'jerk': 791.542}
+s0 10000004 rsac {'human_dist': 10.115, 'human_dist_posture': 11.348, 'human_dist_motion': 7.844, 'wrong_rate': 0.565, 'adj_wrong_rate': 0.167, 'jerk': 1155.272}
+s0 10000004 diff {'human_dist': (-2.931, [-3.628, -2.274]), 'human_dist_posture': (-3.734, [-4.528, -2.941]), 'human_dist_motion': (-1.82, [-2.412, -1.242]), 'wrong_rate': (0.063, [0.038, 0.089]), 'adj_wrong_rate': (0.042, [0.022, 0.063]), 'jerk': (-363.73, [-445.675, -278.329])}
+s0 15000006 rrel {'human_dist': 6.71, 'human_dist_posture': 7.051, 'human_dist_motion': 5.679, 'wrong_rate': 0.569, 'adj_wrong_rate': 0.208, 'jerk': 791.431}
+s0 15000006 rsac {'human_dist': 10.108, 'human_dist_posture': 11.445, 'human_dist_motion': 7.755, 'wrong_rate': 0.553, 'adj_wrong_rate': 0.16, 'jerk': 1195.44}
+s0 15000006 diff {'human_dist': (-3.398, [-4.056, -2.752]), 'human_dist_posture': (-4.395, [-5.13, -3.635]), 'human_dist_motion': (-2.076, [-2.662, -1.502]), 'wrong_rate': (0.016, [-0.009, 0.04]), 'adj_wrong_rate': (0.047, [0.026, 0.069]), 'jerk': (-404.009, [-484.646, -316.887])}
+s0 20000008 rrel {'human_dist': 6.767, 'human_dist_posture': 7.17, 'human_dist_motion': 5.581, 'wrong_rate': 0.561, 'adj_wrong_rate': 0.197, 'jerk': 761.907}
+s0 20000008 rsac {'human_dist': 10.166, 'human_dist_posture': 11.475, 'human_dist_motion': 7.771, 'wrong_rate': 0.485, 'adj_wrong_rate': 0.152, 'jerk': 1259.493}
+s0 20000008 diff {'human_dist': (-3.399, [-4.144, -2.704]), 'human_dist_posture': (-4.304, [-5.086, -3.521]), 'human_dist_motion': (-2.19, [-2.831, -1.608]), 'wrong_rate': (0.077, [0.045, 0.11]), 'adj_wrong_rate': (0.045, [0.025, 0.067]), 'jerk': (-497.585, [-579.949, -414.373])}
+s1 14 rrel {'human_dist': 5.437, 'human_dist_posture': 7.168, 'human_dist_motion': 1.232, 'wrong_rate': 0.15, 'adj_wrong_rate': 0.0, 'jerk': 189.693}
+s1 14 rsac {'human_dist': 5.437, 'human_dist_posture': 7.168, 'human_dist_motion': 1.232, 'wrong_rate': 0.15, 'adj_wrong_rate': 0.0, 'jerk': 189.693}
+s1 14 diff {'human_dist': (0.0, [0.0, 0.0]), 'human_dist_posture': (0.0, [0.0, 0.0]), 'human_dist_motion': (0.0, [0.0, 0.0]), 'wrong_rate': (0.0, [0.0, 0.0]), 'adj_wrong_rate': (0.0, [0.0, 0.0]), 'jerk': (0.0, [0.0, 0.0])}
+s1 5000002 rrel {'human_dist': 7.633, 'human_dist_posture': 8.087, 'human_dist_motion': 6.316, 'wrong_rate': 0.678, 'adj_wrong_rate': 0.221, 'jerk': 837.079}
+s1 5000002 rsac {'human_dist': 9.787, 'human_dist_posture': 10.987, 'human_dist_motion': 7.588, 'wrong_rate': 0.626, 'adj_wrong_rate': 0.178, 'jerk': 1027.156}
+s1 5000002 diff {'human_dist': (-2.154, [-2.81, -1.57]), 'human_dist_posture': (-2.9, [-3.621, -2.231]), 'human_dist_motion': (-1.272, [-1.882, -0.768]), 'wrong_rate': (0.053, [0.03, 0.076]), 'adj_wrong_rate': (0.044, [0.02, 0.067]), 'jerk': (-190.077, [-275.351, -111.913])}
+s1 10000004 rrel {'human_dist': 8.004, 'human_dist_posture': 8.507, 'human_dist_motion': 6.631, 'wrong_rate': 0.624, 'adj_wrong_rate': 0.214, 'jerk': 898.531}
+s1 10000004 rsac {'human_dist': 9.981, 'human_dist_posture': 11.308, 'human_dist_motion': 7.741, 'wrong_rate': 0.567, 'adj_wrong_rate': 0.185, 'jerk': 1121.458}
+s1 10000004 diff {'human_dist': (-1.977, [-2.559, -1.44]), 'human_dist_posture': (-2.801, [-3.495, -2.139]), 'human_dist_motion': (-1.11, [-1.644, -0.653]), 'wrong_rate': (0.057, [0.031, 0.084]), 'adj_wrong_rate': (0.029, [0.003, 0.054]), 'jerk': (-222.927, [-313.734, -134.845])}
+s1 15000006 rrel {'human_dist': 7.75, 'human_dist_posture': 8.192, 'human_dist_motion': 6.439, 'wrong_rate': 0.589, 'adj_wrong_rate': 0.197, 'jerk': 863.155}
+s1 15000006 rsac {'human_dist': 10.052, 'human_dist_posture': 11.452, 'human_dist_motion': 7.734, 'wrong_rate': 0.524, 'adj_wrong_rate': 0.162, 'jerk': 1177.534}
+s1 15000006 diff {'human_dist': (-2.302, [-2.937, -1.706]), 'human_dist_posture': (-3.259, [-3.983, -2.582]), 'human_dist_motion': (-1.295, [-1.872, -0.781]), 'wrong_rate': (0.065, [0.041, 0.089]), 'adj_wrong_rate': (0.035, [0.014, 0.054]), 'jerk': (-314.378, [-406.06, -221.385])}

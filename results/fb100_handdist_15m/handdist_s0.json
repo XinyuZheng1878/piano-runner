@@ -1,0 +1,5472 @@
+{
+ "rrel": {
+  "10000004": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 9.695558547973633,
+     "human_dist_posture": 10.23786735534668,
+     "human_dist_motion": 7.676267623901367,
+     "wrong_rate": 0.6112759643916914,
+     "adj_wrong_rate": 0.1572700296735905,
+     "jerk": 1228.7764892578125
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 8.19509220123291,
+     "human_dist_posture": 9.08399486541748,
+     "human_dist_motion": 6.9274702072143555,
+     "wrong_rate": 0.6314496314496314,
+     "adj_wrong_rate": 0.29238329238329236,
+     "jerk": 848.1465454101562
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 3.4014134407043457,
+     "human_dist_posture": 3.792741060256958,
+     "human_dist_motion": 2.7005410194396973,
+     "wrong_rate": 0.6475644699140402,
+     "adj_wrong_rate": 0.2349570200573066,
+     "jerk": 303.1165466308594
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.782450675964355,
+     "human_dist_posture": 10.74757194519043,
+     "human_dist_motion": 7.666703224182129,
+     "wrong_rate": 0.5432432432432432,
+     "adj_wrong_rate": 0.21351351351351353,
+     "jerk": 790.7410888671875
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.063613891601562,
+     "human_dist_posture": 10.254768371582031,
+     "human_dist_motion": 7.47296667098999,
+     "wrong_rate": 0.5240641711229946,
+     "adj_wrong_rate": 0.18716577540106952,
+     "jerk": 738.072998046875
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 6.486057281494141,
+     "human_dist_posture": 6.287035942077637,
+     "human_dist_motion": 6.237225532531738,
+     "wrong_rate": 0.6041666666666666,
+     "adj_wrong_rate": 0.14166666666666666,
+     "jerk": 408.5577087402344
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.094819068908691,
+     "human_dist_posture": 10.879556655883789,
+     "human_dist_motion": 8.439077377319336,
+     "wrong_rate": 0.5263157894736842,
+     "adj_wrong_rate": 0.13622291021671826,
+     "jerk": 1459.254638671875
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 5.563327789306641,
+     "human_dist_posture": 5.02020788192749,
+     "human_dist_motion": 5.2985734939575195,
+     "wrong_rate": 0.6810631229235881,
+     "adj_wrong_rate": 0.3588039867109635,
+     "jerk": 661.6402587890625
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 2.4486517906188965,
+     "human_dist_posture": 2.8574719429016113,
+     "human_dist_motion": 1.643933653831482,
+     "wrong_rate": 0.7595238095238095,
+     "adj_wrong_rate": 0.28095238095238095,
+     "jerk": 279.8884582519531
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 2.9994938373565674,
+     "human_dist_posture": 3.5346884727478027,
+     "human_dist_motion": 2.4208011627197266,
+     "wrong_rate": 0.7377049180327869,
+     "adj_wrong_rate": 0.24355971896955503,
+     "jerk": 320.6654968261719
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 5.779292583465576,
+     "human_dist_posture": 5.842080116271973,
+     "human_dist_motion": 5.0520148277282715,
+     "wrong_rate": 0.6485013623978202,
+     "adj_wrong_rate": 0.14168937329700274,
+     "jerk": 667.6044311523438
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 9.191232681274414,
+     "human_dist_posture": 10.817220687866211,
+     "human_dist_motion": 6.921987533569336,
+     "wrong_rate": 0.3900709219858156,
+     "adj_wrong_rate": 0.0851063829787234,
+     "jerk": 573.9320068359375
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.253363609313965,
+     "human_dist_posture": 5.835436820983887,
+     "human_dist_motion": 5.426114082336426,
+     "wrong_rate": 0.8095238095238095,
+     "adj_wrong_rate": 0.21611721611721613,
+     "jerk": 968.4796142578125
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 9.200468063354492,
+     "human_dist_posture": 9.584930419921875,
+     "human_dist_motion": 8.40013313293457,
+     "wrong_rate": 0.6225806451612903,
+     "adj_wrong_rate": 0.3,
+     "jerk": 1198.9891357421875
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 4.820090293884277,
+     "human_dist_posture": 4.958672523498535,
+     "human_dist_motion": 4.2234015464782715,
+     "wrong_rate": 0.6717391304347826,
+     "adj_wrong_rate": 0.23043478260869565,
+     "jerk": 819.613037109375
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 8.747648239135742,
+     "human_dist_posture": 9.13917350769043,
+     "human_dist_motion": 8.337217330932617,
+     "wrong_rate": 0.673469387755102,
+     "adj_wrong_rate": 0.21768707482993196,
+     "jerk": 1402.0245361328125
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 8.897137641906738,
+     "human_dist_posture": 8.78089714050293,
+     "human_dist_motion": 7.330759048461914,
+     "wrong_rate": 0.7203065134099617,
+     "adj_wrong_rate": 0.13793103448275862,
+     "jerk": 1383.1212158203125
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 4.74403715133667,
+     "human_dist_posture": 4.80940055847168,
+     "human_dist_motion": 4.098768711090088,
+     "wrong_rate": 0.5241935483870968,
+     "adj_wrong_rate": 0.22983870967741934,
+     "jerk": 362.4467468261719
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.839012145996094,
+     "human_dist_posture": 11.990840911865234,
+     "human_dist_motion": 6.595695495605469,
+     "wrong_rate": 0.6019736842105263,
+     "adj_wrong_rate": 0.16776315789473684,
+     "jerk": 1149.4005126953125
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.63323974609375,
+     "human_dist_posture": 11.406328201293945,
+     "human_dist_motion": 5.787829399108887,
+     "wrong_rate": 0.5222929936305732,
+     "adj_wrong_rate": 0.1337579617834395,
+     "jerk": 324.3319396972656
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 5.639642715454102,
+     "human_dist_posture": 6.012421607971191,
+     "human_dist_motion": 4.6452860832214355,
+     "wrong_rate": 0.5530973451327433,
+     "adj_wrong_rate": 0.24557522123893805,
+     "jerk": 484.2569885253906
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 8.16386604309082,
+     "human_dist_posture": 8.006324768066406,
+     "human_dist_motion": 7.792291164398193,
+     "wrong_rate": 0.5235602094240838,
+     "adj_wrong_rate": 0.24083769633507854,
+     "jerk": 1164.03515625
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.356671333312988,
+     "human_dist_posture": 8.692180633544922,
+     "human_dist_motion": 7.84471321105957,
+     "wrong_rate": 0.6604215456674473,
+     "adj_wrong_rate": 0.21311475409836064,
+     "jerk": 1095.3218994140625
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 4.619920253753662,
+     "human_dist_posture": 4.638763427734375,
+     "human_dist_motion": 4.330422401428223,
+     "wrong_rate": 0.45588235294117646,
+     "adj_wrong_rate": 0.014705882352941176,
+     "jerk": 80.19764709472656
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 8.829824447631836,
+     "human_dist_posture": 8.05856704711914,
+     "human_dist_motion": 8.094159126281738,
+     "wrong_rate": 0.48598130841121495,
+     "adj_wrong_rate": 0.17757009345794392,
+     "jerk": 1064.6597900390625
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 3.2888541221618652,
+     "human_dist_posture": 3.2606639862060547,
+     "human_dist_motion": 2.9687912464141846,
+     "wrong_rate": 0.6621359223300971,
+     "adj_wrong_rate": 0.283495145631068,
+     "jerk": 308.3909606933594
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 5.019812107086182,
+     "human_dist_posture": 5.611940383911133,
+     "human_dist_motion": 3.8696253299713135,
+     "wrong_rate": 0.7382920110192838,
+     "adj_wrong_rate": 0.2975206611570248,
+     "jerk": 340.0924072265625
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 3.640824317932129,
+     "human_dist_posture": 4.170412063598633,
+     "human_dist_motion": 2.569671630859375,
+     "wrong_rate": 0.7841269841269841,
+     "adj_wrong_rate": 0.18412698412698414,
+     "jerk": 293.1217041015625
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.5224504470825195,
+     "human_dist_posture": 6.9582343101501465,
+     "human_dist_motion": 4.917760848999023,
+     "wrong_rate": 0.7563559322033898,
+     "adj_wrong_rate": 0.23728813559322035,
+     "jerk": 944.7728271484375
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 7.588883876800537,
+     "human_dist_posture": 7.196184158325195,
+     "human_dist_motion": 7.588871002197266,
+     "wrong_rate": 0.6513761467889908,
+     "adj_wrong_rate": 0.3211009174311927,
+     "jerk": 402.5114440917969
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 9.461957931518555,
+     "human_dist_posture": 10.521029472351074,
+     "human_dist_motion": 7.668480396270752,
+     "wrong_rate": 0.554140127388535,
+     "adj_wrong_rate": 0.23885350318471338,
+     "jerk": 936.1796264648438
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.041736602783203,
+     "human_dist_posture": 10.351583480834961,
+     "human_dist_motion": 6.108191967010498,
+     "wrong_rate": 0.6747663551401869,
+     "adj_wrong_rate": 0.33457943925233646,
+     "jerk": 640.17919921875
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.544425964355469,
+     "human_dist_posture": 8.834790229797363,
+     "human_dist_motion": 8.458097457885742,
+     "wrong_rate": 0.5531914893617021,
+     "adj_wrong_rate": 0.0425531914893617,
+     "jerk": 1308.7628173828125
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.038028717041016,
+     "human_dist_posture": 10.779335021972656,
+     "human_dist_motion": 6.264027118682861,
+     "wrong_rate": 0.7142857142857143,
+     "adj_wrong_rate": 0.17582417582417584,
+     "jerk": 942.9873046875
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.732463836669922,
+     "human_dist_posture": 8.544958114624023,
+     "human_dist_motion": 9.129480361938477,
+     "wrong_rate": 0.6342494714587738,
+     "adj_wrong_rate": 0.20507399577167018,
+     "jerk": 748.742919921875
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 6.775893211364746,
+     "human_dist_posture": 7.344687461853027,
+     "human_dist_motion": 5.73646879196167,
+     "wrong_rate": 0.5056497175141242,
+     "adj_wrong_rate": 0.1977401129943503,
+     "jerk": 687.1084594726562
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 9.785440444946289,
+     "human_dist_posture": 9.728368759155273,
+     "human_dist_motion": 9.061872482299805,
+     "wrong_rate": 0.7058823529411765,
+     "adj_wrong_rate": 0.08088235294117647,
+     "jerk": 1646.4166259765625
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 6.721295356750488,
+     "human_dist_posture": 7.553104400634766,
+     "human_dist_motion": 5.542900085449219,
+     "wrong_rate": 0.6701570680628273,
+     "adj_wrong_rate": 0.25392670157068065,
+     "jerk": 905.0021362304688
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 8.511606216430664,
+     "human_dist_posture": 9.017349243164062,
+     "human_dist_motion": 6.8054094314575195,
+     "wrong_rate": 0.6263498920086393,
+     "adj_wrong_rate": 0.28509719222462204,
+     "jerk": 839.9620971679688
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 3.2381949424743652,
+     "human_dist_posture": 3.4191064834594727,
+     "human_dist_motion": 2.9147090911865234,
+     "wrong_rate": 0.7791044776119403,
+     "adj_wrong_rate": 0.25671641791044775,
+     "jerk": 940.1729125976562
+    }
+   ],
+   "human_dist": 7.18394483923912,
+   "human_dist_posture": 7.614022260904312,
+   "human_dist_motion": 6.024217757582664,
+   "wrong_rate": 0.6285007551864487,
+   "adj_wrong_rate": 0.2098350890700317,
+   "jerk": 791.5419582366943,
+   "human_dist_ci95": [
+    6.426179126799107,
+    7.873385609090328
+   ],
+   "human_dist_posture_ci95": [
+    6.795333482921123,
+    8.36719982266426
+   ],
+   "human_dist_motion_ci95": [
+    5.3672118300944565,
+    6.633266057595611
+   ],
+   "wrong_rate_ci95": [
+    0.5983215981402297,
+    0.6579223371459878
+   ],
+   "adj_wrong_rate_ci95": [
+    0.18721455204708806,
+    0.23308169369267628
+   ],
+   "jerk_ci95": [
+    671.9737833499909,
+    909.6498209095001
+   ]
+  },
+  "14": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 6.550865173339844,
+     "human_dist_posture": 8.698527336120605,
+     "human_dist_motion": 1.2456493377685547,
+     "wrong_rate": 0.6153846153846154,
+     "adj_wrong_rate": 0.0,
+     "jerk": 195.66397094726562
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 6.782120704650879,
+     "human_dist_posture": 9.083032608032227,
+     "human_dist_motion": 1.1773439645767212,
+     "wrong_rate": 0.9285714285714286,
+     "adj_wrong_rate": 0.0,
+     "jerk": 223.4134979248047
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 6.740473747253418,
+     "human_dist_posture": 9.039560317993164,
+     "human_dist_motion": 1.0426843166351318,
+     "wrong_rate": 0.6666666666666666,
+     "adj_wrong_rate": 0.3333333333333333,
+     "jerk": 139.08291625976562
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.684898853302002,
+     "human_dist_posture": 9.010185241699219,
+     "human_dist_motion": 1.0421733856201172,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 140.27879333496094
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 6.4297990798950195,
+     "human_dist_posture": 8.50021743774414,
+     "human_dist_motion": 1.0462106466293335,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.21428571428571427,
+     "jerk": 159.28662109375
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 6.874109745025635,
+     "human_dist_posture": 9.301738739013672,
+     "human_dist_motion": 1.244781255722046,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.26785714285714285,
+     "jerk": 157.91680908203125
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.413998603820801,
+     "human_dist_posture": 8.668970108032227,
+     "human_dist_motion": 1.2223966121673584,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.08333333333333333,
+     "jerk": 191.69256591796875
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 6.896636962890625,
+     "human_dist_posture": 9.31326675415039,
+     "human_dist_motion": 1.1174685955047607,
+     "wrong_rate": 0.8571428571428571,
+     "adj_wrong_rate": 0.0,
+     "jerk": 165.85096740722656
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 6.215638637542725,
+     "human_dist_posture": 8.331600189208984,
+     "human_dist_motion": 1.1620196104049683,
+     "wrong_rate": 0.75,
+     "adj_wrong_rate": 0.0,
+     "jerk": 144.11631774902344
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 6.828775405883789,
+     "human_dist_posture": 9.016607284545898,
+     "human_dist_motion": 1.3832337856292725,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.20270270270270271,
+     "jerk": 176.3905029296875
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 6.628190040588379,
+     "human_dist_posture": 8.913370132446289,
+     "human_dist_motion": 1.2242369651794434,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 176.5684814453125
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 6.223821640014648,
+     "human_dist_posture": 8.326534271240234,
+     "human_dist_motion": 1.0917279720306396,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 111.92068481445312
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.721330165863037,
+     "human_dist_posture": 8.97659683227539,
+     "human_dist_motion": 1.1842491626739502,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 197.7379608154297
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 6.614823341369629,
+     "human_dist_posture": 8.778763771057129,
+     "human_dist_motion": 1.3608660697937012,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 194.93511962890625
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.9395751953125,
+     "human_dist_posture": 9.34284782409668,
+     "human_dist_motion": 1.5052335262298584,
+     "wrong_rate": 0.8888888888888888,
+     "adj_wrong_rate": 0.2222222222222222,
+     "jerk": 280.6183776855469
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 6.732878684997559,
+     "human_dist_posture": 9.019929885864258,
+     "human_dist_motion": 1.3110793828964233,
+     "wrong_rate": 0.975,
+     "adj_wrong_rate": 0.425,
+     "jerk": 187.3210906982422
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.671283721923828,
+     "human_dist_posture": 8.840194702148438,
+     "human_dist_motion": 1.3586227893829346,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.42857142857142855,
+     "jerk": 190.6446990966797
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.753623962402344,
+     "human_dist_posture": 9.126961708068848,
+     "human_dist_motion": 0.9983145594596863,
+     "wrong_rate": 0.9056603773584906,
+     "adj_wrong_rate": 0.07547169811320754,
+     "jerk": 160.54656982421875
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.625377655029297,
+     "human_dist_posture": 8.966379165649414,
+     "human_dist_motion": 1.3335485458374023,
+     "wrong_rate": 0.9019607843137255,
+     "adj_wrong_rate": 0.29411764705882354,
+     "jerk": 218.35733032226562
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.812889099121094,
+     "human_dist_posture": 9.131143569946289,
+     "human_dist_motion": 1.263329267501831,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 114.73499298095703
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.5223517417907715,
+     "human_dist_posture": 8.802745819091797,
+     "human_dist_motion": 1.2090930938720703,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 112.43213653564453
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 6.5942912101745605,
+     "human_dist_posture": 8.820819854736328,
+     "human_dist_motion": 1.2639639377593994,
+     "wrong_rate": 0.6,
+     "adj_wrong_rate": 0.2,
+     "jerk": 209.68515014648438
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.70465087890625,
+     "human_dist_posture": 9.029291152954102,
+     "human_dist_motion": 1.1479902267456055,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 183.93650817871094
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.175175189971924,
+     "human_dist_posture": 8.283172607421875,
+     "human_dist_motion": 1.1448588371276855,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 18.839750289916992
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.657566547393799,
+     "human_dist_posture": 8.906645774841309,
+     "human_dist_motion": 1.1446144580841064,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 161.28488159179688
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.9813737869262695,
+     "human_dist_posture": 9.445028305053711,
+     "human_dist_motion": 1.1583847999572754,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 91.134765625
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 6.470214366912842,
+     "human_dist_posture": 8.497076034545898,
+     "human_dist_motion": 1.3529460430145264,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 191.9661407470703
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 6.659182548522949,
+     "human_dist_posture": 8.970762252807617,
+     "human_dist_motion": 1.3070127964019775,
+     "wrong_rate": 0.8148148148148148,
+     "adj_wrong_rate": 0.25925925925925924,
+     "jerk": 183.83338928222656
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.411402225494385,
+     "human_dist_posture": 8.66253662109375,
+     "human_dist_motion": 1.2052451372146606,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 206.66468811035156
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.366955280303955,
+     "human_dist_posture": 8.463264465332031,
+     "human_dist_motion": 1.2579888105392456,
+     "wrong_rate": 0.9565217391304348,
+     "adj_wrong_rate": 0.08695652173913043,
+     "jerk": 133.71177673339844
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 6.77534294128418,
+     "human_dist_posture": 8.988410949707031,
+     "human_dist_motion": 1.3275868892669678,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 132.84877014160156
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.495423793792725,
+     "human_dist_posture": 8.668018341064453,
+     "human_dist_motion": 1.1236529350280762,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 84.03864288330078
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 6.647087097167969,
+     "human_dist_posture": 8.88637924194336,
+     "human_dist_motion": 1.2635934352874756,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.04878048780487805,
+     "jerk": 242.9930877685547
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 6.704753398895264,
+     "human_dist_posture": 8.968399047851562,
+     "human_dist_motion": 1.4056435823440552,
+     "wrong_rate": 0.9893617021276596,
+     "adj_wrong_rate": 0.09574468085106383,
+     "jerk": 264.12164306640625
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.985804557800293,
+     "human_dist_posture": 9.491680145263672,
+     "human_dist_motion": 1.1611491441726685,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 85.94608306884766
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 6.795589447021484,
+     "human_dist_posture": 9.016202926635742,
+     "human_dist_motion": 1.1781253814697266,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.2391304347826087,
+     "jerk": 135.27731323242188
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 6.940546035766602,
+     "human_dist_posture": 9.304698944091797,
+     "human_dist_motion": 1.4153821468353271,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.6,
+     "jerk": 264.4431457519531
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 6.569629192352295,
+     "human_dist_posture": 8.84450912475586,
+     "human_dist_motion": 1.3803508281707764,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.21951219512195122,
+     "jerk": 262.4130859375
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.436301231384277,
+     "human_dist_posture": 8.640256881713867,
+     "human_dist_motion": 0.9442071318626404,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 85.37210845947266
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.785534381866455,
+     "human_dist_posture": 9.148283004760742,
+     "human_dist_motion": 1.164490818977356,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 251.30087280273438
+    }
+   ],
+   "human_dist": 6.6455071568489075,
+   "human_dist_posture": 8.905615234375,
+   "human_dist_motion": 1.2217862546443938,
+   "wrong_rate": 0.9462493468599895,
+   "adj_wrong_rate": 0.10740697005092,
+   "jerk": 170.73305525779725,
+   "human_dist_ci95": [
+    6.580003854632378,
+    6.707584918439388
+   ],
+   "human_dist_posture_ci95": [
+    8.807310165762901,
+    8.998760796785355
+   ],
+   "human_dist_motion_ci95": [
+    1.1827809301763772,
+    1.26034106656909
+   ],
+   "wrong_rate_ci95": [
+    0.9085001153793641,
+    0.9761287682588772
+   ],
+   "adj_wrong_rate_ci95": [
+    0.06112377793489945,
+    0.1573321263443295
+   ],
+   "jerk_ci95": [
+    153.34371186375617,
+    188.58030485987663
+   ]
+  },
+  "15000006": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 7.367974281311035,
+     "human_dist_posture": 6.729249954223633,
+     "human_dist_motion": 7.05695104598999,
+     "wrong_rate": 0.5232198142414861,
+     "adj_wrong_rate": 0.18885448916408668,
+     "jerk": 1083.380859375
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 8.07618522644043,
+     "human_dist_posture": 9.555081367492676,
+     "human_dist_motion": 7.622831344604492,
+     "wrong_rate": 0.5375,
+     "adj_wrong_rate": 0.215,
+     "jerk": 1084.249267578125
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 2.946779251098633,
+     "human_dist_posture": 3.0146379470825195,
+     "human_dist_motion": 2.3352456092834473,
+     "wrong_rate": 0.5481481481481482,
+     "adj_wrong_rate": 0.37407407407407406,
+     "jerk": 261.4767150878906
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.446765899658203,
+     "human_dist_posture": 9.923225402832031,
+     "human_dist_motion": 7.727188587188721,
+     "wrong_rate": 0.4483695652173913,
+     "adj_wrong_rate": 0.14402173913043478,
+     "jerk": 961.2854614257812
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.168375015258789,
+     "human_dist_posture": 9.327463150024414,
+     "human_dist_motion": 6.845044136047363,
+     "wrong_rate": 0.4962962962962963,
+     "adj_wrong_rate": 0.18024691358024691,
+     "jerk": 636.0556640625
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 5.9444756507873535,
+     "human_dist_posture": 5.554713249206543,
+     "human_dist_motion": 5.934826850891113,
+     "wrong_rate": 0.6780185758513931,
+     "adj_wrong_rate": 0.4117647058823529,
+     "jerk": 562.63671875
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 9.919639587402344,
+     "human_dist_posture": 10.98689079284668,
+     "human_dist_motion": 8.162681579589844,
+     "wrong_rate": 0.5762081784386617,
+     "adj_wrong_rate": 0.21933085501858737,
+     "jerk": 1302.63037109375
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 4.031197547912598,
+     "human_dist_posture": 4.394809722900391,
+     "human_dist_motion": 3.339641571044922,
+     "wrong_rate": 0.541795665634675,
+     "adj_wrong_rate": 0.29411764705882354,
+     "jerk": 421.64410400390625
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 4.223047256469727,
+     "human_dist_posture": 4.65103816986084,
+     "human_dist_motion": 3.1529574394226074,
+     "wrong_rate": 0.7422434367541766,
+     "adj_wrong_rate": 0.324582338902148,
+     "jerk": 542.88330078125
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 4.516727924346924,
+     "human_dist_posture": 4.838014602661133,
+     "human_dist_motion": 3.705768585205078,
+     "wrong_rate": 0.601823708206687,
+     "adj_wrong_rate": 0.2188449848024316,
+     "jerk": 589.2986450195312
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 5.615686416625977,
+     "human_dist_posture": 4.989808082580566,
+     "human_dist_motion": 5.388643264770508,
+     "wrong_rate": 0.6013289036544851,
+     "adj_wrong_rate": 0.2691029900332226,
+     "jerk": 768.2747192382812
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 8.194461822509766,
+     "human_dist_posture": 9.454627990722656,
+     "human_dist_motion": 6.43576717376709,
+     "wrong_rate": 0.3037383177570093,
+     "adj_wrong_rate": 0.06074766355140187,
+     "jerk": 878.667724609375
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.723354339599609,
+     "human_dist_posture": 6.574703693389893,
+     "human_dist_motion": 6.324073791503906,
+     "wrong_rate": 0.6901408450704225,
+     "adj_wrong_rate": 0.1056338028169014,
+     "jerk": 1556.0765380859375
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 9.179975509643555,
+     "human_dist_posture": 9.099518775939941,
+     "human_dist_motion": 7.88593864440918,
+     "wrong_rate": 0.5132743362831859,
+     "adj_wrong_rate": 0.2168141592920354,
+     "jerk": 1280.578857421875
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 3.4524478912353516,
+     "human_dist_posture": 3.772871971130371,
+     "human_dist_motion": 2.888218402862549,
+     "wrong_rate": 0.6428571428571429,
+     "adj_wrong_rate": 0.31527093596059114,
+     "jerk": 694.2445068359375
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 7.564339637756348,
+     "human_dist_posture": 7.205554962158203,
+     "human_dist_motion": 7.317625999450684,
+     "wrong_rate": 0.6470588235294118,
+     "adj_wrong_rate": 0.2260061919504644,
+     "jerk": 1004.6627807617188
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 8.630901336669922,
+     "human_dist_posture": 8.867696762084961,
+     "human_dist_motion": 8.03986930847168,
+     "wrong_rate": 0.6277372262773723,
+     "adj_wrong_rate": 0.08394160583941605,
+     "jerk": 1434.219482421875
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 4.550474166870117,
+     "human_dist_posture": 4.708024501800537,
+     "human_dist_motion": 4.21026611328125,
+     "wrong_rate": 0.5364963503649635,
+     "adj_wrong_rate": 0.14963503649635038,
+     "jerk": 349.0565490722656
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.740005493164062,
+     "human_dist_posture": 11.451226234436035,
+     "human_dist_motion": 7.174861907958984,
+     "wrong_rate": 0.5583333333333333,
+     "adj_wrong_rate": 0.10277777777777777,
+     "jerk": 1302.7928466796875
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.286944389343262,
+     "human_dist_posture": 11.518162727355957,
+     "human_dist_motion": 4.259204864501953,
+     "wrong_rate": 0.3045267489711934,
+     "adj_wrong_rate": 0.19753086419753085,
+     "jerk": 258.0984802246094
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 5.051968097686768,
+     "human_dist_posture": 5.01218318939209,
+     "human_dist_motion": 4.713716506958008,
+     "wrong_rate": 0.45058139534883723,
+     "adj_wrong_rate": 0.24709302325581395,
+     "jerk": 527.50537109375
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 8.638219833374023,
+     "human_dist_posture": 8.593183517456055,
+     "human_dist_motion": 7.355007171630859,
+     "wrong_rate": 0.5511811023622047,
+     "adj_wrong_rate": 0.2677165354330709,
+     "jerk": 1453.361572265625
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.150999069213867,
+     "human_dist_posture": 7.963263511657715,
+     "human_dist_motion": 7.683638095855713,
+     "wrong_rate": 0.541033434650456,
+     "adj_wrong_rate": 0.24620060790273557,
+     "jerk": 985.5872192382812
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 4.548995018005371,
+     "human_dist_posture": 4.66828727722168,
+     "human_dist_motion": 4.24410343170166,
+     "wrong_rate": 0.3333333333333333,
+     "adj_wrong_rate": 0.15833333333333333,
+     "jerk": 245.89625549316406
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 8.812646865844727,
+     "human_dist_posture": 8.297643661499023,
+     "human_dist_motion": 7.579733848571777,
+     "wrong_rate": 0.48148148148148145,
+     "adj_wrong_rate": 0.18981481481481483,
+     "jerk": 1023.0186157226562
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 3.3978772163391113,
+     "human_dist_posture": 4.0110015869140625,
+     "human_dist_motion": 2.526756763458252,
+     "wrong_rate": 0.7184466019417476,
+     "adj_wrong_rate": 0.3592233009708738,
+     "jerk": 315.2749328613281
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 5.68450927734375,
+     "human_dist_posture": 5.850083351135254,
+     "human_dist_motion": 5.03764533996582,
+     "wrong_rate": 0.7639344262295082,
+     "adj_wrong_rate": 0.23278688524590163,
+     "jerk": 528.9833374023438
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 2.8943676948547363,
+     "human_dist_posture": 3.5477757453918457,
+     "human_dist_motion": 2.715930938720703,
+     "wrong_rate": 0.6510903426791277,
+     "adj_wrong_rate": 0.22429906542056074,
+     "jerk": 294.583740234375
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 4.7505388259887695,
+     "human_dist_posture": 4.6625471115112305,
+     "human_dist_motion": 4.0227203369140625,
+     "wrong_rate": 0.7831325301204819,
+     "adj_wrong_rate": 0.21084337349397592,
+     "jerk": 701.6666870117188
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 4.411827087402344,
+     "human_dist_posture": 4.651352882385254,
+     "human_dist_motion": 3.3958184719085693,
+     "wrong_rate": 0.7306273062730627,
+     "adj_wrong_rate": 0.2177121771217712,
+     "jerk": 333.2906494140625
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 9.685006141662598,
+     "human_dist_posture": 10.55044174194336,
+     "human_dist_motion": 7.529361724853516,
+     "wrong_rate": 0.5082508250825083,
+     "adj_wrong_rate": 0.20132013201320131,
+     "jerk": 856.47119140625
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 7.186834335327148,
+     "human_dist_posture": 7.2373046875,
+     "human_dist_motion": 4.424197196960449,
+     "wrong_rate": 0.45305164319248825,
+     "adj_wrong_rate": 0.10328638497652583,
+     "jerk": 300.8354797363281
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.008841514587402,
+     "human_dist_posture": 8.243632316589355,
+     "human_dist_motion": 6.867438793182373,
+     "wrong_rate": 0.6024590163934426,
+     "adj_wrong_rate": 0.06967213114754098,
+     "jerk": 1114.1719970703125
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.428903579711914,
+     "human_dist_posture": 11.118573188781738,
+     "human_dist_motion": 6.831215858459473,
+     "wrong_rate": 0.6807692307692308,
+     "adj_wrong_rate": 0.19615384615384615,
+     "jerk": 1144.705322265625
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.921916961669922,
+     "human_dist_posture": 8.180304527282715,
+     "human_dist_motion": 8.172216415405273,
+     "wrong_rate": 0.45965770171149145,
+     "adj_wrong_rate": 0.2176039119804401,
+     "jerk": 731.3859252929688
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 5.821624755859375,
+     "human_dist_posture": 6.341799259185791,
+     "human_dist_motion": 4.9316511154174805,
+     "wrong_rate": 0.46488294314381273,
+     "adj_wrong_rate": 0.13377926421404682,
+     "jerk": 724.1917724609375
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 8.9461669921875,
+     "human_dist_posture": 9.232589721679688,
+     "human_dist_motion": 8.20278549194336,
+     "wrong_rate": 0.6637554585152838,
+     "adj_wrong_rate": 0.09606986899563319,
+     "jerk": 1183.908203125
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 5.390310287475586,
+     "human_dist_posture": 5.501008987426758,
+     "human_dist_motion": 5.305302619934082,
+     "wrong_rate": 0.6293333333333333,
+     "adj_wrong_rate": 0.23733333333333334,
+     "jerk": 791.779296875
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 7.298639297485352,
+     "human_dist_posture": 7.91572904586792,
+     "human_dist_motion": 6.487892150878906,
+     "wrong_rate": 0.45083932853717024,
+     "adj_wrong_rate": 0.17985611510791366,
+     "jerk": 576.691162109375
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 3.7860050201416016,
+     "human_dist_posture": 3.840080738067627,
+     "human_dist_motion": 3.3360371589660645,
+     "wrong_rate": 0.7126865671641791,
+     "adj_wrong_rate": 0.22014925373134328,
+     "jerk": 851.7243041992188
+    }
+   ],
+   "human_dist": 6.709898912906647,
+   "human_dist_posture": 7.050902652740478,
+   "human_dist_motion": 5.679269391298294,
+   "wrong_rate": 0.5687410854787653,
+   "adj_wrong_rate": 0.20768865335438885,
+   "jerk": 791.4311656951904,
+   "human_dist_ci95": [
+    6.010099248588085,
+    7.349244102537631
+   ],
+   "human_dist_posture_ci95": [
+    6.2712525629997256,
+    7.765057137012479
+   ],
+   "human_dist_motion_ci95": [
+    5.110257526487112,
+    6.2298111152648925
+   ],
+   "wrong_rate_ci95": [
+    0.5315710541242107,
+    0.6048015868248651
+   ],
+   "adj_wrong_rate_ci95": [
+    0.18350064827946086,
+    0.2325156938538637
+   ],
+   "jerk_ci95": [
+    679.4845390510559,
+    909.0422588062287
+   ]
+  },
+  "20000008": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 8.19734001159668,
+     "human_dist_posture": 7.147690773010254,
+     "human_dist_motion": 7.168444633483887,
+     "wrong_rate": 0.43944636678200694,
+     "adj_wrong_rate": 0.11418685121107267,
+     "jerk": 1247.027587890625
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 8.457870483398438,
+     "human_dist_posture": 9.282892227172852,
+     "human_dist_motion": 6.565311431884766,
+     "wrong_rate": 0.494475138121547,
+     "adj_wrong_rate": 0.20994475138121546,
+     "jerk": 1060.701171875
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 2.7782464027404785,
+     "human_dist_posture": 3.269655227661133,
+     "human_dist_motion": 1.923196792602539,
+     "wrong_rate": 0.5443037974683544,
+     "adj_wrong_rate": 0.33164556962025316,
+     "jerk": 188.3601837158203
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.095849990844727,
+     "human_dist_posture": 10.273502349853516,
+     "human_dist_motion": 7.207401275634766,
+     "wrong_rate": 0.4919786096256685,
+     "adj_wrong_rate": 0.23529411764705882,
+     "jerk": 1019.3150024414062
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.698295593261719,
+     "human_dist_posture": 9.950664520263672,
+     "human_dist_motion": 7.213589668273926,
+     "wrong_rate": 0.3838120104438642,
+     "adj_wrong_rate": 0.0783289817232376,
+     "jerk": 474.1141662597656
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 4.753910541534424,
+     "human_dist_posture": 5.238163948059082,
+     "human_dist_motion": 3.991572856903076,
+     "wrong_rate": 0.6312292358803987,
+     "adj_wrong_rate": 0.3521594684385382,
+     "jerk": 407.7210998535156
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 9.365428924560547,
+     "human_dist_posture": 10.119016647338867,
+     "human_dist_motion": 8.092422485351562,
+     "wrong_rate": 0.40894568690095845,
+     "adj_wrong_rate": 0.12460063897763578,
+     "jerk": 1106.953857421875
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 3.4413952827453613,
+     "human_dist_posture": 3.730957508087158,
+     "human_dist_motion": 2.572955846786499,
+     "wrong_rate": 0.6094986807387863,
+     "adj_wrong_rate": 0.2638522427440633,
+     "jerk": 426.2170715332031
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 3.8530921936035156,
+     "human_dist_posture": 4.038596153259277,
+     "human_dist_motion": 3.299565315246582,
+     "wrong_rate": 0.49238578680203043,
+     "adj_wrong_rate": 0.23857868020304568,
+     "jerk": 308.4026794433594
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 6.553033828735352,
+     "human_dist_posture": 7.115949630737305,
+     "human_dist_motion": 5.539149284362793,
+     "wrong_rate": 0.6011396011396012,
+     "adj_wrong_rate": 0.19373219373219372,
+     "jerk": 660.6690063476562
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 5.567437171936035,
+     "human_dist_posture": 5.310087203979492,
+     "human_dist_motion": 5.336343765258789,
+     "wrong_rate": 0.48936170212765956,
+     "adj_wrong_rate": 0.13120567375886524,
+     "jerk": 733.9185180664062
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 8.361734390258789,
+     "human_dist_posture": 9.996070861816406,
+     "human_dist_motion": 5.813247203826904,
+     "wrong_rate": 0.4354243542435424,
+     "adj_wrong_rate": 0.1070110701107011,
+     "jerk": 670.6366577148438
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 5.239904403686523,
+     "human_dist_posture": 5.2695722579956055,
+     "human_dist_motion": 5.036703109741211,
+     "wrong_rate": 0.7611940298507462,
+     "adj_wrong_rate": 0.25,
+     "jerk": 1052.70849609375
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 8.628458023071289,
+     "human_dist_posture": 8.73996639251709,
+     "human_dist_motion": 7.941514015197754,
+     "wrong_rate": 0.5434782608695652,
+     "adj_wrong_rate": 0.16304347826086957,
+     "jerk": 1224.153076171875
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 3.4338667392730713,
+     "human_dist_posture": 3.5054545402526855,
+     "human_dist_motion": 2.919656276702881,
+     "wrong_rate": 0.6749435665914221,
+     "adj_wrong_rate": 0.26410835214446954,
+     "jerk": 673.72265625
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 7.466950416564941,
+     "human_dist_posture": 6.933114528656006,
+     "human_dist_motion": 7.461819648742676,
+     "wrong_rate": 0.6122448979591837,
+     "adj_wrong_rate": 0.2612244897959184,
+     "jerk": 1045.397705078125
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 7.419252872467041,
+     "human_dist_posture": 6.850642681121826,
+     "human_dist_motion": 7.449936866760254,
+     "wrong_rate": 0.6712328767123288,
+     "adj_wrong_rate": 0.1187214611872146,
+     "jerk": 1257.2772216796875
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 3.8776817321777344,
+     "human_dist_posture": 4.341606616973877,
+     "human_dist_motion": 3.1061348915100098,
+     "wrong_rate": 0.5894428152492669,
+     "adj_wrong_rate": 0.2991202346041056,
+     "jerk": 354.8697204589844
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.647781372070312,
+     "human_dist_posture": 11.493169784545898,
+     "human_dist_motion": 7.006874084472656,
+     "wrong_rate": 0.5650793650793651,
+     "adj_wrong_rate": 0.1492063492063492,
+     "jerk": 1495.3525390625
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.250229835510254,
+     "human_dist_posture": 11.788045883178711,
+     "human_dist_motion": 4.579753875732422,
+     "wrong_rate": 0.5682382133995038,
+     "adj_wrong_rate": 0.14392059553349876,
+     "jerk": 286.5027160644531
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 8.648290634155273,
+     "human_dist_posture": 9.473734855651855,
+     "human_dist_motion": 5.73831844329834,
+     "wrong_rate": 0.4166666666666667,
+     "adj_wrong_rate": 0.15885416666666666,
+     "jerk": 676.8961181640625
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 7.210638999938965,
+     "human_dist_posture": 7.211251258850098,
+     "human_dist_motion": 6.385188102722168,
+     "wrong_rate": 0.5568181818181818,
+     "adj_wrong_rate": 0.23863636363636365,
+     "jerk": 1192.1187744140625
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 7.862529754638672,
+     "human_dist_posture": 7.748716831207275,
+     "human_dist_motion": 7.242157936096191,
+     "wrong_rate": 0.45051194539249145,
+     "adj_wrong_rate": 0.18771331058020477,
+     "jerk": 817.0149536132812
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 2.7088704109191895,
+     "human_dist_posture": 3.195498466491699,
+     "human_dist_motion": 2.379345655441284,
+     "wrong_rate": 0.5767918088737202,
+     "adj_wrong_rate": 0.08532423208191127,
+     "jerk": 83.71171569824219
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 9.443998336791992,
+     "human_dist_posture": 9.569517135620117,
+     "human_dist_motion": 8.085586547851562,
+     "wrong_rate": 0.4322916666666667,
+     "adj_wrong_rate": 0.08854166666666667,
+     "jerk": 1074.7017822265625
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 2.8833532333374023,
+     "human_dist_posture": 3.389003276824951,
+     "human_dist_motion": 2.0093331336975098,
+     "wrong_rate": 0.6463414634146342,
+     "adj_wrong_rate": 0.3597560975609756,
+     "jerk": 227.37655639648438
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 4.455453872680664,
+     "human_dist_posture": 5.109415531158447,
+     "human_dist_motion": 3.880518674850464,
+     "wrong_rate": 0.7926421404682275,
+     "adj_wrong_rate": 0.27424749163879597,
+     "jerk": 506.3040771484375
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 3.1864356994628906,
+     "human_dist_posture": 3.353811502456665,
+     "human_dist_motion": 2.3436856269836426,
+     "wrong_rate": 0.772189349112426,
+     "adj_wrong_rate": 0.3254437869822485,
+     "jerk": 385.02056884765625
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 2.081602096557617,
+     "human_dist_posture": 2.529788017272949,
+     "human_dist_motion": 1.5840249061584473,
+     "wrong_rate": 0.6490066225165563,
+     "adj_wrong_rate": 0.12251655629139073,
+     "jerk": 234.70938110351562
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.441690444946289,
+     "human_dist_posture": 4.461579322814941,
+     "human_dist_motion": 6.047250747680664,
+     "wrong_rate": 0.5941176470588235,
+     "adj_wrong_rate": 0.20588235294117646,
+     "jerk": 341.6695556640625
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 9.591476440429688,
+     "human_dist_posture": 10.497817993164062,
+     "human_dist_motion": 7.422852516174316,
+     "wrong_rate": 0.49710982658959535,
+     "adj_wrong_rate": 0.26011560693641617,
+     "jerk": 851.0858154296875
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.855112075805664,
+     "human_dist_posture": 11.31660270690918,
+     "human_dist_motion": 6.718415260314941,
+     "wrong_rate": 0.3687150837988827,
+     "adj_wrong_rate": 0.08100558659217877,
+     "jerk": 363.8111267089844
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.093606948852539,
+     "human_dist_posture": 8.72520923614502,
+     "human_dist_motion": 6.663047790527344,
+     "wrong_rate": 0.6072874493927125,
+     "adj_wrong_rate": 0.06072874493927125,
+     "jerk": 972.5628051757812
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.868721008300781,
+     "human_dist_posture": 11.147823333740234,
+     "human_dist_motion": 7.211703777313232,
+     "wrong_rate": 0.6728624535315985,
+     "adj_wrong_rate": 0.19330855018587362,
+     "jerk": 1140.78662109375
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.734729766845703,
+     "human_dist_posture": 9.122264862060547,
+     "human_dist_motion": 7.369806289672852,
+     "wrong_rate": 0.4943310657596372,
+     "adj_wrong_rate": 0.2222222222222222,
+     "jerk": 745.5155639648438
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 4.396640777587891,
+     "human_dist_posture": 4.396075248718262,
+     "human_dist_motion": 3.9566261768341064,
+     "wrong_rate": 0.4088050314465409,
+     "adj_wrong_rate": 0.15723270440251572,
+     "jerk": 790.19189453125
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 8.894253730773926,
+     "human_dist_posture": 8.614654541015625,
+     "human_dist_motion": 8.473148345947266,
+     "wrong_rate": 0.7929515418502202,
+     "adj_wrong_rate": 0.20704845814977973,
+     "jerk": 1521.1346435546875
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 7.863992691040039,
+     "human_dist_posture": 8.645133018493652,
+     "human_dist_motion": 6.314497947692871,
+     "wrong_rate": 0.6306068601583114,
+     "adj_wrong_rate": 0.24274406332453827,
+     "jerk": 1020.7079467773438
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 7.663486480712891,
+     "human_dist_posture": 7.841612815856934,
+     "human_dist_motion": 6.740444660186768,
+     "wrong_rate": 0.38870431893687707,
+     "adj_wrong_rate": 0.19269102990033224,
+     "jerk": 731.0911254882812
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.716548919677734,
+     "human_dist_posture": 6.071431636810303,
+     "human_dist_motion": 6.453522682189941,
+     "wrong_rate": 0.7027027027027027,
+     "adj_wrong_rate": 0.18146718146718147,
+     "jerk": 1105.8673095703125
+    }
+   ],
+   "human_dist": 6.767229813337326,
+   "human_dist_posture": 7.170394033193588,
+   "human_dist_motion": 5.581126713752747,
+   "wrong_rate": 0.5614827205535319,
+   "adj_wrong_rate": 0.1968841343361754,
+   "jerk": 761.9074867248535,
+   "human_dist_ci95": [
+    6.005012509375811,
+    7.480126872211694
+   ],
+   "human_dist_posture_ci95": [
+    6.3010689051449305,
+    7.981901193857193
+   ],
+   "human_dist_motion_ci95": [
+    4.942862794995308,
+    6.171597940772771
+   ],
+   "wrong_rate_ci95": [
+    0.5254480981069799,
+    0.5977895840131153
+   ],
+   "adj_wrong_rate_ci95": [
+    0.17330943367067406,
+    0.2201201589177305
+   ],
+   "jerk_ci95": [
+    647.0694538021088,
+    882.4731714534759
+   ]
+  },
+  "25000010": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 8.628925323486328,
+     "human_dist_posture": 8.132721900939941,
+     "human_dist_motion": 7.855715274810791,
+     "wrong_rate": 0.46494464944649444,
+     "adj_wrong_rate": 0.17343173431734318,
+     "jerk": 1200.5035400390625
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 7.710548400878906,
+     "human_dist_posture": 8.718854904174805,
+     "human_dist_motion": 6.470856666564941,
+     "wrong_rate": 0.4893048128342246,
+     "adj_wrong_rate": 0.22727272727272727,
+     "jerk": 1091.961669921875
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 3.249248504638672,
+     "human_dist_posture": 3.581394672393799,
+     "human_dist_motion": 2.2264785766601562,
+     "wrong_rate": 0.540453074433657,
+     "adj_wrong_rate": 0.27184466019417475,
+     "jerk": 276.9114990234375
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.482583045959473,
+     "human_dist_posture": 9.57369613647461,
+     "human_dist_motion": 7.319079399108887,
+     "wrong_rate": 0.493573264781491,
+     "adj_wrong_rate": 0.07455012853470437,
+     "jerk": 1035.23828125
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.344648361206055,
+     "human_dist_posture": 9.056753158569336,
+     "human_dist_motion": 7.108452320098877,
+     "wrong_rate": 0.39275766016713093,
+     "adj_wrong_rate": 0.181058495821727,
+     "jerk": 653.44189453125
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 5.79509162902832,
+     "human_dist_posture": 5.537506103515625,
+     "human_dist_motion": 5.137324810028076,
+     "wrong_rate": 0.639686684073107,
+     "adj_wrong_rate": 0.25326370757180156,
+     "jerk": 441.1486511230469
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 9.250436782836914,
+     "human_dist_posture": 9.099267959594727,
+     "human_dist_motion": 7.558555603027344,
+     "wrong_rate": 0.46006389776357826,
+     "adj_wrong_rate": 0.17891373801916932,
+     "jerk": 1147.93798828125
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 2.8196146488189697,
+     "human_dist_posture": 3.0665550231933594,
+     "human_dist_motion": 2.439919948577881,
+     "wrong_rate": 0.573134328358209,
+     "adj_wrong_rate": 0.23582089552238805,
+     "jerk": 407.6886291503906
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 5.914085388183594,
+     "human_dist_posture": 5.366142272949219,
+     "human_dist_motion": 4.308742046356201,
+     "wrong_rate": 0.5402597402597402,
+     "adj_wrong_rate": 0.2753246753246753,
+     "jerk": 640.9525146484375
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 5.043889999389648,
+     "human_dist_posture": 4.799050331115723,
+     "human_dist_motion": 3.3489761352539062,
+     "wrong_rate": 0.5672514619883041,
+     "adj_wrong_rate": 0.19298245614035087,
+     "jerk": 528.9441528320312
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 6.690450668334961,
+     "human_dist_posture": 6.592921733856201,
+     "human_dist_motion": 6.179030418395996,
+     "wrong_rate": 0.6193771626297578,
+     "adj_wrong_rate": 0.2041522491349481,
+     "jerk": 1013.5819702148438
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 8.982231140136719,
+     "human_dist_posture": 10.482938766479492,
+     "human_dist_motion": 6.088858604431152,
+     "wrong_rate": 0.46311475409836067,
+     "adj_wrong_rate": 0.10245901639344263,
+     "jerk": 977.3883666992188
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 5.820185661315918,
+     "human_dist_posture": 5.655505180358887,
+     "human_dist_motion": 5.39859676361084,
+     "wrong_rate": 0.5906976744186047,
+     "adj_wrong_rate": 0.19534883720930232,
+     "jerk": 1200.724853515625
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 8.776030540466309,
+     "human_dist_posture": 8.79487419128418,
+     "human_dist_motion": 8.117843627929688,
+     "wrong_rate": 0.6037037037037037,
+     "adj_wrong_rate": 0.28888888888888886,
+     "jerk": 1280.3819580078125
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 3.7478976249694824,
+     "human_dist_posture": 3.8320508003234863,
+     "human_dist_motion": 3.194328784942627,
+     "wrong_rate": 0.5838150289017341,
+     "adj_wrong_rate": 0.2658959537572254,
+     "jerk": 755.7672119140625
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 5.988893508911133,
+     "human_dist_posture": 5.550819396972656,
+     "human_dist_motion": 6.146410942077637,
+     "wrong_rate": 0.558303886925795,
+     "adj_wrong_rate": 0.2508833922261484,
+     "jerk": 931.1119384765625
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 4.794405937194824,
+     "human_dist_posture": 4.450350761413574,
+     "human_dist_motion": 5.041417598724365,
+     "wrong_rate": 0.5989583333333334,
+     "adj_wrong_rate": 0.24479166666666666,
+     "jerk": 1027.397705078125
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 4.025368690490723,
+     "human_dist_posture": 4.050567626953125,
+     "human_dist_motion": 3.4518232345581055,
+     "wrong_rate": 0.5462184873949579,
+     "adj_wrong_rate": 0.3333333333333333,
+     "jerk": 420.3170471191406
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.820638656616211,
+     "human_dist_posture": 11.305871963500977,
+     "human_dist_motion": 7.534364700317383,
+     "wrong_rate": 0.5167173252279635,
+     "adj_wrong_rate": 0.1519756838905775,
+     "jerk": 1427.5550537109375
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.284509658813477,
+     "human_dist_posture": 11.466602325439453,
+     "human_dist_motion": 4.730961322784424,
+     "wrong_rate": 0.5219941348973607,
+     "adj_wrong_rate": 0.21700879765395895,
+     "jerk": 252.15127563476562
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 5.255386829376221,
+     "human_dist_posture": 5.307345390319824,
+     "human_dist_motion": 4.821658611297607,
+     "wrong_rate": 0.3472584856396867,
+     "adj_wrong_rate": 0.10704960835509138,
+     "jerk": 476.29730224609375
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 5.097289085388184,
+     "human_dist_posture": 4.584291458129883,
+     "human_dist_motion": 5.492064476013184,
+     "wrong_rate": 0.5239520958083832,
+     "adj_wrong_rate": 0.281437125748503,
+     "jerk": 979.8541259765625
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 7.293043613433838,
+     "human_dist_posture": 7.348759174346924,
+     "human_dist_motion": 6.8633131980896,
+     "wrong_rate": 0.3953488372093023,
+     "adj_wrong_rate": 0.16943521594684385,
+     "jerk": 790.612548828125
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 3.50801420211792,
+     "human_dist_posture": 3.9782662391662598,
+     "human_dist_motion": 2.8983631134033203,
+     "wrong_rate": 0.386046511627907,
+     "adj_wrong_rate": 0.22325581395348837,
+     "jerk": 53.29835510253906
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 9.863718032836914,
+     "human_dist_posture": 10.656726837158203,
+     "human_dist_motion": 7.855888843536377,
+     "wrong_rate": 0.4146341463414634,
+     "adj_wrong_rate": 0.04878048780487805,
+     "jerk": 1169.7265625
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 3.7079458236694336,
+     "human_dist_posture": 4.0854620933532715,
+     "human_dist_motion": 3.1537208557128906,
+     "wrong_rate": 0.5821596244131455,
+     "adj_wrong_rate": 0.3380281690140845,
+     "jerk": 450.6443176269531
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 4.086553573608398,
+     "human_dist_posture": 4.476256370544434,
+     "human_dist_motion": 3.3360142707824707,
+     "wrong_rate": 0.723404255319149,
+     "adj_wrong_rate": 0.16109422492401215,
+     "jerk": 488.2155456542969
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 3.2249717712402344,
+     "human_dist_posture": 3.546271562576294,
+     "human_dist_motion": 2.748385429382324,
+     "wrong_rate": 0.6360759493670886,
+     "adj_wrong_rate": 0.2120253164556962,
+     "jerk": 341.447021484375
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 2.045109987258911,
+     "human_dist_posture": 2.4866433143615723,
+     "human_dist_motion": 1.495945692062378,
+     "wrong_rate": 0.7698630136986301,
+     "adj_wrong_rate": 0.2602739726027397,
+     "jerk": 322.8977966308594
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 2.289353370666504,
+     "human_dist_posture": 2.220393657684326,
+     "human_dist_motion": 1.8265063762664795,
+     "wrong_rate": 0.6630727762803235,
+     "adj_wrong_rate": 0.16981132075471697,
+     "jerk": 330.99169921875
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 9.602046966552734,
+     "human_dist_posture": 10.125019073486328,
+     "human_dist_motion": 7.70717716217041,
+     "wrong_rate": 0.4875,
+     "adj_wrong_rate": 0.278125,
+     "jerk": 576.405029296875
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 7.9705729484558105,
+     "human_dist_posture": 7.254997253417969,
+     "human_dist_motion": 4.441012382507324,
+     "wrong_rate": 0.508274231678487,
+     "adj_wrong_rate": 0.17966903073286053,
+     "jerk": 373.03619384765625
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.423053741455078,
+     "human_dist_posture": 8.118066787719727,
+     "human_dist_motion": 7.420114994049072,
+     "wrong_rate": 0.5116279069767442,
+     "adj_wrong_rate": 0.046511627906976744,
+     "jerk": 1157.3883056640625
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.885530471801758,
+     "human_dist_posture": 11.475488662719727,
+     "human_dist_motion": 7.006363391876221,
+     "wrong_rate": 0.7014388489208633,
+     "adj_wrong_rate": 0.21942446043165467,
+     "jerk": 1178.9586181640625
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.404165267944336,
+     "human_dist_posture": 7.471877098083496,
+     "human_dist_motion": 7.1605305671691895,
+     "wrong_rate": 0.42105263157894735,
+     "adj_wrong_rate": 0.22055137844611528,
+     "jerk": 620.285888671875
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 4.628742218017578,
+     "human_dist_posture": 4.833913803100586,
+     "human_dist_motion": 4.255311965942383,
+     "wrong_rate": 0.3808139534883721,
+     "adj_wrong_rate": 0.17151162790697674,
+     "jerk": 856.04248046875
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 9.513900756835938,
+     "human_dist_posture": 8.671577453613281,
+     "human_dist_motion": 8.655832290649414,
+     "wrong_rate": 0.757085020242915,
+     "adj_wrong_rate": 0.15384615384615385,
+     "jerk": 1556.7779541015625
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 5.456023216247559,
+     "human_dist_posture": 5.5595526695251465,
+     "human_dist_motion": 4.872014999389648,
+     "wrong_rate": 0.6106666666666667,
+     "adj_wrong_rate": 0.27466666666666667,
+     "jerk": 921.5191650390625
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 7.599750995635986,
+     "human_dist_posture": 7.141925811767578,
+     "human_dist_motion": 7.059948921203613,
+     "wrong_rate": 0.4271604938271605,
+     "adj_wrong_rate": 0.14320987654320988,
+     "jerk": 442.178955078125
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 4.405294895172119,
+     "human_dist_posture": 4.088040351867676,
+     "human_dist_motion": 4.696192264556885,
+     "wrong_rate": 0.6976744186046512,
+     "adj_wrong_rate": 0.15891472868217055,
+     "jerk": 1144.3480224609375
+    }
+   ],
+   "human_dist": 6.385753798484802,
+   "human_dist_posture": 6.563633006811142,
+   "human_dist_motion": 5.335602414608002,
+   "wrong_rate": 0.5427359983331849,
+   "adj_wrong_rate": 0.20342057111490983,
+   "jerk": 773.550802230835,
+   "human_dist_ci95": [
+    5.620199055373669,
+    7.1011139154434195
+   ],
+   "human_dist_posture_ci95": [
+    5.739038257300854,
+    7.363411708176135
+   ],
+   "human_dist_motion_ci95": [
+    4.729596976488828,
+    5.917291135936975
+   ],
+   "wrong_rate_ci95": [
+    0.5090177838926646,
+    0.574853489241802
+   ],
+   "adj_wrong_rate_ci95": [
+    0.1829173168920413,
+    0.22424347834522243
+   ],
+   "jerk_ci95": [
+    660.3985879516601,
+    891.5644439506531
+   ]
+  },
+  "5000002": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 9.307866096496582,
+     "human_dist_posture": 9.872526168823242,
+     "human_dist_motion": 7.425412178039551,
+     "wrong_rate": 0.609375,
+     "adj_wrong_rate": 0.1625,
+     "jerk": 1206.0926513671875
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 8.891916275024414,
+     "human_dist_posture": 8.89291000366211,
+     "human_dist_motion": 7.000674724578857,
+     "wrong_rate": 0.6494845360824743,
+     "adj_wrong_rate": 0.25257731958762886,
+     "jerk": 920.3394165039062
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 2.790785789489746,
+     "human_dist_posture": 3.0257372856140137,
+     "human_dist_motion": 2.1590070724487305,
+     "wrong_rate": 0.5957446808510638,
+     "adj_wrong_rate": 0.2553191489361702,
+     "jerk": 315.4808044433594
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.291388511657715,
+     "human_dist_posture": 10.537267684936523,
+     "human_dist_motion": 7.514619827270508,
+     "wrong_rate": 0.7523148148148148,
+     "adj_wrong_rate": 0.3472222222222222,
+     "jerk": 604.9412231445312
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.718385696411133,
+     "human_dist_posture": 9.15069580078125,
+     "human_dist_motion": 7.592984676361084,
+     "wrong_rate": 0.649867374005305,
+     "adj_wrong_rate": 0.22281167108753316,
+     "jerk": 630.4646606445312
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 6.993453025817871,
+     "human_dist_posture": 7.134925842285156,
+     "human_dist_motion": 6.4488420486450195,
+     "wrong_rate": 0.6577540106951871,
+     "adj_wrong_rate": 0.25935828877005346,
+     "jerk": 443.335205078125
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.185215950012207,
+     "human_dist_posture": 11.200410842895508,
+     "human_dist_motion": 8.900918960571289,
+     "wrong_rate": 0.5347432024169184,
+     "adj_wrong_rate": 0.17220543806646527,
+     "jerk": 1255.4490966796875
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 2.9924850463867188,
+     "human_dist_posture": 3.1810808181762695,
+     "human_dist_motion": 2.3033673763275146,
+     "wrong_rate": 0.7924528301886793,
+     "adj_wrong_rate": 0.33423180592991913,
+     "jerk": 333.6859436035156
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 4.697418212890625,
+     "human_dist_posture": 4.420069694519043,
+     "human_dist_motion": 4.039342403411865,
+     "wrong_rate": 0.7621483375959079,
+     "adj_wrong_rate": 0.3452685421994885,
+     "jerk": 431.73321533203125
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 2.7677555084228516,
+     "human_dist_posture": 3.1046371459960938,
+     "human_dist_motion": 2.1661934852600098,
+     "wrong_rate": 0.7975077881619937,
+     "adj_wrong_rate": 0.17757009345794392,
+     "jerk": 272.9479064941406
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 4.460153579711914,
+     "human_dist_posture": 4.515251159667969,
+     "human_dist_motion": 4.079257011413574,
+     "wrong_rate": 0.7724867724867724,
+     "adj_wrong_rate": 0.21693121693121692,
+     "jerk": 625.9931030273438
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 9.774749755859375,
+     "human_dist_posture": 11.206075668334961,
+     "human_dist_motion": 6.91483211517334,
+     "wrong_rate": 0.5912698412698413,
+     "adj_wrong_rate": 0.2857142857142857,
+     "jerk": 949.4761352539062
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 5.52593994140625,
+     "human_dist_posture": 5.575665473937988,
+     "human_dist_motion": 4.954509735107422,
+     "wrong_rate": 0.749185667752443,
+     "adj_wrong_rate": 0.14006514657980457,
+     "jerk": 858.8698120117188
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 9.418594360351562,
+     "human_dist_posture": 9.873924255371094,
+     "human_dist_motion": 8.458577156066895,
+     "wrong_rate": 0.7017937219730942,
+     "adj_wrong_rate": 0.23094170403587444,
+     "jerk": 1216.0675048828125
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 4.445600509643555,
+     "human_dist_posture": 4.548990249633789,
+     "human_dist_motion": 3.9984326362609863,
+     "wrong_rate": 0.6994949494949495,
+     "adj_wrong_rate": 0.23232323232323232,
+     "jerk": 720.516357421875
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 8.509531021118164,
+     "human_dist_posture": 7.945879936218262,
+     "human_dist_motion": 7.527314186096191,
+     "wrong_rate": 0.6731391585760518,
+     "adj_wrong_rate": 0.2815533980582524,
+     "jerk": 1109.9508056640625
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.686662673950195,
+     "human_dist_posture": 6.776054859161377,
+     "human_dist_motion": 6.286680221557617,
+     "wrong_rate": 0.671280276816609,
+     "adj_wrong_rate": 0.20069204152249134,
+     "jerk": 964.95654296875
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 5.810258865356445,
+     "human_dist_posture": 6.006903648376465,
+     "human_dist_motion": 5.63592529296875,
+     "wrong_rate": 0.5493827160493827,
+     "adj_wrong_rate": 0.24691358024691357,
+     "jerk": 507.3914489746094
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.008413314819336,
+     "human_dist_posture": 11.325389862060547,
+     "human_dist_motion": 7.903233051300049,
+     "wrong_rate": 0.632398753894081,
+     "adj_wrong_rate": 0.14641744548286603,
+     "jerk": 1205.8741455078125
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.794342041015625,
+     "human_dist_posture": 10.994827270507812,
+     "human_dist_motion": 7.507699966430664,
+     "wrong_rate": 0.5294117647058824,
+     "adj_wrong_rate": 0.21568627450980393,
+     "jerk": 561.3903198242188
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 4.716721534729004,
+     "human_dist_posture": 4.845487594604492,
+     "human_dist_motion": 4.182156562805176,
+     "wrong_rate": 0.6475770925110133,
+     "adj_wrong_rate": 0.22246696035242292,
+     "jerk": 308.5722351074219
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 6.481253623962402,
+     "human_dist_posture": 6.21239709854126,
+     "human_dist_motion": 6.480472564697266,
+     "wrong_rate": 0.6611909650924025,
+     "adj_wrong_rate": 0.14784394250513347,
+     "jerk": 930.800537109375
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.7649507522583,
+     "human_dist_posture": 8.486391067504883,
+     "human_dist_motion": 7.376439571380615,
+     "wrong_rate": 0.7,
+     "adj_wrong_rate": 0.2875,
+     "jerk": 644.923095703125
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 5.772066116333008,
+     "human_dist_posture": 6.333677291870117,
+     "human_dist_motion": 4.406241416931152,
+     "wrong_rate": 0.30434782608695654,
+     "adj_wrong_rate": 0.12040133779264214,
+     "jerk": 82.50689697265625
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 9.272602081298828,
+     "human_dist_posture": 9.626810073852539,
+     "human_dist_motion": 7.8262763023376465,
+     "wrong_rate": 0.5181818181818182,
+     "adj_wrong_rate": 0.11818181818181818,
+     "jerk": 830.5540161132812
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 2.8339438438415527,
+     "human_dist_posture": 3.0526325702667236,
+     "human_dist_motion": 2.1194100379943848,
+     "wrong_rate": 0.7251732101616628,
+     "adj_wrong_rate": 0.3441108545034642,
+     "jerk": 315.2876892089844
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 5.149519920349121,
+     "human_dist_posture": 5.2845258712768555,
+     "human_dist_motion": 4.0927653312683105,
+     "wrong_rate": 0.6032786885245902,
+     "adj_wrong_rate": 0.2262295081967213,
+     "jerk": 482.32611083984375
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 5.14720344543457,
+     "human_dist_posture": 4.480815410614014,
+     "human_dist_motion": 4.031578540802002,
+     "wrong_rate": 0.6086956521739131,
+     "adj_wrong_rate": 0.2453416149068323,
+     "jerk": 433.522705078125
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 7.34420108795166,
+     "human_dist_posture": 7.2185869216918945,
+     "human_dist_motion": 4.470339775085449,
+     "wrong_rate": 0.785234899328859,
+     "adj_wrong_rate": 0.2505592841163311,
+     "jerk": 774.3990478515625
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 2.9349422454833984,
+     "human_dist_posture": 3.243589162826538,
+     "human_dist_motion": 2.1199798583984375,
+     "wrong_rate": 0.7716535433070866,
+     "adj_wrong_rate": 0.35039370078740156,
+     "jerk": 238.9317626953125
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 9.46170711517334,
+     "human_dist_posture": 10.687552452087402,
+     "human_dist_motion": 7.284490585327148,
+     "wrong_rate": 0.5271084337349398,
+     "adj_wrong_rate": 0.12650602409638553,
+     "jerk": 753.0629272460938
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 7.177687644958496,
+     "human_dist_posture": 8.088850021362305,
+     "human_dist_motion": 6.1264519691467285,
+     "wrong_rate": 0.5902335456475584,
+     "adj_wrong_rate": 0.1762208067940552,
+     "jerk": 534.7384033203125
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.281679153442383,
+     "human_dist_posture": 8.256431579589844,
+     "human_dist_motion": 8.745538711547852,
+     "wrong_rate": 0.6478260869565218,
+     "adj_wrong_rate": 0.14347826086956522,
+     "jerk": 1224.71142578125
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.375940322875977,
+     "human_dist_posture": 11.500435829162598,
+     "human_dist_motion": 6.627270698547363,
+     "wrong_rate": 0.7874015748031497,
+     "adj_wrong_rate": 0.19291338582677164,
+     "jerk": 1112.101806640625
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.329280853271484,
+     "human_dist_posture": 10.058063507080078,
+     "human_dist_motion": 9.443340301513672,
+     "wrong_rate": 0.6427104722792608,
+     "adj_wrong_rate": 0.18480492813141683,
+     "jerk": 779.861328125
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 6.884854316711426,
+     "human_dist_posture": 7.0215864181518555,
+     "human_dist_motion": 6.177051544189453,
+     "wrong_rate": 0.5387323943661971,
+     "adj_wrong_rate": 0.22535211267605634,
+     "jerk": 758.0795288085938
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 8.673301696777344,
+     "human_dist_posture": 8.903388977050781,
+     "human_dist_motion": 8.087657928466797,
+     "wrong_rate": 0.7572463768115942,
+     "adj_wrong_rate": 0.13043478260869565,
+     "jerk": 1254.0255126953125
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 9.16668701171875,
+     "human_dist_posture": 8.864927291870117,
+     "human_dist_motion": 7.218969345092773,
+     "wrong_rate": 0.71875,
+     "adj_wrong_rate": 0.2403846153846154,
+     "jerk": 988.4287109375
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 5.864199638366699,
+     "human_dist_posture": 6.175406455993652,
+     "human_dist_motion": 4.999797821044922,
+     "wrong_rate": 0.688135593220339,
+     "adj_wrong_rate": 0.3525423728813559,
+     "jerk": 505.54620361328125
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.6372785568237305,
+     "human_dist_posture": 5.835838317871094,
+     "human_dist_motion": 6.9810471534729,
+     "wrong_rate": 0.8238636363636364,
+     "adj_wrong_rate": 0.25,
+     "jerk": 1236.1435546875
+    }
+   ],
+   "human_dist": 7.033523428440094,
+   "human_dist_posture": 7.336665439605713,
+   "human_dist_motion": 5.940377503633499,
+   "wrong_rate": 0.6604644501845737,
+   "adj_wrong_rate": 0.22654922915684628,
+   "jerk": 733.086994934082,
+   "human_dist_ci95": [
+    6.28600517064333,
+    7.7219781434535975
+   ],
+   "human_dist_posture_ci95": [
+    6.505833162069321,
+    8.122300382107497
+   ],
+   "human_dist_motion_ci95": [
+    5.31609426960349,
+    6.568824840188026
+   ],
+   "wrong_rate_ci95": [
+    0.6286599229860405,
+    0.6917075967672285
+   ],
+   "adj_wrong_rate_ci95": [
+    0.2059847744353008,
+    0.24862633175563958
+   ],
+   "jerk_ci95": [
+    637.6542177772521,
+    839.0773340797423
+   ]
+  }
+ },
+ "rsac": {
+  "10000004": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 10.554956436157227,
+     "human_dist_posture": 11.40937328338623,
+     "human_dist_motion": 8.906784057617188,
+     "wrong_rate": 0.5789473684210527,
+     "adj_wrong_rate": 0.18005540166204986,
+     "jerk": 1640.900390625
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 10.28532600402832,
+     "human_dist_posture": 11.532711029052734,
+     "human_dist_motion": 8.360167503356934,
+     "wrong_rate": 0.5376884422110553,
+     "adj_wrong_rate": 0.20100502512562815,
+     "jerk": 1313.486572265625
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 9.41550064086914,
+     "human_dist_posture": 10.282161712646484,
+     "human_dist_motion": 7.084924697875977,
+     "wrong_rate": 0.6565420560747663,
+     "adj_wrong_rate": 0.24766355140186916,
+     "jerk": 833.21728515625
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.335077285766602,
+     "human_dist_posture": 11.426517486572266,
+     "human_dist_motion": 7.5792460441589355,
+     "wrong_rate": 0.6323529411764706,
+     "adj_wrong_rate": 0.2549019607843137,
+     "jerk": 931.5953369140625
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.632503509521484,
+     "human_dist_posture": 11.098207473754883,
+     "human_dist_motion": 7.054267883300781,
+     "wrong_rate": 0.4676258992805755,
+     "adj_wrong_rate": 0.20863309352517986,
+     "jerk": 824.959716796875
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 10.832268714904785,
+     "human_dist_posture": 12.094160079956055,
+     "human_dist_motion": 8.578392028808594,
+     "wrong_rate": 0.6133056133056133,
+     "adj_wrong_rate": 0.2390852390852391,
+     "jerk": 1007.5643310546875
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.635293960571289,
+     "human_dist_posture": 11.831770896911621,
+     "human_dist_motion": 8.478353500366211,
+     "wrong_rate": 0.5250836120401338,
+     "adj_wrong_rate": 0.23076923076923078,
+     "jerk": 1310.93603515625
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 9.930477142333984,
+     "human_dist_posture": 11.179913520812988,
+     "human_dist_motion": 8.29995346069336,
+     "wrong_rate": 0.5816091954022988,
+     "adj_wrong_rate": 0.31494252873563217,
+     "jerk": 1168.9222412109375
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.759366989135742,
+     "human_dist_posture": 11.64785385131836,
+     "human_dist_motion": 6.9782586097717285,
+     "wrong_rate": 0.6069364161849711,
+     "adj_wrong_rate": 0.19460500963391136,
+     "jerk": 838.7755126953125
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 9.265548706054688,
+     "human_dist_posture": 10.544046401977539,
+     "human_dist_motion": 7.015353202819824,
+     "wrong_rate": 0.6213151927437641,
+     "adj_wrong_rate": 0.2018140589569161,
+     "jerk": 1103.2564697265625
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 10.97674560546875,
+     "human_dist_posture": 12.45103645324707,
+     "human_dist_motion": 8.739519119262695,
+     "wrong_rate": 0.5161290322580645,
+     "adj_wrong_rate": 0.12580645161290321,
+     "jerk": 1320.4107666015625
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 8.72150707244873,
+     "human_dist_posture": 9.947608947753906,
+     "human_dist_motion": 5.870349884033203,
+     "wrong_rate": 0.42570281124497994,
+     "adj_wrong_rate": 0.1646586345381526,
+     "jerk": 758.2197265625
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.745695114135742,
+     "human_dist_posture": 11.765867233276367,
+     "human_dist_motion": 8.777666091918945,
+     "wrong_rate": 0.676737160120846,
+     "adj_wrong_rate": 0.09063444108761329,
+     "jerk": 1883.046875
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 10.963457107543945,
+     "human_dist_posture": 11.770548820495605,
+     "human_dist_motion": 9.54814624786377,
+     "wrong_rate": 0.40969162995594716,
+     "adj_wrong_rate": 0.15859030837004406,
+     "jerk": 1416.5556640625
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.580297470092773,
+     "human_dist_posture": 10.193795204162598,
+     "human_dist_motion": 8.225140571594238,
+     "wrong_rate": 0.6524390243902439,
+     "adj_wrong_rate": 0.22764227642276422,
+     "jerk": 1568.713623046875
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 10.665497779846191,
+     "human_dist_posture": 11.580069541931152,
+     "human_dist_motion": 8.920329093933105,
+     "wrong_rate": 0.5609756097560976,
+     "adj_wrong_rate": 0.10975609756097561,
+     "jerk": 1657.958251953125
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 11.1266450881958,
+     "human_dist_posture": 11.919057846069336,
+     "human_dist_motion": 9.880779266357422,
+     "wrong_rate": 0.524822695035461,
+     "adj_wrong_rate": 0.1595744680851064,
+     "jerk": 1820.9998779296875
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.236146926879883,
+     "human_dist_posture": 12.00864028930664,
+     "human_dist_motion": 6.839425086975098,
+     "wrong_rate": 0.5417558886509636,
+     "adj_wrong_rate": 0.1948608137044968,
+     "jerk": 1173.2760009765625
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.216401100158691,
+     "human_dist_posture": 10.970100402832031,
+     "human_dist_motion": 8.221786499023438,
+     "wrong_rate": 0.5982658959537572,
+     "adj_wrong_rate": 0.12716763005780346,
+     "jerk": 1186.57666015625
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.659933090209961,
+     "human_dist_posture": 11.236740112304688,
+     "human_dist_motion": 7.092430114746094,
+     "wrong_rate": 0.5684210526315789,
+     "adj_wrong_rate": 0.15,
+     "jerk": 432.15216064453125
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.927775382995605,
+     "human_dist_posture": 10.990936279296875,
+     "human_dist_motion": 7.455460548400879,
+     "wrong_rate": 0.507537688442211,
+     "adj_wrong_rate": 0.11557788944723618,
+     "jerk": 894.5743408203125
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 10.864575386047363,
+     "human_dist_posture": 11.902424812316895,
+     "human_dist_motion": 9.103849411010742,
+     "wrong_rate": 0.5247524752475248,
+     "adj_wrong_rate": 0.2301980198019802,
+     "jerk": 1645.812255859375
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 11.343169212341309,
+     "human_dist_posture": 12.54111099243164,
+     "human_dist_motion": 8.895654678344727,
+     "wrong_rate": 0.5102739726027398,
+     "adj_wrong_rate": 0.1267123287671233,
+     "jerk": 1484.09033203125
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 8.157663345336914,
+     "human_dist_posture": 9.720602035522461,
+     "human_dist_motion": 5.692132949829102,
+     "wrong_rate": 0.4827586206896552,
+     "adj_wrong_rate": 0.0034482758620689655,
+     "jerk": 690.6264038085938
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 11.015591621398926,
+     "human_dist_posture": 12.801340103149414,
+     "human_dist_motion": 7.885684967041016,
+     "wrong_rate": 0.37037037037037035,
+     "adj_wrong_rate": 0.1164021164021164,
+     "jerk": 1052.441650390625
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.25352668762207,
+     "human_dist_posture": 12.019573211669922,
+     "human_dist_motion": 7.80206298828125,
+     "wrong_rate": 0.6666666666666666,
+     "adj_wrong_rate": 0.2058165548098434,
+     "jerk": 824.285400390625
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 9.40551471710205,
+     "human_dist_posture": 10.287168502807617,
+     "human_dist_motion": 7.662820816040039,
+     "wrong_rate": 0.782051282051282,
+     "adj_wrong_rate": 0.21794871794871795,
+     "jerk": 869.150634765625
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 10.350445747375488,
+     "human_dist_posture": 11.021133422851562,
+     "human_dist_motion": 9.143550872802734,
+     "wrong_rate": 0.6778846153846154,
+     "adj_wrong_rate": 0.14423076923076922,
+     "jerk": 1112.3563232421875
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.929397583007812,
+     "human_dist_posture": 9.95875358581543,
+     "human_dist_motion": 6.92940616607666,
+     "wrong_rate": 0.7254004576659039,
+     "adj_wrong_rate": 0.17391304347826086,
+     "jerk": 1172.83935546875
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.88388442993164,
+     "human_dist_posture": 10.46129035949707,
+     "human_dist_motion": 7.927244186401367,
+     "wrong_rate": 0.6271186440677966,
+     "adj_wrong_rate": 0.18159806295399517,
+     "jerk": 991.77978515625
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 10.69869613647461,
+     "human_dist_posture": 12.375286102294922,
+     "human_dist_motion": 7.485111236572266,
+     "wrong_rate": 0.3588957055214724,
+     "adj_wrong_rate": 0.15030674846625766,
+     "jerk": 939.64013671875
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.624391555786133,
+     "human_dist_posture": 12.149201393127441,
+     "human_dist_motion": 7.519768714904785,
+     "wrong_rate": 0.42326732673267325,
+     "adj_wrong_rate": 0.17326732673267325,
+     "jerk": 617.3383178710938
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.786131858825684,
+     "human_dist_posture": 10.809329986572266,
+     "human_dist_motion": 7.559437274932861,
+     "wrong_rate": 0.5551724137931034,
+     "adj_wrong_rate": 0.05862068965517241,
+     "jerk": 1361.41162109375
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.190875053405762,
+     "human_dist_posture": 10.918416976928711,
+     "human_dist_motion": 6.597749710083008,
+     "wrong_rate": 0.6504854368932039,
+     "adj_wrong_rate": 0.1650485436893204,
+     "jerk": 1128.539306640625
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.488420486450195,
+     "human_dist_posture": 11.86099624633789,
+     "human_dist_motion": 7.559443473815918,
+     "wrong_rate": 0.47030878859857483,
+     "adj_wrong_rate": 0.09738717339667459,
+     "jerk": 755.380859375
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 10.176332473754883,
+     "human_dist_posture": 12.451913833618164,
+     "human_dist_motion": 8.295999526977539,
+     "wrong_rate": 0.4219948849104859,
+     "adj_wrong_rate": 0.08951406649616368,
+     "jerk": 1036.6888427734375
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 10.364004135131836,
+     "human_dist_posture": 11.543379783630371,
+     "human_dist_motion": 8.549560546875,
+     "wrong_rate": 0.7180232558139535,
+     "adj_wrong_rate": 0.11337209302325581,
+     "jerk": 1633.9820556640625
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 8.821325302124023,
+     "human_dist_posture": 10.249874114990234,
+     "human_dist_motion": 5.985172748565674,
+     "wrong_rate": 0.7024390243902439,
+     "adj_wrong_rate": 0.24634146341463414,
+     "jerk": 1237.264404296875
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.461048126220703,
+     "human_dist_posture": 11.42385482788086,
+     "human_dist_motion": 7.834436416625977,
+     "wrong_rate": 0.4779220779220779,
+     "adj_wrong_rate": 0.14025974025974025,
+     "jerk": 1066.2540283203125
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.316200256347656,
+     "human_dist_posture": 11.545221328735352,
+     "human_dist_motion": 7.413688659667969,
+     "wrong_rate": 0.6666666666666666,
+     "adj_wrong_rate": 0.164021164021164,
+     "jerk": 1504.88623046875
+    }
+   ],
+   "human_dist": 10.11494038105011,
+   "human_dist_posture": 11.34804971218109,
+   "human_dist_motion": 7.843737721443176,
+   "wrong_rate": 0.5654084477817466,
+   "adj_wrong_rate": 0.16740377522442493,
+   "jerk": 1155.2716445922852,
+   "human_dist_ci95": [
+    9.898428851962091,
+    10.326258618831634
+   ],
+   "human_dist_posture_ci95": [
+    11.100401734113692,
+    11.587457120418549
+   ],
+   "human_dist_motion_ci95": [
+    7.5504165226221085,
+    8.129645417332648
+   ],
+   "wrong_rate_ci95": [
+    0.5327491302272457,
+    0.5965103621845335
+   ],
+   "adj_wrong_rate_ci95": [
+    0.14875152602384387,
+    0.18571084208252905
+   ],
+   "jerk_ci95": [
+    1054.1051668167113,
+    1259.476214904785
+   ]
+  },
+  "14": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 6.550865173339844,
+     "human_dist_posture": 8.698527336120605,
+     "human_dist_motion": 1.2456493377685547,
+     "wrong_rate": 0.6153846153846154,
+     "adj_wrong_rate": 0.0,
+     "jerk": 195.66397094726562
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 6.782120704650879,
+     "human_dist_posture": 9.083032608032227,
+     "human_dist_motion": 1.1773439645767212,
+     "wrong_rate": 0.9285714285714286,
+     "adj_wrong_rate": 0.0,
+     "jerk": 223.4134979248047
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 6.740473747253418,
+     "human_dist_posture": 9.039560317993164,
+     "human_dist_motion": 1.0426843166351318,
+     "wrong_rate": 0.6666666666666666,
+     "adj_wrong_rate": 0.3333333333333333,
+     "jerk": 139.08291625976562
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.684898853302002,
+     "human_dist_posture": 9.010185241699219,
+     "human_dist_motion": 1.0421733856201172,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 140.27879333496094
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 6.4297990798950195,
+     "human_dist_posture": 8.50021743774414,
+     "human_dist_motion": 1.0462106466293335,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.21428571428571427,
+     "jerk": 159.28662109375
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 6.874109745025635,
+     "human_dist_posture": 9.301738739013672,
+     "human_dist_motion": 1.244781255722046,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.26785714285714285,
+     "jerk": 157.91680908203125
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.413998603820801,
+     "human_dist_posture": 8.668970108032227,
+     "human_dist_motion": 1.2223966121673584,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.08333333333333333,
+     "jerk": 191.69256591796875
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 6.896636962890625,
+     "human_dist_posture": 9.31326675415039,
+     "human_dist_motion": 1.1174685955047607,
+     "wrong_rate": 0.8571428571428571,
+     "adj_wrong_rate": 0.0,
+     "jerk": 165.85096740722656
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 6.215638637542725,
+     "human_dist_posture": 8.331600189208984,
+     "human_dist_motion": 1.1620196104049683,
+     "wrong_rate": 0.75,
+     "adj_wrong_rate": 0.0,
+     "jerk": 144.11631774902344
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 6.828775405883789,
+     "human_dist_posture": 9.016607284545898,
+     "human_dist_motion": 1.3832337856292725,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.20270270270270271,
+     "jerk": 176.3905029296875
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 6.628190040588379,
+     "human_dist_posture": 8.913370132446289,
+     "human_dist_motion": 1.2242369651794434,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 176.5684814453125
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 6.223821640014648,
+     "human_dist_posture": 8.326534271240234,
+     "human_dist_motion": 1.0917279720306396,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 111.92068481445312
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.721330165863037,
+     "human_dist_posture": 8.97659683227539,
+     "human_dist_motion": 1.1842491626739502,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 197.7379608154297
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 6.614823341369629,
+     "human_dist_posture": 8.778763771057129,
+     "human_dist_motion": 1.3608660697937012,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 194.93511962890625
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.9395751953125,
+     "human_dist_posture": 9.34284782409668,
+     "human_dist_motion": 1.5052335262298584,
+     "wrong_rate": 0.8888888888888888,
+     "adj_wrong_rate": 0.2222222222222222,
+     "jerk": 280.6183776855469
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 6.732878684997559,
+     "human_dist_posture": 9.019929885864258,
+     "human_dist_motion": 1.3110793828964233,
+     "wrong_rate": 0.975,
+     "adj_wrong_rate": 0.425,
+     "jerk": 187.3210906982422
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.671283721923828,
+     "human_dist_posture": 8.840194702148438,
+     "human_dist_motion": 1.3586227893829346,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.42857142857142855,
+     "jerk": 190.6446990966797
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.753623962402344,
+     "human_dist_posture": 9.126961708068848,
+     "human_dist_motion": 0.9983145594596863,
+     "wrong_rate": 0.9056603773584906,
+     "adj_wrong_rate": 0.07547169811320754,
+     "jerk": 160.54656982421875
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.625377655029297,
+     "human_dist_posture": 8.966379165649414,
+     "human_dist_motion": 1.3335485458374023,
+     "wrong_rate": 0.9019607843137255,
+     "adj_wrong_rate": 0.29411764705882354,
+     "jerk": 218.35733032226562
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.812889099121094,
+     "human_dist_posture": 9.131143569946289,
+     "human_dist_motion": 1.263329267501831,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 114.73499298095703
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.5223517417907715,
+     "human_dist_posture": 8.802745819091797,
+     "human_dist_motion": 1.2090930938720703,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 112.43213653564453
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 6.5942912101745605,
+     "human_dist_posture": 8.820819854736328,
+     "human_dist_motion": 1.2639639377593994,
+     "wrong_rate": 0.6,
+     "adj_wrong_rate": 0.2,
+     "jerk": 209.68515014648438
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.70465087890625,
+     "human_dist_posture": 9.029291152954102,
+     "human_dist_motion": 1.1479902267456055,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 183.93650817871094
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.175175189971924,
+     "human_dist_posture": 8.283172607421875,
+     "human_dist_motion": 1.1448588371276855,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 18.839750289916992
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.657566547393799,
+     "human_dist_posture": 8.906645774841309,
+     "human_dist_motion": 1.1446144580841064,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 161.28488159179688
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.9813737869262695,
+     "human_dist_posture": 9.445028305053711,
+     "human_dist_motion": 1.1583847999572754,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 91.134765625
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 6.470214366912842,
+     "human_dist_posture": 8.497076034545898,
+     "human_dist_motion": 1.3529460430145264,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 191.9661407470703
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 6.659182548522949,
+     "human_dist_posture": 8.970762252807617,
+     "human_dist_motion": 1.3070127964019775,
+     "wrong_rate": 0.8148148148148148,
+     "adj_wrong_rate": 0.25925925925925924,
+     "jerk": 183.83338928222656
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.411402225494385,
+     "human_dist_posture": 8.66253662109375,
+     "human_dist_motion": 1.2052451372146606,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 206.66468811035156
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.366955280303955,
+     "human_dist_posture": 8.463264465332031,
+     "human_dist_motion": 1.2579888105392456,
+     "wrong_rate": 0.9565217391304348,
+     "adj_wrong_rate": 0.08695652173913043,
+     "jerk": 133.71177673339844
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 6.77534294128418,
+     "human_dist_posture": 8.988410949707031,
+     "human_dist_motion": 1.3275868892669678,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 132.84877014160156
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.495423793792725,
+     "human_dist_posture": 8.668018341064453,
+     "human_dist_motion": 1.1236529350280762,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 84.03864288330078
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 6.647087097167969,
+     "human_dist_posture": 8.88637924194336,
+     "human_dist_motion": 1.2635934352874756,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.04878048780487805,
+     "jerk": 242.9930877685547
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 6.704753398895264,
+     "human_dist_posture": 8.968399047851562,
+     "human_dist_motion": 1.4056435823440552,
+     "wrong_rate": 0.9893617021276596,
+     "adj_wrong_rate": 0.09574468085106383,
+     "jerk": 264.12164306640625
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 6.985804557800293,
+     "human_dist_posture": 9.491680145263672,
+     "human_dist_motion": 1.1611491441726685,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 85.94608306884766
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 6.795589447021484,
+     "human_dist_posture": 9.016202926635742,
+     "human_dist_motion": 1.1781253814697266,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.2391304347826087,
+     "jerk": 135.27731323242188
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 6.940546035766602,
+     "human_dist_posture": 9.304698944091797,
+     "human_dist_motion": 1.4153821468353271,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.6,
+     "jerk": 264.4431457519531
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 6.569629192352295,
+     "human_dist_posture": 8.84450912475586,
+     "human_dist_motion": 1.3803508281707764,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.21951219512195122,
+     "jerk": 262.4130859375
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 6.436301231384277,
+     "human_dist_posture": 8.640256881713867,
+     "human_dist_motion": 0.9442071318626404,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 85.37210845947266
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.785534381866455,
+     "human_dist_posture": 9.148283004760742,
+     "human_dist_motion": 1.164490818977356,
+     "wrong_rate": 1.0,
+     "adj_wrong_rate": 0.0,
+     "jerk": 251.30087280273438
+    }
+   ],
+   "human_dist": 6.6455071568489075,
+   "human_dist_posture": 8.905615234375,
+   "human_dist_motion": 1.2217862546443938,
+   "wrong_rate": 0.9462493468599895,
+   "adj_wrong_rate": 0.10740697005092,
+   "jerk": 170.73305525779725,
+   "human_dist_ci95": [
+    6.580003854632378,
+    6.707584918439388
+   ],
+   "human_dist_posture_ci95": [
+    8.807310165762901,
+    8.998760796785355
+   ],
+   "human_dist_motion_ci95": [
+    1.1827809301763772,
+    1.26034106656909
+   ],
+   "wrong_rate_ci95": [
+    0.9085001153793641,
+    0.9761287682588772
+   ],
+   "adj_wrong_rate_ci95": [
+    0.06112377793489945,
+    0.1573321263443295
+   ],
+   "jerk_ci95": [
+    153.34371186375617,
+    188.58030485987663
+   ]
+  },
+  "15000006": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 10.729202270507812,
+     "human_dist_posture": 11.668476104736328,
+     "human_dist_motion": 9.23204517364502,
+     "wrong_rate": 0.48264984227129337,
+     "adj_wrong_rate": 0.15141955835962145,
+     "jerk": 1793.7186279296875
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 10.200517654418945,
+     "human_dist_posture": 11.477169036865234,
+     "human_dist_motion": 7.837451934814453,
+     "wrong_rate": 0.5137844611528822,
+     "adj_wrong_rate": 0.21804511278195488,
+     "jerk": 1229.4385986328125
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 8.711652755737305,
+     "human_dist_posture": 10.08165168762207,
+     "human_dist_motion": 6.650968551635742,
+     "wrong_rate": 0.5257731958762887,
+     "adj_wrong_rate": 0.25773195876288657,
+     "jerk": 799.5565185546875
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.687362670898438,
+     "human_dist_posture": 12.425264358520508,
+     "human_dist_motion": 7.80256462097168,
+     "wrong_rate": 0.4755043227665706,
+     "adj_wrong_rate": 0.16714697406340057,
+     "jerk": 1001.572265625
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.323165893554688,
+     "human_dist_posture": 11.03489875793457,
+     "human_dist_motion": 6.063576698303223,
+     "wrong_rate": 0.4845360824742268,
+     "adj_wrong_rate": 0.14690721649484537,
+     "jerk": 813.9052124023438
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 10.938697814941406,
+     "human_dist_posture": 12.56110954284668,
+     "human_dist_motion": 7.872635841369629,
+     "wrong_rate": 0.5314685314685315,
+     "adj_wrong_rate": 0.21212121212121213,
+     "jerk": 1097.790283203125
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.83838176727295,
+     "human_dist_posture": 12.511018753051758,
+     "human_dist_motion": 7.990893363952637,
+     "wrong_rate": 0.4983277591973244,
+     "adj_wrong_rate": 0.17391304347826086,
+     "jerk": 1410.17822265625
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 9.830975532531738,
+     "human_dist_posture": 10.803197860717773,
+     "human_dist_motion": 8.44906234741211,
+     "wrong_rate": 0.5092838196286472,
+     "adj_wrong_rate": 0.22546419098143236,
+     "jerk": 1354.8006591796875
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.564950942993164,
+     "human_dist_posture": 10.325674057006836,
+     "human_dist_motion": 7.584019660949707,
+     "wrong_rate": 0.6716417910447762,
+     "adj_wrong_rate": 0.2046908315565032,
+     "jerk": 773.1105346679688
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 9.591276168823242,
+     "human_dist_posture": 10.957685470581055,
+     "human_dist_motion": 7.051918983459473,
+     "wrong_rate": 0.5382653061224489,
+     "adj_wrong_rate": 0.18877551020408162,
+     "jerk": 913.6172485351562
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 10.978321075439453,
+     "human_dist_posture": 12.537735939025879,
+     "human_dist_motion": 8.227365493774414,
+     "wrong_rate": 0.4554794520547945,
+     "adj_wrong_rate": 0.10273972602739725,
+     "jerk": 1346.7818603515625
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 8.362586975097656,
+     "human_dist_posture": 10.078086853027344,
+     "human_dist_motion": 5.069734573364258,
+     "wrong_rate": 0.4788732394366197,
+     "adj_wrong_rate": 0.12323943661971831,
+     "jerk": 648.476806640625
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.978670120239258,
+     "human_dist_posture": 11.945594787597656,
+     "human_dist_motion": 8.952705383300781,
+     "wrong_rate": 0.6309963099630996,
+     "adj_wrong_rate": 0.08856088560885608,
+     "jerk": 1827.3665771484375
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 10.918378829956055,
+     "human_dist_posture": 11.839799880981445,
+     "human_dist_motion": 9.38858699798584,
+     "wrong_rate": 0.5307443365695793,
+     "adj_wrong_rate": 0.2750809061488673,
+     "jerk": 1463.2615966796875
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.922367095947266,
+     "human_dist_posture": 10.596240043640137,
+     "human_dist_motion": 8.08851432800293,
+     "wrong_rate": 0.6280373831775701,
+     "adj_wrong_rate": 0.21869158878504674,
+     "jerk": 1576.5450439453125
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 10.749662399291992,
+     "human_dist_posture": 11.932686805725098,
+     "human_dist_motion": 8.439397811889648,
+     "wrong_rate": 0.6043956043956044,
+     "adj_wrong_rate": 0.21703296703296704,
+     "jerk": 1603.300537109375
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 11.36673355102539,
+     "human_dist_posture": 12.307550430297852,
+     "human_dist_motion": 9.84725570678711,
+     "wrong_rate": 0.5730337078651685,
+     "adj_wrong_rate": 0.18352059925093633,
+     "jerk": 1939.8763427734375
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.56620979309082,
+     "human_dist_posture": 12.597137451171875,
+     "human_dist_motion": 7.209167003631592,
+     "wrong_rate": 0.5681415929203539,
+     "adj_wrong_rate": 0.2,
+     "jerk": 1186.439453125
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.132057189941406,
+     "human_dist_posture": 11.028095245361328,
+     "human_dist_motion": 8.22496223449707,
+     "wrong_rate": 0.5591054313099042,
+     "adj_wrong_rate": 0.13738019169329074,
+     "jerk": 1499.5494384765625
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.016700744628906,
+     "human_dist_posture": 12.108572006225586,
+     "human_dist_motion": 6.872474670410156,
+     "wrong_rate": 0.4559748427672956,
+     "adj_wrong_rate": 0.14465408805031446,
+     "jerk": 500.98956298828125
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.822846412658691,
+     "human_dist_posture": 11.180231094360352,
+     "human_dist_motion": 7.451346397399902,
+     "wrong_rate": 0.4579831932773109,
+     "adj_wrong_rate": 0.13865546218487396,
+     "jerk": 863.3711547851562
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 11.093564987182617,
+     "human_dist_posture": 11.248313903808594,
+     "human_dist_motion": 9.656913757324219,
+     "wrong_rate": 0.5787037037037037,
+     "adj_wrong_rate": 0.18287037037037038,
+     "jerk": 1871.05224609375
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 11.4418363571167,
+     "human_dist_posture": 12.88520336151123,
+     "human_dist_motion": 8.618267059326172,
+     "wrong_rate": 0.4779874213836478,
+     "adj_wrong_rate": 0.0880503144654088,
+     "jerk": 1555.4351806640625
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 7.848310947418213,
+     "human_dist_posture": 9.910757064819336,
+     "human_dist_motion": 4.839591026306152,
+     "wrong_rate": 0.39009287925696595,
+     "adj_wrong_rate": 0.15170278637770898,
+     "jerk": 291.26336669921875
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.860664367675781,
+     "human_dist_posture": 12.8702392578125,
+     "human_dist_motion": 7.992969512939453,
+     "wrong_rate": 0.31794871794871793,
+     "adj_wrong_rate": 0.08717948717948718,
+     "jerk": 1134.0107421875
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.510488510131836,
+     "human_dist_posture": 12.479159355163574,
+     "human_dist_motion": 7.678606986999512,
+     "wrong_rate": 0.520242914979757,
+     "adj_wrong_rate": 0.17611336032388664,
+     "jerk": 607.3545532226562
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 8.882610321044922,
+     "human_dist_posture": 9.637133598327637,
+     "human_dist_motion": 7.340470314025879,
+     "wrong_rate": 0.8702064896755162,
+     "adj_wrong_rate": 0.11209439528023599,
+     "jerk": 720.3998413085938
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 10.334260940551758,
+     "human_dist_posture": 11.271411895751953,
+     "human_dist_motion": 8.348347663879395,
+     "wrong_rate": 0.728051391862955,
+     "adj_wrong_rate": 0.11991434689507495,
+     "jerk": 1071.442138671875
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.10694694519043,
+     "human_dist_posture": 10.766260147094727,
+     "human_dist_motion": 6.366534233093262,
+     "wrong_rate": 0.6252676659528907,
+     "adj_wrong_rate": 0.12633832976445397,
+     "jerk": 1043.4508056640625
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 8.768404006958008,
+     "human_dist_posture": 9.454608917236328,
+     "human_dist_motion": 7.57159423828125,
+     "wrong_rate": 0.7366255144032922,
+     "adj_wrong_rate": 0.1646090534979424,
+     "jerk": 1101.798583984375
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 10.384197235107422,
+     "human_dist_posture": 11.930767059326172,
+     "human_dist_motion": 7.552652359008789,
+     "wrong_rate": 0.5153203342618384,
+     "adj_wrong_rate": 0.22841225626740946,
+     "jerk": 1169.6207275390625
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.113714218139648,
+     "human_dist_posture": 11.425870895385742,
+     "human_dist_motion": 7.171055793762207,
+     "wrong_rate": 0.5073170731707317,
+     "adj_wrong_rate": 0.1073170731707317,
+     "jerk": 755.109375
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.550917625427246,
+     "human_dist_posture": 10.503166198730469,
+     "human_dist_motion": 7.988861083984375,
+     "wrong_rate": 0.6654929577464789,
+     "adj_wrong_rate": 0.02112676056338028,
+     "jerk": 1664.04296875
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.162074089050293,
+     "human_dist_posture": 10.90069580078125,
+     "human_dist_motion": 6.7109479904174805,
+     "wrong_rate": 0.6137339055793991,
+     "adj_wrong_rate": 0.18025751072961374,
+     "jerk": 1319.2230224609375
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.377533912658691,
+     "human_dist_posture": 12.338918685913086,
+     "human_dist_motion": 7.111664772033691,
+     "wrong_rate": 0.44036697247706424,
+     "adj_wrong_rate": 0.11926605504587157,
+     "jerk": 727.6679077148438
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 10.83609390258789,
+     "human_dist_posture": 12.47839641571045,
+     "human_dist_motion": 9.014673233032227,
+     "wrong_rate": 0.47046843177189407,
+     "adj_wrong_rate": 0.07739307535641547,
+     "jerk": 1312.760009765625
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 10.567567825317383,
+     "human_dist_posture": 11.432806015014648,
+     "human_dist_motion": 9.034004211425781,
+     "wrong_rate": 0.740484429065744,
+     "adj_wrong_rate": 0.1314878892733564,
+     "jerk": 1500.418212890625
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 9.148599624633789,
+     "human_dist_posture": 10.473039627075195,
+     "human_dist_motion": 6.699660301208496,
+     "wrong_rate": 0.631578947368421,
+     "adj_wrong_rate": 0.19298245614035087,
+     "jerk": 1388.4735107421875
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.546609878540039,
+     "human_dist_posture": 12.007539749145508,
+     "human_dist_motion": 8.12242317199707,
+     "wrong_rate": 0.46449704142011833,
+     "adj_wrong_rate": 0.14792899408284024,
+     "jerk": 1226.005859375
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.568453788757324,
+     "human_dist_posture": 11.806375503540039,
+     "human_dist_motion": 8.084281921386719,
+     "wrong_rate": 0.6475903614457831,
+     "adj_wrong_rate": 0.21686746987951808,
+     "jerk": 1714.4422607421875
+    }
+   ],
+   "human_dist": 10.108339178562165,
+   "human_dist_posture": 11.445463490486144,
+   "human_dist_motion": 7.755254185199737,
+   "wrong_rate": 0.5528994339803803,
+   "adj_wrong_rate": 0.1601920861217631,
+   "jerk": 1195.4404464721679,
+   "human_dist_ci95": [
+    9.847969696223736,
+    10.355839041769505
+   ],
+   "human_dist_posture_ci95": [
+    11.157759239077569,
+    11.715259018540383
+   ],
+   "human_dist_motion_ci95": [
+    7.420962344110013,
+    8.083935478329657
+   ],
+   "wrong_rate_ci95": [
+    0.5210626049041295,
+    0.586077692542566
+   ],
+   "adj_wrong_rate_ci95": [
+    0.14398295143547377,
+    0.17661307752239994
+   ],
+   "jerk_ci95": [
+    1069.1717128753662,
+    1318.9352799224853
+   ]
+  },
+  "20000008": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 10.873197555541992,
+     "human_dist_posture": 11.988205909729004,
+     "human_dist_motion": 8.798551559448242,
+     "wrong_rate": 0.4589041095890411,
+     "adj_wrong_rate": 0.14383561643835616,
+     "jerk": 1820.9285888671875
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 10.354429244995117,
+     "human_dist_posture": 11.739322662353516,
+     "human_dist_motion": 8.253280639648438,
+     "wrong_rate": 0.46701846965699206,
+     "adj_wrong_rate": 0.20052770448548812,
+     "jerk": 1425.329833984375
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 9.862961769104004,
+     "human_dist_posture": 11.12623119354248,
+     "human_dist_motion": 7.115144729614258,
+     "wrong_rate": 0.5116883116883116,
+     "adj_wrong_rate": 0.2,
+     "jerk": 677.4880981445312
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 11.075541496276855,
+     "human_dist_posture": 12.45928955078125,
+     "human_dist_motion": 8.140613555908203,
+     "wrong_rate": 0.3987341772151899,
+     "adj_wrong_rate": 0.16139240506329114,
+     "jerk": 1176.4578857421875
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.155543327331543,
+     "human_dist_posture": 11.147855758666992,
+     "human_dist_motion": 6.278870105743408,
+     "wrong_rate": 0.4298245614035088,
+     "adj_wrong_rate": 0.14327485380116958,
+     "jerk": 823.0659790039062
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 10.787883758544922,
+     "human_dist_posture": 12.12158203125,
+     "human_dist_motion": 8.093557357788086,
+     "wrong_rate": 0.546875,
+     "adj_wrong_rate": 0.3013392857142857,
+     "jerk": 1055.2894287109375
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.923086166381836,
+     "human_dist_posture": 12.468538284301758,
+     "human_dist_motion": 8.127915382385254,
+     "wrong_rate": 0.3523489932885906,
+     "adj_wrong_rate": 0.09060402684563758,
+     "jerk": 1538.89111328125
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 9.695594787597656,
+     "human_dist_posture": 10.621933937072754,
+     "human_dist_motion": 8.023213386535645,
+     "wrong_rate": 0.5220417633410673,
+     "adj_wrong_rate": 0.30162412993039445,
+     "jerk": 1259.4091796875
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.88117790222168,
+     "human_dist_posture": 9.72201919555664,
+     "human_dist_motion": 6.8953704833984375,
+     "wrong_rate": 0.5803212851405622,
+     "adj_wrong_rate": 0.20481927710843373,
+     "jerk": 928.8331298828125
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 9.587560653686523,
+     "human_dist_posture": 11.042428016662598,
+     "human_dist_motion": 6.923125267028809,
+     "wrong_rate": 0.4451219512195122,
+     "adj_wrong_rate": 0.16463414634146342,
+     "jerk": 1100.096923828125
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 11.064371109008789,
+     "human_dist_posture": 12.410741806030273,
+     "human_dist_motion": 8.492754936218262,
+     "wrong_rate": 0.4482758620689655,
+     "adj_wrong_rate": 0.12643678160919541,
+     "jerk": 1427.5587158203125
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 8.391918182373047,
+     "human_dist_posture": 9.897695541381836,
+     "human_dist_motion": 6.056063652038574,
+     "wrong_rate": 0.42857142857142855,
+     "adj_wrong_rate": 0.22767857142857142,
+     "jerk": 870.2964477539062
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.794490814208984,
+     "human_dist_posture": 11.713769912719727,
+     "human_dist_motion": 8.428512573242188,
+     "wrong_rate": 0.5984555984555985,
+     "adj_wrong_rate": 0.0888030888030888,
+     "jerk": 1779.11328125
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 11.378618240356445,
+     "human_dist_posture": 11.889850616455078,
+     "human_dist_motion": 9.779600143432617,
+     "wrong_rate": 0.424812030075188,
+     "adj_wrong_rate": 0.16165413533834586,
+     "jerk": 1500.814453125
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.765907287597656,
+     "human_dist_posture": 10.706472396850586,
+     "human_dist_motion": 7.997888565063477,
+     "wrong_rate": 0.5879629629629629,
+     "adj_wrong_rate": 0.2175925925925926,
+     "jerk": 1538.912109375
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 10.734615325927734,
+     "human_dist_posture": 11.785649299621582,
+     "human_dist_motion": 8.684938430786133,
+     "wrong_rate": 0.4631578947368421,
+     "adj_wrong_rate": 0.12631578947368421,
+     "jerk": 1811.60009765625
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.991483688354492,
+     "human_dist_posture": 12.430475234985352,
+     "human_dist_motion": 9.277608871459961,
+     "wrong_rate": 0.5269709543568465,
+     "adj_wrong_rate": 0.15767634854771784,
+     "jerk": 2045.9156494140625
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.925240516662598,
+     "human_dist_posture": 12.933550834655762,
+     "human_dist_motion": 7.374483585357666,
+     "wrong_rate": 0.46352941176470586,
+     "adj_wrong_rate": 0.20705882352941177,
+     "jerk": 1084.490966796875
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.841548919677734,
+     "human_dist_posture": 11.51295280456543,
+     "human_dist_motion": 6.924525737762451,
+     "wrong_rate": 0.4748201438848921,
+     "adj_wrong_rate": 0.09712230215827339,
+     "jerk": 1472.9002685546875
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.820215225219727,
+     "human_dist_posture": 11.603033065795898,
+     "human_dist_motion": 6.3642377853393555,
+     "wrong_rate": 0.30165289256198347,
+     "adj_wrong_rate": 0.11570247933884298,
+     "jerk": 417.6940002441406
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.047796249389648,
+     "human_dist_posture": 11.96590805053711,
+     "human_dist_motion": 7.007080554962158,
+     "wrong_rate": 0.3783068783068783,
+     "adj_wrong_rate": 0.12169312169312169,
+     "jerk": 782.1785278320312
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 11.14906120300293,
+     "human_dist_posture": 12.015413284301758,
+     "human_dist_motion": 9.569219589233398,
+     "wrong_rate": 0.48342541436464087,
+     "adj_wrong_rate": 0.17403314917127072,
+     "jerk": 2048.36083984375
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 11.385700225830078,
+     "human_dist_posture": 12.488748550415039,
+     "human_dist_motion": 8.845136642456055,
+     "wrong_rate": 0.46078431372549017,
+     "adj_wrong_rate": 0.13725490196078433,
+     "jerk": 1544.7236328125
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 8.033227920532227,
+     "human_dist_posture": 9.846198081970215,
+     "human_dist_motion": 4.786530494689941,
+     "wrong_rate": 0.14516129032258066,
+     "adj_wrong_rate": 0.08602150537634409,
+     "jerk": 441.6072082519531
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 11.169563293457031,
+     "human_dist_posture": 12.478340148925781,
+     "human_dist_motion": 8.786930084228516,
+     "wrong_rate": 0.23958333333333334,
+     "adj_wrong_rate": 0.08333333333333333,
+     "jerk": 1080.005126953125
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.197447776794434,
+     "human_dist_posture": 11.548247337341309,
+     "human_dist_motion": 7.8063554763793945,
+     "wrong_rate": 0.45610278372591007,
+     "adj_wrong_rate": 0.14775160599571735,
+     "jerk": 632.6485595703125
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 10.487833023071289,
+     "human_dist_posture": 11.219278335571289,
+     "human_dist_motion": 8.399131774902344,
+     "wrong_rate": 0.7338709677419355,
+     "adj_wrong_rate": 0.13172043010752688,
+     "jerk": 985.0205688476562
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 10.069808959960938,
+     "human_dist_posture": 11.025455474853516,
+     "human_dist_motion": 8.20400333404541,
+     "wrong_rate": 0.5889423076923077,
+     "adj_wrong_rate": 0.11298076923076923,
+     "jerk": 1166.8463134765625
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.840911865234375,
+     "human_dist_posture": 10.222551345825195,
+     "human_dist_motion": 7.014654159545898,
+     "wrong_rate": 0.685981308411215,
+     "adj_wrong_rate": 0.09345794392523364,
+     "jerk": 988.7584228515625
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.061437606811523,
+     "human_dist_posture": 9.505800247192383,
+     "human_dist_motion": 7.690497398376465,
+     "wrong_rate": 0.6986301369863014,
+     "adj_wrong_rate": 0.15753424657534246,
+     "jerk": 1361.0869140625
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 10.685890197753906,
+     "human_dist_posture": 12.637833595275879,
+     "human_dist_motion": 7.515774250030518,
+     "wrong_rate": 0.36555891238670696,
+     "adj_wrong_rate": 0.19939577039274925,
+     "jerk": 1138.119873046875
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.759639739990234,
+     "human_dist_posture": 12.42444896697998,
+     "human_dist_motion": 7.443033695220947,
+     "wrong_rate": 0.45569620253164556,
+     "adj_wrong_rate": 0.06329113924050633,
+     "jerk": 738.5018920898438
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.75931167602539,
+     "human_dist_posture": 10.611982345581055,
+     "human_dist_motion": 8.149713516235352,
+     "wrong_rate": 0.5591836734693878,
+     "adj_wrong_rate": 0.07346938775510205,
+     "jerk": 1605.52197265625
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.65715217590332,
+     "human_dist_posture": 11.179280281066895,
+     "human_dist_motion": 6.836455821990967,
+     "wrong_rate": 0.605,
+     "adj_wrong_rate": 0.11,
+     "jerk": 1357.8421630859375
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.141475677490234,
+     "human_dist_posture": 12.067740440368652,
+     "human_dist_motion": 6.967706203460693,
+     "wrong_rate": 0.3194444444444444,
+     "adj_wrong_rate": 0.19444444444444445,
+     "jerk": 947.9297485351562
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 10.190546035766602,
+     "human_dist_posture": 11.226871490478516,
+     "human_dist_motion": 8.824602127075195,
+     "wrong_rate": 0.49514563106796117,
+     "adj_wrong_rate": 0.141747572815534,
+     "jerk": 1533.1748046875
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 10.593667030334473,
+     "human_dist_posture": 11.494792938232422,
+     "human_dist_motion": 8.895256042480469,
+     "wrong_rate": 0.6766666666666666,
+     "adj_wrong_rate": 0.07666666666666666,
+     "jerk": 1858.8759765625
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 9.315664291381836,
+     "human_dist_posture": 10.877527236938477,
+     "human_dist_motion": 6.483908653259277,
+     "wrong_rate": 0.5425219941348973,
+     "adj_wrong_rate": 0.1935483870967742,
+     "jerk": 1371.7071533203125
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.03648567199707,
+     "human_dist_posture": 11.60098648071289,
+     "human_dist_motion": 7.5700883865356445,
+     "wrong_rate": 0.4918032786885246,
+     "adj_wrong_rate": 0.16159250585480095,
+     "jerk": 1084.36669921875
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.164568901062012,
+     "human_dist_posture": 11.221816062927246,
+     "human_dist_motion": 8.030670166015625,
+     "wrong_rate": 0.570957095709571,
+     "adj_wrong_rate": 0.1716171617161716,
+     "jerk": 1957.33984375
+    }
+   ],
+   "human_dist": 10.166314387321473,
+   "human_dist_posture": 11.474520468711853,
+   "human_dist_motion": 7.771425127983093,
+   "wrong_rate": 0.48459636089231467,
+   "adj_wrong_rate": 0.15174116004751093,
+   "jerk": 1259.4925598144532,
+   "human_dist_ci95": [
+    9.914175239205361,
+    10.415883586406707
+   ],
+   "human_dist_posture_ci95": [
+    11.211565296053886,
+    11.735198977589606
+   ],
+   "human_dist_motion_ci95": [
+    7.464317561984062,
+    8.084601396024228
+   ],
+   "wrong_rate_ci95": [
+    0.44785477268923346,
+    0.5214235573149314
+   ],
+   "adj_wrong_rate_ci95": [
+    0.1352410568571125,
+    0.1696233563457191
+   ],
+   "jerk_ci95": [
+    1130.9257690238953,
+    1384.0491287422178
+   ]
+  },
+  "5000002": {
+   "clips": [
+    {
+     "clip": 12,
+     "file": "suite_bergamasque_passpied-1.proto",
+     "split": "unseen",
+     "human_dist": 10.634631156921387,
+     "human_dist_posture": 11.258520126342773,
+     "human_dist_motion": 9.0694580078125,
+     "wrong_rate": 0.6717557251908397,
+     "adj_wrong_rate": 0.2035623409669211,
+     "jerk": 1686.8848876953125
+    },
+    {
+     "clip": 13,
+     "file": "sinfonia_no_12-1.proto",
+     "split": "unseen",
+     "human_dist": 9.837889671325684,
+     "human_dist_posture": 10.541743278503418,
+     "human_dist_motion": 8.160482406616211,
+     "wrong_rate": 0.6548117154811716,
+     "adj_wrong_rate": 0.26778242677824265,
+     "jerk": 1181.957275390625
+    },
+    {
+     "clip": 14,
+     "file": "piano_sonata_no_8_1st_mov-4.proto",
+     "split": "unseen",
+     "human_dist": 9.391585350036621,
+     "human_dist_posture": 10.30945873260498,
+     "human_dist_motion": 7.962094306945801,
+     "wrong_rate": 0.685370741482966,
+     "adj_wrong_rate": 0.312625250501002,
+     "jerk": 521.8721923828125
+    },
+    {
+     "clip": 15,
+     "file": "piano_sonata_k_570_in_bb_major_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.365579605102539,
+     "human_dist_posture": 11.431876182556152,
+     "human_dist_motion": 7.973569393157959,
+     "wrong_rate": 0.6264501160092807,
+     "adj_wrong_rate": 0.2088167053364269,
+     "jerk": 931.8884887695312
+    },
+    {
+     "clip": 16,
+     "file": "liebestraum_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.27550220489502,
+     "human_dist_posture": 10.851336479187012,
+     "human_dist_motion": 6.200248718261719,
+     "wrong_rate": 0.6115288220551378,
+     "adj_wrong_rate": 0.2556390977443609,
+     "jerk": 776.2514038085938
+    },
+    {
+     "clip": 17,
+     "file": "bagatelle_op_3_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 10.180534362792969,
+     "human_dist_posture": 11.579086303710938,
+     "human_dist_motion": 8.251583099365234,
+     "wrong_rate": 0.6032719836400818,
+     "adj_wrong_rate": 0.29243353783231085,
+     "jerk": 730.544921875
+    },
+    {
+     "clip": 18,
+     "file": "mazurka_op7_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 11.224979400634766,
+     "human_dist_posture": 12.268125534057617,
+     "human_dist_motion": 9.008310317993164,
+     "wrong_rate": 0.6035087719298246,
+     "adj_wrong_rate": 0.17894736842105263,
+     "jerk": 1371.2122802734375
+    },
+    {
+     "clip": 19,
+     "file": "humoreske_op_101_no_7-1.proto",
+     "split": "unseen",
+     "human_dist": 9.83944320678711,
+     "human_dist_posture": 10.53802490234375,
+     "human_dist_motion": 7.968775272369385,
+     "wrong_rate": 0.716297786720322,
+     "adj_wrong_rate": 0.39436619718309857,
+     "jerk": 1137.1524658203125
+    },
+    {
+     "clip": 20,
+     "file": "etude_op_10_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 8.431156158447266,
+     "human_dist_posture": 9.484658241271973,
+     "human_dist_motion": 6.923208713531494,
+     "wrong_rate": 0.762987012987013,
+     "adj_wrong_rate": 0.17532467532467533,
+     "jerk": 800.8091430664062
+    },
+    {
+     "clip": 21,
+     "file": "grande_valse_brillante_op_18-1.proto",
+     "split": "unseen",
+     "human_dist": 9.190261840820312,
+     "human_dist_posture": 10.461627006530762,
+     "human_dist_motion": 6.837796211242676,
+     "wrong_rate": 0.6666666666666666,
+     "adj_wrong_rate": 0.21159420289855072,
+     "jerk": 1012.4212646484375
+    },
+    {
+     "clip": 22,
+     "file": "french_suite_no_1_allemande-1.proto",
+     "split": "unseen",
+     "human_dist": 10.201690673828125,
+     "human_dist_posture": 11.024417877197266,
+     "human_dist_motion": 7.793186187744141,
+     "wrong_rate": 0.5415384615384615,
+     "adj_wrong_rate": 0.11692307692307692,
+     "jerk": 1153.688720703125
+    },
+    {
+     "clip": 23,
+     "file": "la_fille_aux_cheveux_de_lin-1.proto",
+     "split": "unseen",
+     "human_dist": 9.39942741394043,
+     "human_dist_posture": 10.203893661499023,
+     "human_dist_motion": 7.608052730560303,
+     "wrong_rate": 0.5603715170278638,
+     "adj_wrong_rate": 0.10835913312693499,
+     "jerk": 602.167236328125
+    },
+    {
+     "clip": 24,
+     "file": "rhapsodie_op_79_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.46677017211914,
+     "human_dist_posture": 11.491235733032227,
+     "human_dist_motion": 8.651123046875,
+     "wrong_rate": 0.7420212765957447,
+     "adj_wrong_rate": 0.1622340425531915,
+     "jerk": 1623.31591796875
+    },
+    {
+     "clip": 25,
+     "file": "polonaise_fantasie_op_61-1.proto",
+     "split": "unseen",
+     "human_dist": 11.057306289672852,
+     "human_dist_posture": 11.77224349975586,
+     "human_dist_motion": 9.142601013183594,
+     "wrong_rate": 0.6132075471698113,
+     "adj_wrong_rate": 0.1761006289308176,
+     "jerk": 1288.484619140625
+    },
+    {
+     "clip": 26,
+     "file": "piano_sonata_no_21_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.923276901245117,
+     "human_dist_posture": 10.103002548217773,
+     "human_dist_motion": 8.537363052368164,
+     "wrong_rate": 0.6746323529411765,
+     "adj_wrong_rate": 0.20772058823529413,
+     "jerk": 1388.3726806640625
+    },
+    {
+     "clip": 27,
+     "file": "sonata_in_a_major_k_208-1.proto",
+     "split": "unseen",
+     "human_dist": 10.46009349822998,
+     "human_dist_posture": 11.208847045898438,
+     "human_dist_motion": 8.887133598327637,
+     "wrong_rate": 0.6210191082802548,
+     "adj_wrong_rate": 0.15286624203821655,
+     "jerk": 1790.0889892578125
+    },
+    {
+     "clip": 28,
+     "file": "prelude_book_1_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.513467788696289,
+     "human_dist_posture": 11.650412559509277,
+     "human_dist_motion": 8.910198211669922,
+     "wrong_rate": 0.7296416938110749,
+     "adj_wrong_rate": 0.22149837133550487,
+     "jerk": 1786.548095703125
+    },
+    {
+     "clip": 29,
+     "file": "ballade_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.526304244995117,
+     "human_dist_posture": 12.21849250793457,
+     "human_dist_motion": 7.759795188903809,
+     "wrong_rate": 0.6455026455026455,
+     "adj_wrong_rate": 0.2345679012345679,
+     "jerk": 846.0678100585938
+    },
+    {
+     "clip": 30,
+     "file": "piano_sonata_no_23_2nd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.845256805419922,
+     "human_dist_posture": 10.510144233703613,
+     "human_dist_motion": 7.968740940093994,
+     "wrong_rate": 0.6262626262626263,
+     "adj_wrong_rate": 0.06734006734006734,
+     "jerk": 1325.4566650390625
+    },
+    {
+     "clip": 31,
+     "file": "prelude_op_3_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 10.158571243286133,
+     "human_dist_posture": 12.40505599975586,
+     "human_dist_motion": 7.135924339294434,
+     "wrong_rate": 0.3542319749216301,
+     "adj_wrong_rate": 0.18808777429467086,
+     "jerk": 429.9462890625
+    },
+    {
+     "clip": 32,
+     "file": "scherzo_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.380264282226562,
+     "human_dist_posture": 11.305498123168945,
+     "human_dist_motion": 6.548748970031738,
+     "wrong_rate": 0.6837606837606838,
+     "adj_wrong_rate": 0.21153846153846154,
+     "jerk": 802.656982421875
+    },
+    {
+     "clip": 33,
+     "file": "musical_moment_op_16_no_4-1.proto",
+     "split": "unseen",
+     "human_dist": 10.328143119812012,
+     "human_dist_posture": 10.93213939666748,
+     "human_dist_motion": 8.58392333984375,
+     "wrong_rate": 0.5743707093821511,
+     "adj_wrong_rate": 0.2425629290617849,
+     "jerk": 1197.895751953125
+    },
+    {
+     "clip": 34,
+     "file": "piano_sonata_k_284_in_d_major_3rd_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 11.372220993041992,
+     "human_dist_posture": 12.128643035888672,
+     "human_dist_motion": 9.117703437805176,
+     "wrong_rate": 0.6348773841961853,
+     "adj_wrong_rate": 0.11989100817438691,
+     "jerk": 1417.99072265625
+    },
+    {
+     "clip": 35,
+     "file": "gymnopedie_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 6.732065200805664,
+     "human_dist_posture": 7.814396858215332,
+     "human_dist_motion": 4.265901565551758,
+     "wrong_rate": 0.504424778761062,
+     "adj_wrong_rate": 0.032448377581120944,
+     "jerk": 129.3340301513672
+    },
+    {
+     "clip": 36,
+     "file": "ballade_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.077341079711914,
+     "human_dist_posture": 11.492620468139648,
+     "human_dist_motion": 7.309022903442383,
+     "wrong_rate": 0.34946236559139787,
+     "adj_wrong_rate": 0.07526881720430108,
+     "jerk": 859.8449096679688
+    },
+    {
+     "clip": 37,
+     "file": "piano_sonata_k_332_in_f_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 9.851667404174805,
+     "human_dist_posture": 11.27131462097168,
+     "human_dist_motion": 7.582129955291748,
+     "wrong_rate": 0.638623326959847,
+     "adj_wrong_rate": 0.25430210325047803,
+     "jerk": 574.4219970703125
+    },
+    {
+     "clip": 38,
+     "file": "jeux_d'eau-1.proto",
+     "split": "unseen",
+     "human_dist": 8.753639221191406,
+     "human_dist_posture": 9.833845138549805,
+     "human_dist_motion": 6.718666076660156,
+     "wrong_rate": 0.7723577235772358,
+     "adj_wrong_rate": 0.14634146341463414,
+     "jerk": 761.753173828125
+    },
+    {
+     "clip": 39,
+     "file": "wanderer_fantasy-1.proto",
+     "split": "unseen",
+     "human_dist": 9.475488662719727,
+     "human_dist_posture": 10.552425384521484,
+     "human_dist_motion": 8.38880729675293,
+     "wrong_rate": 0.7735849056603774,
+     "adj_wrong_rate": 0.20943396226415095,
+     "jerk": 916.2435913085938
+    },
+    {
+     "clip": 40,
+     "file": "piano_sonata_d_845_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 8.551240921020508,
+     "human_dist_posture": 9.921627044677734,
+     "human_dist_motion": 6.490225315093994,
+     "wrong_rate": 0.7476099426386233,
+     "adj_wrong_rate": 0.1988527724665392,
+     "jerk": 993.7671508789062
+    },
+    {
+     "clip": 41,
+     "file": "peer_gynt_op_46_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 7.97811222076416,
+     "human_dist_posture": 9.211091995239258,
+     "human_dist_motion": 6.355160713195801,
+     "wrong_rate": 0.7321711568938193,
+     "adj_wrong_rate": 0.2630744849445325,
+     "jerk": 597.524169921875
+    },
+    {
+     "clip": 42,
+     "file": "pavane_pour_une_infante_defunte-1.proto",
+     "split": "unseen",
+     "human_dist": 10.955978393554688,
+     "human_dist_posture": 12.521774291992188,
+     "human_dist_motion": 8.186254501342773,
+     "wrong_rate": 0.5165745856353591,
+     "adj_wrong_rate": 0.2265193370165746,
+     "jerk": 821.227783203125
+    },
+    {
+     "clip": 43,
+     "file": "piano_sonata_no_5_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.05537223815918,
+     "human_dist_posture": 11.529769897460938,
+     "human_dist_motion": 7.020845413208008,
+     "wrong_rate": 0.5155038759689923,
+     "adj_wrong_rate": 0.21705426356589147,
+     "jerk": 424.7781066894531
+    },
+    {
+     "clip": 44,
+     "file": "kreisleriana_op_16_no_3-1.proto",
+     "split": "unseen",
+     "human_dist": 9.277215957641602,
+     "human_dist_posture": 10.372453689575195,
+     "human_dist_motion": 7.5458831787109375,
+     "wrong_rate": 0.6929460580912863,
+     "adj_wrong_rate": 0.12863070539419086,
+     "jerk": 1447.530029296875
+    },
+    {
+     "clip": 45,
+     "file": "golliwogg's_cakewalk-1.proto",
+     "split": "unseen",
+     "human_dist": 9.32914924621582,
+     "human_dist_posture": 10.66537857055664,
+     "human_dist_motion": 6.63082218170166,
+     "wrong_rate": 0.7358490566037735,
+     "adj_wrong_rate": 0.13679245283018868,
+     "jerk": 1178.1766357421875
+    },
+    {
+     "clip": 46,
+     "file": "piano_sonata_k_570_in_bb_major_1st_mov-1.proto",
+     "split": "unseen",
+     "human_dist": 10.355684280395508,
+     "human_dist_posture": 11.682642936706543,
+     "human_dist_motion": 7.920803546905518,
+     "wrong_rate": 0.6633165829145728,
+     "adj_wrong_rate": 0.3492462311557789,
+     "jerk": 1076.0718994140625
+    },
+    {
+     "clip": 47,
+     "file": "reverie-1.proto",
+     "split": "unseen",
+     "human_dist": 10.375950813293457,
+     "human_dist_posture": 10.78653335571289,
+     "human_dist_motion": 8.674571990966797,
+     "wrong_rate": 0.5948827292110874,
+     "adj_wrong_rate": 0.07249466950959488,
+     "jerk": 1236.9005126953125
+    },
+    {
+     "clip": 48,
+     "file": "prelude_op_23_no_5-1.proto",
+     "split": "unseen",
+     "human_dist": 10.083494186401367,
+     "human_dist_posture": 10.96687126159668,
+     "human_dist_motion": 9.124833106994629,
+     "wrong_rate": 0.7588424437299035,
+     "adj_wrong_rate": 0.10610932475884244,
+     "jerk": 1507.881591796875
+    },
+    {
+     "clip": 49,
+     "file": "prelude_op_23_no_9-1.proto",
+     "split": "unseen",
+     "human_dist": 8.833184242248535,
+     "human_dist_posture": 10.145185470581055,
+     "human_dist_motion": 6.5502519607543945,
+     "wrong_rate": 0.6715328467153284,
+     "adj_wrong_rate": 0.19708029197080293,
+     "jerk": 1111.9024658203125
+    },
+    {
+     "clip": 50,
+     "file": "lyric_pieces_op_62_no_2-1.proto",
+     "split": "unseen",
+     "human_dist": 9.385331153869629,
+     "human_dist_posture": 10.443563461303711,
+     "human_dist_motion": 7.601978302001953,
+     "wrong_rate": 0.5517241379310345,
+     "adj_wrong_rate": 0.26108374384236455,
+     "jerk": 694.6043701171875
+    },
+    {
+     "clip": 51,
+     "file": "kreisleriana_op_16_no_1-1.proto",
+     "split": "unseen",
+     "human_dist": 10.07821273803711,
+     "human_dist_posture": 11.263283729553223,
+     "human_dist_motion": 8.034612655639648,
+     "wrong_rate": 0.7274826789838337,
+     "adj_wrong_rate": 0.19630484988452657,
+     "jerk": 1363.1685791015625
+    }
+   ],
+   "human_dist": 9.803837108612061,
+   "human_dist_posture": 10.90383152961731,
+   "human_dist_motion": 7.735019779205322,
+   "wrong_rate": 0.6387744129855287,
+   "adj_wrong_rate": 0.19454549697070328,
+   "jerk": 1037.47014503479,
+   "human_dist_ci95": [
+    9.515590139627456,
+    10.065138929486274
+   ],
+   "human_dist_posture_ci95": [
+    10.615647216439248,
+    11.174408740401267
+   ],
+   "human_dist_motion_ci95": [
+    7.405241274237633,
+    8.045185209512711
+   ],
+   "wrong_rate_ci95": [
+    0.6076649900143345,
+    0.6673726879262104
+   ],
+   "adj_wrong_rate_ci95": [
+    0.17103982495008058,
+    0.217626960962383
+   ],
+   "jerk_ci95": [
+    915.3606796741485,
+    1155.8021093749999
+   ]
+  }
+ },
+ "paired": {
+  "14": {
+   "human_dist": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 40
+   },
+   "human_dist_posture": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 40
+   },
+   "human_dist_motion": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 40
+   },
+   "wrong_rate": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 40
+   },
+   "adj_wrong_rate": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 40
+   },
+   "jerk": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 40
+   }
+  },
+  "5000002": {
+   "human_dist": {
+    "diff": -2.7703136801719666,
+    "ci95": [
+     -3.4387542656064034,
+     -2.1057983866333965
+    ],
+    "n": 40
+   },
+   "human_dist_posture": {
+    "diff": -3.5671660900115967,
+    "ci95": [
+     -4.305375121086835,
+     -2.82544884890318
+    ],
+    "n": 40
+   },
+   "human_dist_motion": {
+    "diff": -1.7946422755718232,
+    "ci95": [
+     -2.3947027896344664,
+     -1.1903104035556324
+    ],
+    "n": 40
+   },
+   "wrong_rate": {
+    "diff": 0.021690037199045088,
+    "ci95": [
+     -0.007479981343833015,
+     0.04998246457921175
+    ],
+    "n": 40
+   },
+   "adj_wrong_rate": {
+    "diff": 0.03200373218614301,
+    "ci95": [
+     0.008377215372176014,
+     0.05506376447598634
+    ],
+    "n": 40
+   },
+   "jerk": {
+    "diff": -304.383150100708,
+    "ci95": [
+     -385.63837024688723,
+     -218.30896803855902
+    ],
+    "n": 40
+   }
+  },
+  "10000004": {
+   "human_dist": {
+    "diff": -2.930995541810989,
+    "ci95": [
+     -3.6275606505572795,
+     -2.2736462700366973
+    ],
+    "n": 40
+   },
+   "human_dist_posture": {
+    "diff": -3.7340274512767793,
+    "ci95": [
+     -4.528077605515718,
+     -2.9408284421265134
+    ],
+    "n": 40
+   },
+   "human_dist_motion": {
+    "diff": -1.8195199638605117,
+    "ci95": [
+     -2.4124078441411254,
+     -1.241513700410724
+    ],
+    "n": 40
+   },
+   "wrong_rate": {
+    "diff": 0.06309230740470208,
+    "ci95": [
+     0.03785307303661368,
+     0.08942709047486719
+    ],
+    "n": 40
+   },
+   "adj_wrong_rate": {
+    "diff": 0.042431313845606757,
+    "ci95": [
+     0.021948839832849298,
+     0.0629565070818694
+    ],
+    "n": 40
+   },
+   "jerk": {
+    "diff": -363.72968635559084,
+    "ci95": [
+     -445.6750637817383,
+     -278.32868911743174
+    ],
+    "n": 40
+   }
+  },
+  "15000006": {
+   "human_dist": {
+    "diff": -3.3984402656555175,
+    "ci95": [
+     -4.055841315686703,
+     -2.752093621194363
+    ],
+    "n": 40
+   },
+   "human_dist_posture": {
+    "diff": -4.394560837745667,
+    "ci95": [
+     -5.129923345446587,
+     -3.635098102688789
+    ],
+    "n": 40
+   },
+   "human_dist_motion": {
+    "diff": -2.0759847939014433,
+    "ci95": [
+     -2.6617966504395008,
+     -1.5020833067595958
+    ],
+    "n": 40
+   },
+   "wrong_rate": {
+    "diff": 0.015841651498385165,
+    "ci95": [
+     -0.009177117873728475,
+     0.039913638769938684
+    ],
+    "n": 40
+   },
+   "adj_wrong_rate": {
+    "diff": 0.047496567232625755,
+    "ci95": [
+     0.025733292997031032,
+     0.06927081255866015
+    ],
+    "n": 40
+   },
+   "jerk": {
+    "diff": -404.00928077697756,
+    "ci95": [
+     -484.6461746883393,
+     -316.8869462585449
+    ],
+    "n": 40
+   }
+  },
+  "20000008": {
+   "human_dist": {
+    "diff": -3.399084573984146,
+    "ci95": [
+     -4.143812947273254,
+     -2.703584038913251
+    ],
+    "n": 40
+   },
+   "human_dist_posture": {
+    "diff": -4.304126435518265,
+    "ci95": [
+     -5.085953689962626,
+     -3.5211747242510323
+    ],
+    "n": 40
+   },
+   "human_dist_motion": {
+    "diff": -2.1902984142303468,
+    "ci95": [
+     -2.830629860311747,
+     -1.6079705961048605
+    ],
+    "n": 40
+   },
+   "wrong_rate": {
+    "diff": 0.07688635966121712,
+    "ci95": [
+     0.04475344139626197,
+     0.10957875198627026
+    ],
+    "n": 40
+   },
+   "adj_wrong_rate": {
+    "diff": 0.04514297428866447,
+    "ci95": [
+     0.024875607856972123,
+     0.06686364442312981
+    ],
+    "n": 40
+   },
+   "jerk": {
+    "diff": -497.58507308959963,
+    "ci95": [
+     -579.9485851955413,
+     -414.37300078392036
+    ],
+    "n": 40
+   }
+  }
+ }
+}
