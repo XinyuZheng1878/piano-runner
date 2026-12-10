@@ -1,3 +1,27 @@
 -rw-r--r-- 1 root root 242426923 Dec 10 06:02 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb101_plan7_s0/ckpt.pt
 -rw-r--r-- 1 root root 242426923 Dec 10 04:14 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb84_rsac_s0/ckpt.pt
 -rw-r--r-- 1 root root 242426923 Dec 10 05:55 /inspire/hdd/global_user/xuguangjun-253208580299/piano_rl/runs/fb85_rsac_s1/ckpt.pt
+fb84_rsac_s0 26000016 clean          F1 0.427  vs clean +0.000 (worse on 0/40)  8s
+fb84_rsac_s0 26000016 keys_onoff     F1 0.426  vs clean -0.001 (worse on 19/40)  8s
+fb84_rsac_s0 26000016 keys_onoff_d1  F1 0.388  vs clean -0.038 (worse on 28/40)  8s
+fb84_rsac_s0 26000016 keys_zero      F1 0.334  vs clean -0.092 (worse on 38/40)  8s
+fb84_rsac_s0 26000016 noise          F1 0.419  vs clean -0.008 (worse on 19/40)  8s
+fb84_rsac_s0 26000016 lat1           F1 0.155  vs clean -0.272 (worse on 40/40)  8s
+fb84_rsac_s0 26000016 lat2           F1 0.046  vs clean -0.381 (worse on 40/40)  7s
+fb84_rsac_s0 26000016 real           F1 0.144  vs clean -0.283 (worse on 39/40)  9s
+fb85_rsac_s1 20000008 clean          F1 0.406  vs clean -0.000 (worse on 0/40)  8s
+fb85_rsac_s1 20000008 keys_onoff     F1 0.407  vs clean +0.001 (worse on 13/40)  8s
+fb85_rsac_s1 20000008 keys_onoff_d1  F1 0.378  vs clean -0.028 (worse on 26/40)  8s
+fb85_rsac_s1 20000008 keys_zero      F1 0.309  vs clean -0.097 (worse on 37/40)  7s
+fb85_rsac_s1 20000008 noise          F1 0.406  vs clean -0.000 (worse on 14/40)  8s
+fb85_rsac_s1 20000008 lat1           F1 0.151  vs clean -0.255 (worse on 39/40)  9s
+fb85_rsac_s1 20000008 lat2           F1 0.041  vs clean -0.364 (worse on 40/40)  7s
+fb85_rsac_s1 20000008 real           F1 0.131  vs clean -0.275 (worse on 40/40)  8s
+fb101_plan7_s0 2000012 clean          F1 0.225  vs clean +0.000 (worse on 0/40)  8s
+fb101_plan7_s0 2000012 keys_onoff     F1 0.230  vs clean +0.005 (worse on 14/40)  8s
+fb101_plan7_s0 2000012 keys_onoff_d1  F1 0.205  vs clean -0.020 (worse on 20/40)  8s
+fb101_plan7_s0 2000012 keys_zero      F1 0.166  vs clean -0.059 (worse on 32/40)  8s
+fb101_plan7_s0 2000012 noise          F1 0.231  vs clean +0.005 (worse on 15/40)  8s
+fb101_plan7_s0 2000012 lat1           F1 0.187  vs clean -0.038 (worse on 26/40)  8s
+fb101_plan7_s0 2000012 lat2           F1 0.135  vs clean -0.090 (worse on 35/40)  8s
+fb101_plan7_s0 2000012 real           F1 0.182  vs clean -0.043 (worse on 31/40)  8s
