@@ -20,6 +20,7 @@ import numpy as np
 import seg_env as E
 
 V_MOVE = 0.05
+SITE = 0.008
 
 
 def run(clip, ctl):
@@ -43,6 +44,7 @@ def run(clip, ctl):
         L["tip"].append(np.array([ph.data.site_xpos[s].copy() for s in sites]))
         L["ik"].append(np.array([h.ik_xy[f] for h in ctl.hands for f in range(5)]))
         L["tg"].append([h.last_tg[f] for h in ctl.hands for f in range(5)])
+        L["kq"].append(np.array(ph.bind(task.piano.joints).qpos) / np.array(ph.bind(task.piano.joints).range)[:, 1])
         L["v"].append([abs(float(ph.data.qvel[h.dadr[0]])) for h in ctl.hands])
         L["rail"].append([float(ph.data.qpos[h.qadr[0]]) for h in ctl.hands])
         L["rail_ik"].append([float(h.q[0]) if h.q is not None else np.nan for h in ctl.hands])
@@ -114,6 +116,14 @@ def run(clip, ctl):
             else:
                 c = "down_silent"
             fn_c[c] += 1
+            if hasattr(ctl, "frame_log"):
+                g_ = tg[t][f] if 0 <= f <= 9 else None
+                ctl.frame_log.append(dict(t=t, k=int(k), f=int(f), c=c, kq=float(L["kq"][t][k]),
+                                          dx=float(tip[t, f, 0] - g_[1][0]) if g_ is not None and g_[0] == "pt" else None,
+                                          dz=float(tip[t, f, 2] - g_[1][2]) if g_ is not None and g_[0] == "pt" else None,
+                                          dz_ik=float(ik[t, f, 2] - g_[1][2]) if g_ is not None and g_[0] == "pt" else None,
+                                          ztop=float(tip[t, f, 2] - SITE - ktop[k]) if 0 <= f <= 9 else None,
+                                          aud=getattr(ctl, "audit", {}).get((t, f))))
     fp_c = C.Counter()
     for t in range(T):
         for k in np.flatnonzero(on[t] & ~want[t]):
