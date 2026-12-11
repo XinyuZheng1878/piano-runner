@@ -23,7 +23,7 @@ import torch.nn.functional as Fn
 from torch import autograd
 
 from fb import nets
-from fb.piano_env import N_KEYS, LOOK, OBS_DIM, VecPianoEnv
+from fb.piano_env import N_KEYS, LOOK, OBS_DIM, VecPianoEnv, keys_onoff as piano_keys_onoff
 
 ACT_DIM = 45
 
@@ -61,6 +61,9 @@ def build_args(argv=None):
     A("--ratio-goal", type=float, default=0.1); A("--ratio-expert", type=float, default=0.2)
     A("--ratio-score", type=float, default=0.5); A("--relabel", type=float, default=0.8)
     A("--mix-expert", type=float, default=0.1, help="fraction of each FB batch taken from the expert transitions")
+    A("--keys-onoff", action="store_true", help="key block of every obs (env, experts) = on/off as MIDI gives it, not the continuous key depth")
+    A("--obs-delay-max", type=int, default=0, help="training envs: per episode the policy's obs is U{0..N} control steps old (eval stays undelayed)")
+    A("--act-delay-max", type=int, default=0, help="training envs: per episode actions reach the robot U{0..N} control steps late")
     A("--act-only-mix", type=float, default=0, help="separate batch share for the --d-exclude (act_only) transitions, on top of --mix-expert (which then draws only from the other action files); 0 = off (act_only rows come out of --mix-expert)")
     A("--act-only-decay", type=float, default=0, help="warm start: the --d-exclude (act_only) share of the expert transitions starts at its frame share and falls linearly to 0 at this many env steps (0 = no decay, pooled sampling)")
     A("--track-prob", type=float, default=0.7, help="fraction of rollout episodes driven by the score's tracking z")
@@ -413,7 +416,7 @@ class Experts:
     A dir's posture.tsv, if present, removes its wrong-posture takes (see expert_files).
     """
 
-    def __init__(self, files, L, device, human_balance=-1.0, d_skip_dirs=()):
+    def __init__(self, files, L, device, human_balance=-1.0, d_skip_dirs=(), keys_onoff=False):
         d_skip = {Path(x).resolve() for x in d_skip_dirs}
         O, A, S, starts, src = [], [], [], [], []; off = 0; self.audit = []
         T = {k: [] for k in ("idx", "next_obs", "next_score", "act", "ao")}
@@ -423,6 +426,8 @@ class Experts:
             if obs.shape[1] == OBS_DIM - ACT_DIM:
                 obs = np.concatenate([obs, np.zeros((n, ACT_DIM), np.float32)], 1)
             assert obs.shape[1] == OBS_DIM, f"{f}: obs has {obs.shape[1]} columns"
+            if keys_onoff:
+                obs = piano_keys_onoff(obs)
             ach = d["ach"].astype(np.float32)
             last = np.r_[ep[1:] != ep[:-1], True]  # last step of each episode
             if "score" in d.files:
@@ -439,7 +444,7 @@ class Experts:
                 if ns is None:
                     ns = np.zeros_like(sc); ns[:-1] = sc[1:]
                     ns[last, :-1] = sc[last, 1:]; ns[last, -1] = 0  # episode end: the window just moves on
-                T["idx"].append(off + np.arange(n)); T["next_obs"].append(d["next_obs"].astype(np.float32))
+                T["idx"].append(off + np.arange(n)); T["next_obs"].append(piano_keys_onoff(d["next_obs"]) if keys_onoff else d["next_obs"].astype(np.float32))
                 T["next_score"].append(ns.astype(np.uint8)); T["act"].append(d["act"].astype(np.float32))
             human = "act" not in d.files; n0 = len(starts)
             d_only = Path(f).resolve().parent in d_skip   # --d-exclude: action transitions only, never a D expert sample
@@ -713,7 +718,7 @@ def main(argv=None):
         print("resumed at", t0)
     else:
         t0 = 0
-    experts = Experts(efiles, a.seq, a.buffer_device, a.human_balance, [x for x in a.d_exclude.split(",") if x])
+    experts = Experts(efiles, a.seq, a.buffer_device, a.human_balance, [x for x in a.d_exclude.split(",") if x], keys_onoff=a.keys_onoff)
     json.dump(dict(kept=experts.audit, dropped_wrong_posture=dropped, source_windows=experts.source_windows,
                    human_balance=a.human_balance if experts.pools is not None else None), open(out / "experts.json", "w"), indent=1)
     print(f"experts: {experts.source_windows} windows, D human share "
@@ -736,8 +741,9 @@ def main(argv=None):
     n_h = int(round(a.envs * a.human_frac)) if hum else 0
     if hum:
         print(f"human pieces: {len(hum)} clips, {sum(c['n_notes'] for c in hum)} notes, played by {n_h} of {a.envs} envs", flush=True)
-    venv = VecPianoEnv([pool] * (a.envs - n_h) + [hum] * n_h, seed=a.seed)
-    ev = VecPianoEnv([[c] for c in (seen + unseen)[:a.eval_envs]], seed=10_000)
+    deg = dict(keys_onoff=a.keys_onoff, obs_delay_max=a.obs_delay_max, act_delay_max=a.act_delay_max)
+    venv = VecPianoEnv([pool] * (a.envs - n_h) + [hum] * n_h, seed=a.seed, opts=deg)
+    ev = VecPianoEnv([[c] for c in (seen + unseen)[:a.eval_envs]], seed=10_000, opts=dict(keys_onoff=a.keys_onoff))
     ev_clips = seen + unseen; ns = len(seen)
     pf = Profile(out / "profile.csv", a.device); next_prof = (t0 // a.profile_every + 1) * a.profile_every
     efile = open(out / "eval_f1.csv", "a", newline=""); ew = csv.writer(efile)

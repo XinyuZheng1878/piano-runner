@@ -12,6 +12,8 @@ variants
                   the noisy angles; fingertips N(0, 2 mm) (FK from noisy angles + model error)
   lat1, lat2      the whole obs is 1 / 2 control steps old
   real            keys_onoff_d1 + noise + lat1
+  alat1           actions reach the robot one control step late; lat1_alat1 both
+A checkpoint trained with --keys-onoff gets on/off keys in every variant (its clean input).
 usage: python fb/robust_eval.py --run DIR [--run DIR ...] --eval-clips out/eval_clips.json --out x.json [--envs 8]
 """
 import argparse, json, time
@@ -24,6 +26,7 @@ VARIANTS = {
     "clean": {}, "keys_onoff": dict(keys="onoff"), "keys_onoff_d1": dict(keys="onoff", key_delay=1),
     "keys_zero": dict(keys="zero"), "noise": dict(noise=True), "lat1": dict(lat=1), "lat2": dict(lat=2),
     "real": dict(keys="onoff", key_delay=1, noise=True, lat=1),
+    "alat1": dict(act_lat=1), "lat1_alat1": dict(lat=1, act_lat=1),
 }
 Q_SIG, RAIL_SIG, TIP_SIG = np.deg2rad(0.5), 0.0005, 0.002
 
@@ -68,22 +71,28 @@ def rail_indices():
     return idx
 
 
-def run_eval(agent, venv, clips, v, rail_idx, seed=0):
-    n = venv.n; lists = [list(range(i, len(clips), n)) for i in range(n)]
+def run_eval(agent, venv, clips, v, rail_idx, seed=0, keys_onoff=False):
+    v = dict(v)
+    if keys_onoff and v.get("keys") in (None, "onoff"):
+        v.setdefault("keys", "onoff")
+    n = venv.n; abuf = [[] for _ in range(n)]; L_a = v.get("act_lat", 0); lists = [list(range(i, len(clips), n)) for i in range(n)]
     venv.set_eval([[clips[k] for k in l] for l in lists]); st = venv.reset()
     pert = [Pert(v, rail_idx, seed * 100 + i) for i in range(n)]
     ach = np.zeros((n, 88)); k = [0] * n; cnt = np.zeros((len(clips), 3))
     while any(k[i] < len(lists[i]) for i in range(n)):
         obs = np.stack([pert[i](st["obs"][i], ach[i]) for i in range(n)])
         z = agent.track_z(st["score"])
-        outs = venv.step(agent.act(obs, st["score"], z, mean=True))
+        acts = agent.act(obs, st["score"], z, mean=True)
+        for i in range(n):
+            abuf[i].append(acts[i]); abuf[i] = abuf[i][-(L_a + 1):]
+        outs = venv.step(np.stack([abuf[i][0] for i in range(n)]))
         for i, o in enumerate(outs):
             ach[i] = o["ach"]
             if k[i] >= len(lists[i]):
                 continue
             cnt[lists[i][k[i]]] += o["stats"]
             if o["done"]:
-                k[i] += 1; pert[i].reset(); ach[i] = 0
+                k[i] += 1; pert[i].reset(); ach[i] = 0; abuf[i] = []
         st = dict(obs=np.stack([o.get("reset_obs", o["obs"]) for o in outs]),
                   score=np.stack([o.get("reset_score", o["score"]) for o in outs]))
     f = []
@@ -105,7 +114,7 @@ def main():
         agent, cfg, steps = load_agent(run, a.device); name = Path(run).name
         res[name] = dict(steps=steps, f1={})
         for vn in a.variants.split(","):
-            t0 = time.time(); f = run_eval(agent, venv, clips, VARIANTS[vn], rail_idx)
+            t0 = time.time(); f = run_eval(agent, venv, clips, VARIANTS[vn], rail_idx, keys_onoff=bool(getattr(cfg, "keys_onoff", False)))
             res[name]["f1"][vn] = [round(float(x), 4) for x in f]
             d = f - np.array(res[name]["f1"]["clean"]) if "clean" in res[name]["f1"] else f * 0
             print(f"{name} {steps} {vn:14s} F1 {f.mean():.3f}  vs clean {d.mean():+.3f} (worse on {int((d < -0.01).sum())}/{len(f)})  {time.time() - t0:.0f}s", flush=True)

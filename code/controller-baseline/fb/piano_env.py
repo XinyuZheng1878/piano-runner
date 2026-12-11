@@ -19,6 +19,20 @@ LOOK = 11                  # goal frames in the official obs (now + 10 lookahead
 S_ACT, S_GOAL, S_LH, S_KEYS, S_SUS, S_RH = (slice(0, 45), slice(275, 1254), slice(1254, 1280), slice(1280, 1368),
                                             slice(1368, 1369), slice(1370, 1396))
 OBS_DIM = 52 + 52 + 88 + 1 + 30 + 45
+# key on/off as MIDI gives it, from the normalised key depth: the piano's own activation rule
+# (|angle - max| <= 0.5 deg), max 0.06657 rad for white keys, 0.08866 rad for black keys
+_BLACK = np.array([[0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1][k % 12] for k in range(N_KEYS)], bool)
+KEY_ON_THR = np.where(_BLACK, 1 - 0.00872665 / 0.08865588, 1 - 0.00872665 / 0.06656816).astype(np.float32)
+S_OBS_KEYS = slice(104, 192)
+
+
+def keys_onoff(obs):
+    """(..., OBS_DIM) obs -> copy with the key-depth block replaced by on/off (1.0 / 0.0)"""
+    o = np.array(obs, np.float32, copy=True)
+    o[..., S_OBS_KEYS] = (o[..., S_OBS_KEYS] >= KEY_ON_THR - 1e-6).astype(np.float32)
+    return o
+
+
 WEIGHTS = {"wrong_penalty": 0.0, "prepos": 0.0, "smooth": 0.0, "idle_lift": 0.0}
 
 
@@ -54,15 +68,41 @@ class FBView:
         return obs, ach, score_frames(full)
 
 
-def _worker(conn, clips, seed):
+class Degrade:
+    """Real-robot input conditions for one env (training-time randomisation).
+    keys_onoff: key block = on/off. obs_delay_max: per episode the policy's obs is d ~ U{0..max} control steps old
+    (ach, score and stats stay current: only what the policy sees is late). act_delay_max: per episode the env
+    applies the action sent d ~ U{0..max} steps earlier (the first action is held until then)."""
+
+    def __init__(self, seed, keys_onoff=False, obs_delay_max=0, act_delay_max=0):
+        self.k, self.om, self.am = keys_onoff, obs_delay_max, act_delay_max
+        self.rng = np.random.default_rng(seed + 7919); self.new_episode()
+
+    def new_episode(self):
+        self.od = int(self.rng.integers(0, self.om + 1)) if self.om else 0
+        self.ad = int(self.rng.integers(0, self.am + 1)) if self.am else 0
+        self.obuf, self.abuf = [], []
+
+    def obs(self, o):
+        if self.k:
+            o = keys_onoff(o)
+        self.obuf.append(o); self.obuf = self.obuf[-(self.om + 1):]
+        return self.obuf[max(0, len(self.obuf) - 1 - self.od)]
+
+    def act(self, a):
+        self.abuf.append(np.asarray(a, np.float32)); self.abuf = self.abuf[-(self.am + 1):]
+        return self.abuf[max(0, len(self.abuf) - 1 - self.ad)]
+
+
+def _worker(conn, clips, seed, opts=None):
     import seg_env as E
     env = E.make_seg_env(clips, seed=seed, weights=WEIGHTS, finger_ahead=True)
-    view = FBView(env)
+    view = FBView(env); deg = Degrade(seed, **(opts or {}))
 
     def reset():
-        full, _ = env.reset(); view.reset_view()
+        full, _ = env.reset(); view.reset_view(); deg.new_episode()
         o, a, s = view(full)
-        return o, a, s, full
+        return deg.obs(o), a, s, full
 
     cur = reset()
     while True:
@@ -70,8 +110,8 @@ def _worker(conn, clips, seed):
         if cmd == "step":
             # want = score target for this step, judged on the keys after the step (frame F1)
             want = cur[2][0] > 0.5
-            full, r, te, tr, _ = env.step(np.asarray(arg, np.float32))
-            o, a, s = view(full)
+            full, r, te, tr, _ = env.step(deg.act(arg))
+            o, a, s = view(full); o = deg.obs(o)
             on = a > 0.5
             stats = (int((on & want).sum()), int((on & ~want).sum()), int((~on & want).sum()))
             done = te or tr
@@ -97,12 +137,13 @@ def _worker(conn, clips, seed):
 class VecPianoEnv:
     """n envs in subprocesses; clips_per_env: list (one per env) of clip lists to sample from."""
 
-    def __init__(self, clips_per_env, seed=0):
+    def __init__(self, clips_per_env, seed=0, opts=None):
+        """opts: Degrade options (keys_onoff, obs_delay_max, act_delay_max) for every env; None = sim as is"""
         ctx = mp.get_context("spawn")
         self.conns, self.procs = [], []
         for i, cl in enumerate(clips_per_env):
             a, b = ctx.Pipe()
-            p = ctx.Process(target=_worker, args=(b, cl, seed + i), daemon=True); p.start()
+            p = ctx.Process(target=_worker, args=(b, cl, seed + i, opts), daemon=True); p.start()
             self.conns.append(a); self.procs.append(p)
         self.n = len(self.conns)
 
