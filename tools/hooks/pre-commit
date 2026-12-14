@@ -1,0 +1,5 @@
+#!/bin/bash
+# Block committing job scripts that kill processes unless the user confirmed it in chat (set USER_CONFIRMED_KILL=1).
+[ "$USER_CONFIRMED_KILL" = 1 ] && exit 0
+hits=$(git diff --cached --name-only --diff-filter=AM | grep -E '^jobs[^/]*/.*\.sh$' | while read f; do git show ":$f" | grep -nE '\b(pkill|killall|kill)\b' | grep -v '^\s*#' | sed "s|^|$f:|"; done)
+if [ -n "$hits" ]; then echo "BLOCKED: job script kills processes. 先确认是哪台机器、哪些进程（不能动学长的进程）, then commit with USER_CONFIRMED_KILL=1."; echo "$hits"; exit 1; fi
